@@ -40,7 +40,11 @@ export function LoginForm() {
     setError("");
     const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: callback() } });
     if (error) {
-      setError(error.message);
+      setError(
+        /rate limit/i.test(error.message)
+          ? "Too many sign-in emails were sent recently. Wait about an hour and try again, or use a link you already received."
+          : error.message,
+      );
       setPhase("idle");
     } else setPhase("sent");
   }
