@@ -84,14 +84,14 @@ function Kpi({
   return (
     <Card size="sm" className="gap-2">
       <CardHeader>
-        <CardDescription className="flex items-center gap-2 [&_svg]:size-4">
+        <CardDescription className="eyebrow flex items-center gap-2 uppercase [&_svg]:size-3.5">
           {icon}
           {label}
         </CardDescription>
         {badge && <CardAction>{badge}</CardAction>}
       </CardHeader>
       <CardContent>
-        <div className="text-3xl font-semibold tracking-tight tabular-nums">{value}</div>
+        <div className="display text-5xl tabular-nums">{value}</div>
         <p className="mt-1 mb-3 text-xs text-muted-foreground">{hint}</p>
         {children}
       </CardContent>
@@ -119,7 +119,7 @@ function WeekDots({ now }: { now: Date }) {
         const on = activity(log[dayKey(d)]) > 0;
         return (
           <div key={dayKey(d)} className="flex flex-1 flex-col items-center gap-1">
-            <span className={cn("h-1.5 w-full rounded-full", on ? "bg-success" : "bg-muted")} />
+            <span className={cn("h-2.5 w-full border-2 border-ink", on ? "bg-primary" : "bg-card")} />
             <span className="text-[10px] text-muted-foreground">{d.toLocaleDateString("en-IN", { weekday: "narrow" })}</span>
           </div>
         );
@@ -145,8 +145,8 @@ function ProgressChart({ now }: { now: Date }) {
         <CardDescription>Overall completion since {shortDate(parseKey(data.start))}, against a steady pace to 1 June.</CardDescription>
         {last && (
           <CardAction className="text-right">
-            <div className="text-2xl font-semibold tabular-nums">{last.actual}%</div>
-            <div className="text-xs text-muted-foreground">today</div>
+            <div className="display text-4xl text-brand-text tabular-nums">{last.actual}%</div>
+            <div className="eyebrow text-muted-foreground">TODAY</div>
           </CardAction>
         )}
       </CardHeader>
@@ -207,8 +207,8 @@ function FocusCard({ now }: { now: Date }) {
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-3">
         {(wd === 0 || wd === 6) && (
-          <div className="flex items-start gap-2 rounded-lg border bg-muted/50 px-3 py-2 text-sm">
-            <Sparkles className="mt-0.5 size-4 flex-none text-brand" />
+          <div className="flex items-start gap-2 brut-sm bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">
+            <Sparkles className="mt-0.5 size-4 flex-none" />
             {wd === 0 ? "Sunday: run the 30-minute mock round today." : "Tomorrow is Sunday: mock round day."}
           </div>
         )}
@@ -216,7 +216,7 @@ function FocusCard({ now }: { now: Date }) {
           {sorted.map((p) => (
             <li key={p.id} className="flex items-center justify-between gap-3 py-2 text-sm">
               <span className="flex items-center gap-2">
-                <span className="size-2 rounded-full" style={{ background: PILLAR_COLOR[p.id] }} />
+                <span className="size-2.5 border border-ink" style={{ background: PILLAR_COLOR[p.id] }} />
                 {p.name}
               </span>
               <span className={cn("tabular-nums", p.behind ? "text-destructive" : "text-muted-foreground")}>

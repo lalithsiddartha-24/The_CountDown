@@ -135,10 +135,10 @@ export function Prompts({ now }: { now: Date }) {
             ))}
           </div>
 
-          <div className="overflow-hidden rounded-lg border">
-            <div className="flex items-center justify-between border-b bg-muted/50 px-3 py-1.5">
-              <span className="text-xs text-muted-foreground">{PROMPT_TABS.find((t) => t.id === tab)?.name} prompt</span>
-              <Button variant="ghost" size="sm" onClick={copy}>
+          <div className="brut-sm overflow-hidden">
+            <div className="flex items-center justify-between border-b-2 border-ink bg-foreground px-3 py-1.5 text-background">
+              <span className="eyebrow uppercase">{PROMPT_TABS.find((t) => t.id === tab)?.name} prompt</span>
+              <Button size="sm" onClick={copy}>
                 {copied === "ok" ? <Check /> : <Copy />}
                 {copied === "ok" ? "Copied" : copied === "select" ? "Press Ctrl+C" : "Copy"}
               </Button>

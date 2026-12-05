@@ -63,7 +63,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
         }
       >
         <Avatar className="size-7">
-          <AvatarFallback className="bg-brand text-xs font-medium text-white">{email.slice(0, 1).toUpperCase()}</AvatarFallback>
+          <AvatarFallback className="bg-primary text-xs font-bold text-primary-foreground">{email.slice(0, 1).toUpperCase()}</AvatarFallback>
         </Avatar>
         {!compact && (
           <>

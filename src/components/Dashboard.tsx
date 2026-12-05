@@ -61,10 +61,10 @@ export function Dashboard() {
 function Brand() {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="grid size-8 place-items-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">P</span>
+      <span className="display grid size-9 place-items-center brut-sm bg-primary text-lg text-primary-foreground">P</span>
       <div className="leading-tight">
-        <div className="text-sm font-semibold">Placement Prep</div>
-        <div className="text-xs text-muted-foreground">Season 2026–27</div>
+        <div className="display text-lg tracking-wide">Placement Prep</div>
+        <div className="eyebrow text-muted-foreground">Season 2026–27</div>
       </div>
     </div>
   );
@@ -77,7 +77,7 @@ function Sidebar({ now }: { now: Date }) {
   const left = Math.max(0, daysBetween(now, deadline()));
 
   return (
-    <aside className="sticky top-0 hidden h-screen flex-col gap-6 border-r bg-sidebar p-4 lg:flex">
+    <aside className="sticky top-0 hidden h-screen flex-col gap-6 border-r-2 border-ink bg-sidebar p-4 lg:flex">
       <Brand />
       <nav className="flex flex-col gap-0.5" aria-label="Sections">
         {NAV.map(({ id, label, Icon }) => (
@@ -85,10 +85,10 @@ function Sidebar({ now }: { now: Date }) {
             key={id}
             href={`#${id}`}
             className={cn(
-              "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors",
+              "flex items-center gap-2.5 border-2 px-2.5 py-2 text-sm font-medium transition-colors",
               active === id
-                ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
-                : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
+                ? "border-ink bg-sidebar-accent text-sidebar-accent-foreground shadow-[3px_3px_0_0_var(--primary)]"
+                : "border-transparent text-muted-foreground hover:border-ink hover:text-foreground",
             )}
           >
             <Icon className="size-4" />
@@ -98,13 +98,13 @@ function Sidebar({ now }: { now: Date }) {
       </nav>
 
       <div className="mt-auto flex flex-col gap-4">
-        <div className="rounded-lg border bg-card p-3">
-          <div className="flex items-baseline justify-between">
-            <span className="text-xs text-muted-foreground">Placements in</span>
-            <span className="text-sm font-semibold tabular-nums">{left} days</span>
+        <div className="brut bg-card p-3">
+          <span className="eyebrow text-muted-foreground uppercase">Placements in</span>
+          <div className="display mt-1 text-4xl tabular-nums">
+            {left} <span className="text-brand-text">days</span>
           </div>
-          <PaceBar value={1 - left / span} color="var(--foreground)" className="mt-2 h-1.5" />
-          <div className="mt-2 text-xs text-muted-foreground">1 June 2027</div>
+          <PaceBar value={1 - left / span} color="var(--primary)" className="mt-3" />
+          <div className="eyebrow mt-2 text-muted-foreground">1 JUNE 2027</div>
         </div>
         <SidebarAccount />
       </div>
@@ -115,7 +115,7 @@ function Sidebar({ now }: { now: Date }) {
 function SidebarAccount() {
   const user = useSync((s) => s.user);
   return (
-    <div className="flex flex-col gap-2 border-t pt-4">
+    <div className="flex flex-col gap-2 border-t-2 border-ink pt-4">
       {!user && (
         <div className="flex items-center justify-between">
           <SyncStatusLine />
@@ -130,7 +130,7 @@ function SidebarAccount() {
 function MobileBar() {
   const user = useSync((s) => s.user);
   return (
-    <header className="sticky top-0 z-10 flex items-center justify-between border-b bg-background/85 px-4 py-3 backdrop-blur lg:hidden">
+    <header className="sticky top-0 z-10 flex items-center justify-between border-b-2 border-ink bg-background/90 px-4 py-3 backdrop-blur lg:hidden">
       <Brand />
       <div className="flex items-center gap-1">
         {!user && <ThemeToggle />}
@@ -145,12 +145,20 @@ function PageHeader({ now }: { now: Date }) {
   const undo = usePrep((s) => s.undo);
   const h = new Date().getHours();
   const greeting = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  const left = Math.max(0, daysBetween(now, deadline()));
 
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p className="text-sm text-muted-foreground">{longDate(now)}</p>
-        <h1 className="text-2xl font-semibold tracking-tight">{greeting}</h1>
+    <div className="flex flex-wrap items-end justify-between gap-4 pt-2">
+      <div className="flex flex-col gap-4">
+        <span className="eyebrow inline-flex w-fit items-center gap-2 border-2 border-ink bg-card px-3 py-1.5">
+          <span className="size-2 rounded-full bg-primary" />
+          {longDate(now)}
+        </span>
+        <h1 className="display text-5xl sm:text-6xl">
+          {greeting}.
+          <br />
+          <span className="text-brand-text">{left} days to go.</span>
+        </h1>
       </div>
       <Button variant="outline" onClick={undo} disabled={!canUndo}>
         <Undo2 /> Undo
@@ -164,7 +172,7 @@ function SampleNotice() {
   const startFresh = usePrep((s) => s.startFresh);
   if (!sample) return null;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed bg-muted/40 px-4 py-3 text-sm">
+    <div className="brut flex flex-wrap items-center justify-between gap-3 bg-card px-4 py-3 text-sm">
       <span>
         <span className="font-medium">Sample data.</span>{" "}
         <span className="text-muted-foreground">Explore the app, then start fresh with your own numbers.</span>
@@ -177,7 +185,7 @@ function SampleNotice() {
 function Footer() {
   const user = useSync((s) => s.user);
   return (
-    <footer className="border-t pt-6 text-xs text-muted-foreground">
+    <footer className="eyebrow border-t-2 border-ink pt-6 text-muted-foreground">
       {user
         ? `Synced to ${user.email}. A copy is also kept on this device, so it works offline.`
         : "Saved on this device only. Sign in to keep your progress on every device."}

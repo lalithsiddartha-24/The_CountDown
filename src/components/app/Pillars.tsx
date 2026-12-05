@@ -21,14 +21,14 @@ export function PillarsSection({ now }: { now: Date }) {
   return (
     <section id="pillars" className="grid gap-4">
       <Card>
-        <CardHeader className="border-b">
+        <CardHeader className="border-b-2 border-ink">
           <CardTitle>Pillars</CardTitle>
           <CardDescription>
             + logs one item for today. Click a number to correct it without logging. The dark tick marks today&apos;s pace.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
-          <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem] gap-4 px-4 pb-2 text-xs font-medium text-muted-foreground lg:grid">
+          <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem] eyebrow gap-4 px-5 pb-2 text-muted-foreground uppercase lg:grid">
             <span>Pillar</span>
             <span>Progress</span>
             <span className="text-right">Done</span>
@@ -58,7 +58,7 @@ function CounterRow({ id, now }: { id: CounterId; now: Date }) {
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem]">
       <div className="min-w-0">
         <div className="flex items-center gap-2 font-medium">
-          <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[id] }} />
+          <span className="size-3 border-2 border-ink" style={{ background: PILLAR_COLOR[id] }} />
           {p.name}
         </div>
         <div className="mt-0.5 text-xs text-muted-foreground">
@@ -192,8 +192,8 @@ function ProjectsCard({ now }: { now: Date }) {
                       >
                         <span
                           className={cn(
-                            "grid size-4 flex-none place-items-center rounded-[4px] border",
-                            on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background",
+                            "grid size-4.5 flex-none place-items-center border-2 border-ink",
+                            on ? "bg-primary text-primary-foreground" : "bg-card",
                           )}
                         >
                           {on && <Check className="size-3" strokeWidth={3} />}

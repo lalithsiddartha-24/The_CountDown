@@ -17,11 +17,11 @@ export function PaceBar({
   const v = Math.min(1, Math.max(0, value)) * 100;
   const p = pace === undefined ? undefined : Math.min(1, Math.max(0, pace)) * 100;
   return (
-    <div className={cn("relative h-2 w-full rounded-full bg-muted", className)}>
-      <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${v}%`, background: color }} />
+    <div className={cn("relative h-3 w-full border-2 border-ink bg-card", className)}>
+      <div className="h-full transition-[width] duration-500" style={{ width: `${v}%`, background: color }} />
       {p !== undefined && (
         <div
-          className="absolute -top-1 -bottom-1 w-0.5 -translate-x-1/2 rounded-full bg-foreground/70"
+          className="absolute -top-1.5 -bottom-1.5 w-[3px] -translate-x-1/2 bg-foreground"
           style={{ left: `${p}%` }}
           title="Where the pace says you should be today"
         />

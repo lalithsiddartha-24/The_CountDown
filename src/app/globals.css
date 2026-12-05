@@ -5,90 +5,103 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Neutral, product-style theme (shadcn tokens) with one blue accent.
- * Pillar colours are muted so the data reads, not the decoration.
+ * Brutalist paper theme: warm paper, ink outlines, hard offset shadows,
+ * square corners and one flame-orange accent.
+ * --ink is the outline colour; --ink-shadow the hard drop shadow.
  */
 :root {
-  --background: oklch(0.985 0.002 247);
-  --foreground: oklch(0.21 0.02 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.02 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.02 265);
-  --primary: oklch(0.21 0.02 265);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.965 0.004 247);
-  --secondary-foreground: oklch(0.21 0.02 265);
-  --muted: oklch(0.965 0.004 247);
-  --muted-foreground: oklch(0.52 0.02 257);
-  --accent: oklch(0.955 0.006 247);
-  --accent-foreground: oklch(0.21 0.02 265);
-  --destructive: oklch(0.577 0.215 27);
-  --border: oklch(0.92 0.005 247);
-  --input: oklch(0.92 0.005 247);
-  --ring: oklch(0.62 0.17 255);
-  --brand: oklch(0.55 0.2 260);
-  --success: oklch(0.6 0.14 155);
-  --warning: oklch(0.7 0.15 70);
+  --background: #f6f4ef;
+  --foreground: #130e0b;
+  --card: #fdfcf9;
+  --card-foreground: #130e0b;
+  --popover: #fdfcf9;
+  --popover-foreground: #130e0b;
+  --primary: #f25820;
+  --primary-foreground: #130e0b;
+  --secondary: #e9e4da;
+  --secondary-foreground: #130e0b;
+  --muted: #e9e4da;
+  --muted-foreground: #5e5249;
+  --accent: #e9e4da;
+  --accent-foreground: #130e0b;
+  --destructive: oklch(0.52 0.19 27);
+  --border: #cecac2;
+  --input: #130e0b;
+  --ring: #130e0b;
+  --ink: #130e0b;
+  --ink-shadow: #130e0b;
+  --brand: #f25820;
+  --brand-text: #a93a0c;
+  --success: oklch(0.5 0.12 150);
+  --warning: oklch(0.62 0.14 65);
+  --dot: rgb(19 14 11 / 0.13);
   /* Pillars: coding, aptitude, CS, projects. */
-  --chart-1: oklch(0.55 0.2 260);
-  --chart-2: oklch(0.65 0.12 195);
-  --chart-3: oklch(0.58 0.18 300);
-  --chart-4: oklch(0.72 0.15 70);
-  --chart-5: oklch(0.6 0.02 257);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.975 0.003 247);
-  --sidebar-foreground: oklch(0.21 0.02 265);
-  --sidebar-primary: oklch(0.21 0.02 265);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.94 0.006 247);
-  --sidebar-accent-foreground: oklch(0.21 0.02 265);
-  --sidebar-border: oklch(0.92 0.005 247);
-  --sidebar-ring: oklch(0.62 0.17 255);
+  --chart-1: #f25820;
+  --chart-2: #2e6450;
+  --chart-3: #3d4fb0;
+  --chart-4: #d49a12;
+  --chart-5: #8a7f75;
+  --radius: 0rem;
+  --sidebar: #efebe3;
+  --sidebar-foreground: #130e0b;
+  --sidebar-primary: #130e0b;
+  --sidebar-primary-foreground: #f6f4ef;
+  --sidebar-accent: #130e0b;
+  --sidebar-accent-foreground: #f6f4ef;
+  --sidebar-border: #130e0b;
+  --sidebar-ring: #130e0b;
 }
 
 .dark {
-  --background: oklch(0.155 0.008 265);
-  --foreground: oklch(0.96 0.003 247);
-  --card: oklch(0.19 0.01 265);
-  --card-foreground: oklch(0.96 0.003 247);
-  --popover: oklch(0.2 0.01 265);
-  --popover-foreground: oklch(0.96 0.003 247);
-  --primary: oklch(0.96 0.003 247);
-  --primary-foreground: oklch(0.2 0.01 265);
-  --secondary: oklch(0.25 0.01 265);
-  --secondary-foreground: oklch(0.96 0.003 247);
-  --muted: oklch(0.24 0.01 265);
-  --muted-foreground: oklch(0.68 0.015 257);
-  --accent: oklch(0.26 0.012 265);
-  --accent-foreground: oklch(0.96 0.003 247);
+  --background: #130e0b;
+  --foreground: #f3efe6;
+  --card: #1d1814;
+  --card-foreground: #f3efe6;
+  --popover: #1d1814;
+  --popover-foreground: #f3efe6;
+  --primary: #f25820;
+  --primary-foreground: #130e0b;
+  --secondary: #2a231d;
+  --secondary-foreground: #f3efe6;
+  --muted: #2a231d;
+  --muted-foreground: #b3a89c;
+  --accent: #2a231d;
+  --accent-foreground: #f3efe6;
   --destructive: oklch(0.68 0.19 25);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.65 0.17 255);
-  --brand: oklch(0.68 0.16 258);
+  --border: #3a322b;
+  --input: #f3efe6;
+  --ring: #f3efe6;
+  --ink: #f3efe6;
+  --ink-shadow: #f25820;
+  --brand: #f25820;
+  --brand-text: #ff8a5c;
   --success: oklch(0.72 0.14 155);
-  --warning: oklch(0.78 0.14 75);
-  --chart-1: oklch(0.68 0.16 258);
-  --chart-2: oklch(0.74 0.11 195);
-  --chart-3: oklch(0.7 0.15 300);
-  --chart-4: oklch(0.8 0.14 75);
-  --chart-5: oklch(0.6 0.02 257);
-  --sidebar: oklch(0.17 0.009 265);
-  --sidebar-foreground: oklch(0.96 0.003 247);
-  --sidebar-primary: oklch(0.96 0.003 247);
-  --sidebar-primary-foreground: oklch(0.2 0.01 265);
-  --sidebar-accent: oklch(0.24 0.01 265);
-  --sidebar-accent-foreground: oklch(0.96 0.003 247);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.65 0.17 255);
+  --warning: oklch(0.8 0.14 75);
+  --dot: rgb(243 239 230 / 0.09);
+  --chart-1: #ff6a33;
+  --chart-2: #4fa585;
+  --chart-3: #7b8cf0;
+  --chart-4: #e8b23a;
+  --chart-5: #8a7f75;
+  --sidebar: #19140f;
+  --sidebar-foreground: #f3efe6;
+  --sidebar-primary: #f3efe6;
+  --sidebar-primary-foreground: #130e0b;
+  --sidebar-accent: #f3efe6;
+  --sidebar-accent-foreground: #130e0b;
+  --sidebar-border: #f3efe6;
+  --sidebar-ring: #f3efe6;
 }
 
 @theme inline {
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jb-mono);
+  --font-display: var(--font-anton);
+  --font-heading: var(--font-anton);
   --color-brand: var(--brand);
+  --color-brand-text: var(--brand-text);
+  --color-ink: var(--ink);
+  --color-ink-shadow: var(--ink-shadow);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -135,6 +148,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Faint dot grid, like graph paper. */
+    background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+    background-size: 22px 22px;
   }
   html {
     scroll-padding-top: 24px;
@@ -146,4 +162,40 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Ink outline + hard offset shadow. */
+@utility brut {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 0 var(--ink-shadow);
+}
+@utility brut-sm {
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 0 var(--ink-shadow);
+}
+/* Buttons sink into their shadow when pressed. */
+@utility brut-press {
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 var(--ink-shadow);
+  }
+  &:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--ink-shadow);
+  }
+}
+/* Big condensed display type. */
+@utility display {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+}
+/* Small monospace label, e.g. section eyebrows. */
+@utility eyebrow {
+  font-family: var(--font-jb-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
