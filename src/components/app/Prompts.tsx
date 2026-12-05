@@ -1,0 +1,157 @@
+"use client";
+
+import { Check, Copy } from "lucide-react";
+import { useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { PROJECT_NAMES, type ProjectName } from "@/lib/config";
+import { buildPrompt, PROMPT_TABS, type PromptId } from "@/lib/prompts";
+import type { PromptInputs } from "@/lib/types";
+import { usePrep } from "@/store/usePrep";
+
+type Field = { key: keyof PromptInputs; label: string; kind?: "area" | "project" | "level" };
+
+const INPUTS: Record<PromptId, Field[]> = {
+  daily: [],
+  dsa: [
+    { key: "dsaTopic", label: "Topic" },
+    { key: "dsaProblem", label: "Problem" },
+  ],
+  apt: [
+    { key: "aptTopic", label: "Topic" },
+    { key: "aptLevel", label: "Your level", kind: "level" },
+  ],
+  cs: [{ key: "csTopic", label: "Topic" }],
+  proj: [
+    { key: "project", label: "Project", kind: "project" },
+    { key: "stuck", label: "Stuck on (error or description)", kind: "area" },
+  ],
+  mock: [{ key: "project", label: "Project for the project question", kind: "project" }],
+};
+
+export function Prompts({ now }: { now: Date }) {
+  const data = usePrep((s) => s.data);
+  const setInput = usePrep((s) => s.setInput);
+  const [tab, setTab] = useState<PromptId>(now.getDay() === 0 ? "mock" : "daily");
+  const [copied, setCopied] = useState<"" | "ok" | "select">("");
+  const pre = useRef<HTMLPreElement>(null);
+  const text = buildPrompt(tab, data, now);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied("ok");
+    } catch {
+      const range = document.createRange();
+      if (pre.current) range.selectNodeContents(pre.current);
+      const sel = getSelection();
+      sel?.removeAllRanges();
+      sel?.addRange(range);
+      setCopied("select");
+    }
+    setTimeout(() => setCopied(""), 2500);
+  }
+
+  return (
+    <Card id="prompts">
+      <CardHeader className="border-b">
+        <CardTitle>Coach prompts</CardTitle>
+        <CardDescription>Your six coaching prompts, filled in with today&apos;s numbers. Copy one into Claude.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-5">
+        <Tabs value={tab} onValueChange={(v) => setTab(v as PromptId)}>
+          <div className="overflow-x-auto">
+            <TabsList variant="line">
+              {PROMPT_TABS.map((t) => (
+                <TabsTrigger key={t.id} value={t.id} className="flex-none px-3">
+                  {t.name}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
+        </Tabs>
+
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div className="flex flex-col gap-4">
+            {tab === "daily" && (
+              <p className="text-sm text-muted-foreground">
+                Built from your pillar numbers and the Today card. Nothing to fill in here.
+              </p>
+            )}
+            {tab === "cs" && (
+              <p className="text-sm text-muted-foreground">
+                Subject: <span className="font-medium text-foreground">{data.subject}</span> (change it in Pillars).
+              </p>
+            )}
+            {INPUTS[tab].map((f) => (
+              <div key={f.key} className="grid gap-1.5">
+                <Label htmlFor={`p-${f.key}`}>{f.label}</Label>
+                {f.kind === "project" ? (
+                  <ToggleGroup
+                    value={[data.inputs.project]}
+                    onValueChange={(v) => v[0] && setInput("project", v[0] as ProjectName)}
+                    variant="outline"
+                    size="sm"
+                    spacing={0}
+                    className="flex-wrap"
+                  >
+                    {PROJECT_NAMES.map((n) => (
+                      <ToggleGroupItem key={n} value={n} className="px-3 text-xs">
+                        {n}
+                      </ToggleGroupItem>
+                    ))}
+                  </ToggleGroup>
+                ) : f.kind === "level" ? (
+                  <ToggleGroup
+                    value={[data.inputs.aptLevel]}
+                    onValueChange={(v) => v[0] && setInput("aptLevel", v[0] as PromptInputs["aptLevel"])}
+                    variant="outline"
+                    size="sm"
+                    spacing={0}
+                  >
+                    <ToggleGroupItem value="beginner" className="px-3 text-xs">
+                      Beginner
+                    </ToggleGroupItem>
+                    <ToggleGroupItem value="have done basics" className="px-3 text-xs">
+                      Done the basics
+                    </ToggleGroupItem>
+                  </ToggleGroup>
+                ) : f.kind === "area" ? (
+                  <Textarea
+                    id={`p-${f.key}`}
+                    className="min-h-24"
+                    value={data.inputs[f.key]}
+                    onChange={(e) => setInput(f.key, e.target.value as never)}
+                  />
+                ) : (
+                  <Input id={`p-${f.key}`} value={data.inputs[f.key]} onChange={(e) => setInput(f.key, e.target.value as never)} />
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="overflow-hidden rounded-lg border">
+            <div className="flex items-center justify-between border-b bg-muted/50 px-3 py-1.5">
+              <span className="text-xs text-muted-foreground">{PROMPT_TABS.find((t) => t.id === tab)?.name} prompt</span>
+              <Button variant="ghost" size="sm" onClick={copy}>
+                {copied === "ok" ? <Check /> : <Copy />}
+                {copied === "ok" ? "Copied" : copied === "select" ? "Press Ctrl+C" : "Copy"}
+              </Button>
+            </div>
+            <pre
+              ref={pre}
+              className="max-h-[460px] overflow-auto bg-card p-4 font-mono text-[12.5px] leading-relaxed break-words whitespace-pre-wrap"
+            >
+              {text}
+            </pre>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

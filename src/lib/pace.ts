@@ -1,0 +1,97 @@
+import {
+  COUNTERS,
+  PROJECT_NAMES,
+  PROJECT_TOTAL,
+  PROJECTS,
+  type PillarId,
+  type ProjectName,
+  TOTALS,
+} from "./config";
+import { daysBetween, deadline, parseKey } from "./dates";
+import type { DayLog, PrepData } from "./types";
+
+export type Pillar = {
+  id: PillarId;
+  name: string;
+  unit: string;
+  done: number;
+  total: number;
+  /** Where a steady pace from the start date would be by today. */
+  expected: number;
+  /** done − expected: positive is ahead. */
+  gap: number;
+  /** How many per week are needed from today to finish on time. */
+  perWeek: number;
+  behind: boolean;
+};
+
+export function nextMilestone(d: PrepData) {
+  for (const name of PROJECT_NAMES) {
+    const i = d.projects[name].indexOf(false);
+    if (i > -1) return { name, index: i, title: PROJECTS[name][i] };
+  }
+  return null;
+}
+
+export function projectStep(d: PrepData, name: ProjectName) {
+  const i = d.projects[name].indexOf(false);
+  return i < 0
+    ? "all 4 weeks done, polishing"
+    : `week ${i + 1}: ${PROJECTS[name][i]}`;
+}
+
+export const milestonesDone = (d: PrepData) =>
+  PROJECT_NAMES.reduce((n, p) => n + d.projects[p].filter(Boolean).length, 0);
+
+export function pillars(d: PrepData, now: Date): Pillar[] {
+  const start = parseKey(d.start);
+  const span = Math.max(1, daysBetween(start, deadline()));
+  const elapsed = Math.min(span, Math.max(0, daysBetween(start, now)));
+  const daysLeft = Math.max(1, daysBetween(now, deadline()));
+
+  const make = (
+    id: PillarId,
+    name: string,
+    unit: string,
+    done: number,
+    total: number,
+  ): Pillar => {
+    const expected = (total * elapsed) / span;
+    const gap = done - expected;
+    // Projects move in big steps, so allow half a milestone of slack; others one item.
+    const slack = id === "proj" ? 0.5 : 1;
+    return {
+      id,
+      name,
+      unit,
+      done,
+      total,
+      expected,
+      gap,
+      perWeek: Math.max(0, total - done) / (daysLeft / 7),
+      behind: gap < -slack,
+    };
+  };
+
+  return [
+    ...COUNTERS.map((c) => make(c.id, c.name, c.unit, d.counts[c.id], TOTALS[c.id])),
+    make("proj", "Projects", "milestones", milestonesDone(d), PROJECT_TOTAL),
+  ];
+}
+
+export const activity = (e?: DayLog) => (e ? e.c + e.a + e.s + e.p : 0);
+
+/** Consecutive days with logged work, ending today (or yesterday if today is empty). */
+export function streak(log: Record<string, DayLog>, now: Date, key: (d: Date) => string) {
+  let d = new Date(now);
+  if (!activity(log[key(d)])) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (activity(log[key(d)])) {
+    n++;
+    d = new Date(d);
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+
+export const round1 = (n: number) => Math.round(n * 10) / 10;

@@ -1,0 +1,220 @@
+"use client";
+
+import { Check, Minus, Plus } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { COUNTERS, type CounterId, PROJECT_NAMES, PROJECTS, SUBJECTS, type Subject, TOTALS } from "@/lib/config";
+import { dayKey } from "@/lib/dates";
+import { nextMilestone, pillars, round1 } from "@/lib/pace";
+import { PILLAR_COLOR } from "@/lib/stats";
+import { cn } from "@/lib/utils";
+import { usePrep } from "@/store/usePrep";
+import { PaceBar } from "./PaceBar";
+
+const LOG_KEY = { coding: "c", apt: "a", cs: "s" } as const;
+
+export function PillarsSection({ now }: { now: Date }) {
+  return (
+    <section id="pillars" className="grid gap-4">
+      <Card>
+        <CardHeader className="border-b">
+          <CardTitle>Pillars</CardTitle>
+          <CardDescription>
+            + logs one item for today. Click a number to correct it without logging. The dark tick marks today&apos;s pace.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="px-0">
+          <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem] gap-4 px-4 pb-2 text-xs font-medium text-muted-foreground lg:grid">
+            <span>Pillar</span>
+            <span>Progress</span>
+            <span className="text-right">Done</span>
+            <span>Status</span>
+            <span className="text-right">Per week</span>
+            <span className="text-right">Update</span>
+          </div>
+          <div className="divide-y">
+            {COUNTERS.map((c) => (
+              <CounterRow key={c.id} id={c.id} now={now} />
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+      <ProjectsCard now={now} />
+    </section>
+  );
+}
+
+function CounterRow({ id, now }: { id: CounterId; now: Date }) {
+  const data = usePrep((s) => s.data);
+  const { bump, setSubject } = usePrep.getState();
+  const p = pillars(data, now).find((x) => x.id === id)!;
+  const today = data.log[dayKey(now)]?.[LOG_KEY[id]] ?? 0;
+
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem]">
+      <div className="min-w-0">
+        <div className="flex items-center gap-2 font-medium">
+          <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[id] }} />
+          {p.name}
+        </div>
+        <div className="mt-0.5 text-xs text-muted-foreground">
+          {today ? `+${today} today` : "Nothing logged today"}
+          {id === "cs" && ` · ${data.subject}`}
+        </div>
+      </div>
+
+      <div className="col-span-2 row-start-2 flex flex-col gap-2 lg:col-span-1 lg:row-start-auto">
+        <PaceBar value={p.done / p.total} pace={p.expected / p.total} color={PILLAR_COLOR[id]} />
+        {id === "cs" && (
+          <ToggleGroup
+            value={[data.subject]}
+            onValueChange={(v) => v[0] && setSubject(v[0] as Subject)}
+            variant="outline"
+            size="sm"
+            spacing={0}
+            aria-label="Current CS subject"
+          >
+            {SUBJECTS.map((s) => (
+              <ToggleGroupItem key={s} value={s} className="px-3 text-xs">
+                {s}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        )}
+      </div>
+
+      <div className="hidden text-right lg:block">
+        <CountInput key={p.done} id={id} value={p.done} />
+        <span className="text-sm text-muted-foreground"> / {p.total}</span>
+      </div>
+
+      <div className="hidden lg:block">
+        <StatusBadge gap={p.gap} behind={p.behind} />
+      </div>
+
+      <div className="hidden text-right text-sm tabular-nums lg:block">{round1(p.perWeek)}</div>
+
+      <div className="row-start-1 flex items-center justify-end gap-1.5 lg:row-start-auto">
+        <span className="mr-1 text-sm tabular-nums lg:hidden">
+          {p.done}/{p.total}
+        </span>
+        <Button variant="outline" size="icon" aria-label={`Minus one ${p.name}`} onClick={() => bump(id, -1)}>
+          <Minus />
+        </Button>
+        <Button size="icon" aria-label={`Plus one ${p.name}`} onClick={() => bump(id, 1)}>
+          <Plus />
+        </Button>
+      </div>
+
+      <div className="col-span-2 flex items-center justify-between text-xs text-muted-foreground lg:hidden">
+        <StatusBadge gap={p.gap} behind={p.behind} />
+        <span>{round1(p.perWeek)} per week needed</span>
+      </div>
+    </div>
+  );
+}
+
+function StatusBadge({ gap, behind }: { gap: number; behind: boolean }) {
+  return (
+    <Badge variant="outline" className={cn("tabular-nums", behind ? "text-destructive" : "text-success")}>
+      <span className={cn("size-1.5 rounded-full", behind ? "bg-destructive" : "bg-success")} />
+      {gap >= 0 ? `${round1(gap)} ahead` : `${round1(-gap)} behind`}
+    </Badge>
+  );
+}
+
+/** Editable total. Keeps a draft so typing "1" on the way to "12" doesn't save. */
+function CountInput({ id, value }: { id: CounterId; value: number }) {
+  const setCount = usePrep((s) => s.setCount);
+  const [draft, setDraft] = useState(String(value));
+  return (
+    <input
+      type="number"
+      min={0}
+      max={TOTALS[id]}
+      aria-label="Total done"
+      className="w-12 rounded-md bg-transparent text-right text-sm font-medium tabular-nums outline-none hover:bg-muted focus:bg-muted [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={() => Number(draft) !== value && setCount(id, Number(draft))}
+      onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+    />
+  );
+}
+
+function ProjectsCard({ now }: { now: Date }) {
+  const data = usePrep((s) => s.data);
+  const toggle = usePrep((s) => s.toggleMilestone);
+  const next = nextMilestone(data);
+  const p = pillars(data, now).find((x) => x.id === "proj")!;
+
+  return (
+    <Card id="projects">
+      <CardHeader className="border-b">
+        <CardTitle>Projects</CardTitle>
+        <CardDescription>Four weekly milestones per project. Tick one off when it&apos;s working end to end.</CardDescription>
+        <CardAction className="flex items-center gap-2">
+          <span className="text-sm text-muted-foreground tabular-nums">{p.done} / 12</span>
+          <StatusBadge gap={p.gap} behind={p.behind} />
+        </CardAction>
+      </CardHeader>
+      <CardContent className="grid gap-6 md:grid-cols-3">
+        {PROJECT_NAMES.map((name) => {
+          const steps = data.projects[name];
+          const n = steps.filter(Boolean).length;
+          return (
+            <div key={name} className="flex flex-col gap-3">
+              <div className="flex items-baseline justify-between">
+                <h3 className="font-medium">{name}</h3>
+                <span className="text-xs text-muted-foreground tabular-nums">{n}/4</span>
+              </div>
+              <PaceBar value={n / 4} color={PILLAR_COLOR.proj} />
+              <ul className="flex flex-col">
+                {PROJECTS[name].map((t, i) => {
+                  const on = steps[i];
+                  const isNext = next?.name === name && next.index === i;
+                  return (
+                    <li key={t}>
+                      <button
+                        aria-pressed={on}
+                        onClick={() => {
+                          toggle(name, i);
+                          if (!on) toast.success("Milestone completed", { description: `${name}, week ${i + 1}: ${t}` });
+                        }}
+                        className={cn(
+                          "flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-sm transition-colors hover:bg-muted",
+                          isNext && "bg-muted/60",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "grid size-4 flex-none place-items-center rounded-[4px] border",
+                            on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background",
+                          )}
+                        >
+                          {on && <Check className="size-3" strokeWidth={3} />}
+                        </span>
+                        <span className={cn("flex-1", on && "text-muted-foreground line-through")}>
+                          <span className="text-muted-foreground">W{i + 1}</span> {t}
+                        </span>
+                        {isNext && (
+                          <Badge variant="secondary" className="text-[10px]">
+                            Next
+                          </Badge>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+      </CardContent>
+    </Card>
+  );
+}
