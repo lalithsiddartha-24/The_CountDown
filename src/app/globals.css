@@ -199,3 +199,31 @@
   font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
+
+/* Tick the mascot. */
+@keyframes tick-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes tick-wave {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-18deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-14deg); }
+  80% { transform: rotate(6deg); }
+}
+@keyframes tick-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes tick-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.tick-bob { animation: tick-bob 2.8s ease-in-out infinite; }
+.tick-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: tick-wave 1.2s ease-in-out 1; }
+.tick-blink { transform-box: fill-box; transform-origin: center; animation: tick-blink 4.5s infinite; }
+.tick-pop { transform-origin: bottom right; animation: tick-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .tick-bob, .tick-wave, .tick-blink, .tick-pop { animation: none; }
+}
