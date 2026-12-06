@@ -61,7 +61,7 @@ function Checklist({ now }: { now: Date }) {
         <CardTitle className="text-2xl">Today&apos;s checklist</CardTitle>
         <CardDescription>Five things. Tick them off as you go.</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col divide-y-2 divide-dashed divide-border">
+      <CardContent className="flex flex-col divide-y">
         <Block
           color={PILLAR_COLOR.coding}
           title="DSA"
@@ -134,7 +134,7 @@ function Checklist({ now }: { now: Date }) {
               }}
               className="flex w-full items-center gap-3 text-left text-sm hover:underline"
             >
-              <span className="grid size-6 flex-none place-items-center border-2 border-ink bg-card" />
+              <span className="grid size-5 flex-none place-items-center rounded-[6px] border border-ink bg-card shadow-xs" />
               <span>
                 {next.title}
                 <span className="block text-xs text-muted-foreground">Tick when it works end to end.</span>
@@ -196,7 +196,7 @@ function Block({ color, title, meta, children }: { color: string; title: string;
     <section className="flex flex-col gap-3 py-5 first:pt-0 last:pb-0">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="flex items-center gap-2 font-semibold">
-          <span className="size-3 border-2 border-ink" style={{ background: color }} />
+          <span className="size-2.5 rounded-full" style={{ background: color }} />
           {title}
         </h2>
         <span className="eyebrow truncate text-muted-foreground">{meta}</span>
@@ -232,11 +232,11 @@ function PaceCard({ now }: { now: Date }) {
       <CardContent className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <div className="eyebrow text-muted-foreground uppercase">Streak</div>
+            <div className="eyebrow text-muted-foreground">Streak</div>
             <div className="display text-4xl tabular-nums">{s}d</div>
           </div>
           <div>
-            <div className="eyebrow text-muted-foreground uppercase">Overall</div>
+            <div className="eyebrow text-muted-foreground">Overall</div>
             <div className="display text-4xl tabular-nums">{round1(o.done)}%</div>
           </div>
         </div>
@@ -244,7 +244,7 @@ function PaceCard({ now }: { now: Date }) {
           {ps.map((p) => (
             <li key={p.id} className="flex items-center justify-between gap-2">
               <span className="flex items-center gap-2">
-                <span className="size-2.5 border border-ink" style={{ background: PILLAR_COLOR[p.id] }} />
+                <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[p.id] }} />
                 {p.name}
               </span>
               <span className={cn("tabular-nums", p.behind ? "text-destructive" : "text-muted-foreground")}>
@@ -267,7 +267,7 @@ function NoteCard({ now }: { now: Date }) {
   return (
     <Card size="sm">
       <CardContent className="grid gap-2">
-        <label htmlFor="today-note" className="eyebrow text-muted-foreground uppercase">
+        <label htmlFor="today-note" className="eyebrow text-muted-foreground">
           Note for tonight
         </label>
         <Textarea
@@ -297,7 +297,7 @@ function SampleNotice() {
   const startFresh = usePrep((s) => s.startFresh);
   if (!sample) return null;
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-dashed border-ink px-4 py-3 text-sm">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-card px-4 py-3 text-sm shadow-(--shadow-soft)">
       <span>
         <span className="font-medium">You&apos;re looking at sample data.</span>{" "}
         <span className="text-muted-foreground">Start fresh when you&apos;re ready to track your own.</span>

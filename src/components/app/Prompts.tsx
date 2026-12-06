@@ -66,15 +66,17 @@ export function Prompts({ now }: { now: Date }) {
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <Tabs value={tab} onValueChange={(v) => setTab(v as PromptId)}>
-          <div className="overflow-x-auto">
-            <TabsList variant="line">
-              {PROMPT_TABS.map((t) => (
-                <TabsTrigger key={t.id} value={t.id} className="flex-none px-3">
-                  {t.name}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </div>
+          <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-2xl bg-muted p-1 group-data-horizontal/tabs:h-auto">
+            {PROMPT_TABS.map((t) => (
+              <TabsTrigger
+                key={t.id}
+                value={t.id}
+                className="h-8 flex-none rounded-full px-3.5 data-active:bg-card data-active:shadow-(--shadow-soft) dark:data-active:bg-card"
+              >
+                {t.name}
+              </TabsTrigger>
+            ))}
+          </TabsList>
         </Tabs>
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
@@ -99,7 +101,7 @@ export function Prompts({ now }: { now: Date }) {
                     onValueChange={(v) => v[0] && setInput("project", v[0] as ProjectName)}
                     variant="outline"
                     size="sm"
-                    spacing={0}
+                    spacing={1}
                     className="flex-wrap"
                   >
                     {PROJECT_NAMES.map((n) => (
@@ -137,9 +139,9 @@ export function Prompts({ now }: { now: Date }) {
             ))}
           </div>
 
-          <div className="brut-sm overflow-hidden">
-            <div className="flex items-center justify-between border-b-2 border-ink bg-foreground px-3 py-1.5 text-background">
-              <span className="eyebrow uppercase">{PROMPT_TABS.find((t) => t.id === tab)?.name} prompt</span>
+          <div className="overflow-hidden rounded-xl border">
+            <div className="flex items-center justify-between border-b bg-muted/60 px-3 py-1.5">
+              <span className="eyebrow">{PROMPT_TABS.find((t) => t.id === tab)?.name} prompt</span>
               <Button size="sm" onClick={copy}>
                 {copied === "ok" ? <Check /> : <Copy />}
                 {copied === "ok" ? "Copied" : copied === "select" ? "Press Ctrl+C" : "Copy"}
@@ -165,7 +167,7 @@ function FromSprint({ now }: { now: Date }) {
   const { next } = sprintToday(dsa, now);
   if (!next) return null;
   return (
-    <div className="flex flex-col gap-2 border-2 border-dashed border-ink p-3 text-sm">
+    <div className="flex flex-col gap-2 rounded-xl border border-dashed border-input bg-muted/40 p-3 text-sm">
       <span>
         Next in your sprint: <span className="font-medium">LC {next.no} {next.title}</span>
       </span>

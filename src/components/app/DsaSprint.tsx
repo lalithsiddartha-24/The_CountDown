@@ -49,12 +49,12 @@ export function SprintHeader({ now }: { now: Date }) {
             </Button>
           </div>
         ) : (
-          <div className="grid gap-5 md:grid-cols-[repeat(4,minmax(0,1fr))]">
+          <div className="grid grid-cols-3 gap-5 md:grid-cols-4">
             <Stat label="Day" value={`${Math.min(st.day, st.sprint.days)}`} suffix={`/ ${st.sprint.days}`} />
             <Stat label="Solved" value={`${st.done}`} suffix={`/ ${st.total}`} />
             <Stat label="Target date" value={st.endDate ? shortDate(st.endDate) : "–"} />
-            <div className="grid gap-1.5">
-              <Label htmlFor="sprint-start" className="eyebrow text-muted-foreground uppercase">
+            <div className="col-span-3 grid gap-1.5 md:col-span-1">
+              <Label htmlFor="sprint-start" className="eyebrow text-muted-foreground">
                 Started on
               </Label>
               <Input
@@ -65,7 +65,7 @@ export function SprintHeader({ now }: { now: Date }) {
                 onChange={(e) => e.target.value && startSprint(e.target.value)}
               />
             </div>
-            <div className="md:col-span-4">
+            <div className="col-span-3 md:col-span-4">
               <Badge variant="outline" className={cn("mb-3 tabular-nums", gap < -1 ? "text-destructive" : "text-success")}>
                 {st.finished ? "Complete" : gap >= 0 ? (gap === 0 ? "On track" : `${gap} ahead of plan`) : `${-gap} behind plan`}
               </Badge>
@@ -88,8 +88,8 @@ export function SprintHeader({ now }: { now: Date }) {
 function Stat({ label, value, suffix }: { label: string; value: string; suffix?: string }) {
   return (
     <div>
-      <div className="eyebrow text-muted-foreground uppercase">{label}</div>
-      <div className="display mt-1 text-4xl tabular-nums">
+      <div className="eyebrow text-muted-foreground">{label}</div>
+      <div className="display mt-1 text-3xl tabular-nums sm:text-4xl">
         {value}
         {suffix && <span className="ml-1 text-xl text-muted-foreground">{suffix}</span>}
       </div>
@@ -124,7 +124,7 @@ export function DsaTodayCard({ now }: { now: Date }) {
         )}
         {overdue.length > 0 && (
           <div>
-            <h3 className="eyebrow mb-2 text-destructive uppercase">Catch up · {overdue.length} left from earlier days</h3>
+            <h3 className="eyebrow mb-2 text-destructive">Catch up · {overdue.length} left from earlier days</h3>
             <ul className="flex flex-col gap-2">
               {overdue.slice(0, 4).map((x) => (
                 <ProblemRow key={x.key} item={x} />
@@ -153,7 +153,7 @@ export function NextTarget({ now }: { now: Date }) {
         <CardDescription>What comes after this sprint.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-3">
-        <div className={cn("flex items-start gap-3 border-2 border-dashed border-ink p-3", st.finished && "border-solid bg-primary text-primary-foreground")}>
+        <div className={cn("flex items-start gap-3 rounded-xl border border-dashed border-input bg-muted/40 p-4", st.finished && "border-solid bg-primary text-primary-foreground")}>
           {st.finished ? <Trophy className="mt-0.5 size-5 flex-none" /> : <Lock className="mt-0.5 size-5 flex-none" />}
           <div>
             <div className="display text-lg">{NEXT_TARGET.name}</div>
@@ -209,14 +209,14 @@ export function PlanCard({ now }: { now: Date }) {
           const first = planDate(dsa, g.days[0].day);
           const last = planDate(dsa, g.days.at(-1)!.day);
           return (
-            <div key={g.concept} className={cn("border-2 border-ink", gi === currentIdx && st.started && "shadow-[3px_3px_0_0_var(--primary)]")}>
+            <div key={g.concept} className={cn("overflow-hidden rounded-xl border", gi === currentIdx && st.started && "border-foreground/20 shadow-(--shadow-soft)")}>
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => flip(gi)}
                 className={cn(
                   "flex w-full items-center gap-3 px-3 py-2.5 text-left",
-                  complete ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
+                  complete ? "bg-success/10" : "bg-card hover:bg-muted/60",
                 )}
               >
                 <span className="eyebrow w-6 opacity-60">{String(gi + 1).padStart(2, "0")}</span>
@@ -229,17 +229,17 @@ export function PlanCard({ now }: { now: Date }) {
                 <ChevronDown className={cn("size-4 transition-transform", isOpen && "rotate-180")} />
               </button>
               {isOpen && (
-                <div className="divide-y border-t-2 border-ink bg-card">
+                <div className="divide-y border-t bg-card">
                   {g.days.map((d) => {
                     const date = planDate(dsa, d.day);
                     const isToday = st.started && d.day === st.day;
                     const late = st.started && d.day < st.day && d.items.some((x) => !dsa.done[x.key]);
                     return (
                       <div key={d.day} className={cn("px-3 py-3", isToday && "bg-primary/10")}>
-                        <div className="eyebrow mb-2 flex items-center gap-2 text-muted-foreground uppercase">
+                        <div className="eyebrow mb-2 flex items-center gap-2 text-muted-foreground">
                           Day {d.day}
                           {date && <span>· {shortDate(date)}</span>}
-                          {isToday && <span className="bg-foreground px-1.5 text-background">Today</span>}
+                          {isToday && <span className="rounded-full bg-foreground px-2 text-background">Today</span>}
                           {late && <span className="text-destructive">Overdue</span>}
                         </div>
                         {d.items.length ? (
@@ -271,7 +271,7 @@ export function ProblemRow({ item, big, compact }: { item: PlanItem; big?: boole
   const label = `LC ${item.no} ${item.title}`;
 
   return (
-    <li className={cn("flex items-start gap-3", big && "border-2 border-ink bg-card p-3", compact && "py-1")}>
+    <li className={cn("flex items-start gap-3", big && "rounded-xl border bg-card p-3.5 shadow-xs", compact && "py-1")}>
       <button
         type="button"
         role="checkbox"
@@ -283,9 +283,9 @@ export function ProblemRow({ item, big, compact }: { item: PlanItem; big?: boole
           if (!done) toast.success("Solved", { description: label });
         }}
         className={cn(
-          "mt-0.5 grid flex-none place-items-center border-2 border-ink transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+          "mt-0.5 grid flex-none place-items-center rounded-[6px] border border-ink shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40",
           big ? "size-6" : "size-4.5",
-          done ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
+          done ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
         )}
       >
         {done && <Check className={big ? "size-4" : "size-3"} strokeWidth={3} />}

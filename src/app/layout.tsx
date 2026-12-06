@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Anton, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Libertinus_Serif } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jb-mono" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+const serif = Libertinus_Serif({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-serif-display" });
 
 export const metadata: Metadata = {
   title: "Placement Prep",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("antialiased", inter.variable, anton.variable, mono.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn("antialiased", geist.variable, serif.variable, mono.variable)}>
       <body className="min-h-screen font-sans">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TooltipProvider>{children}</TooltipProvider>

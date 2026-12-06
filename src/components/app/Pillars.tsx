@@ -24,14 +24,14 @@ type RowId = CounterId | "learn";
 export function PillarsSection({ now }: { now: Date }) {
   return (
       <Card>
-        <CardHeader className="border-b-2 border-ink">
+        <CardHeader className="border-b">
           <CardTitle>Pillars</CardTitle>
           <CardDescription>
             Coding and Learning come from their checklists. For the others, + logs one item for today and clicking a number corrects it without logging. The tick marks today&apos;s pace.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
-          <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem] eyebrow gap-4 px-5 pb-2 text-muted-foreground uppercase lg:grid">
+          <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem] eyebrow gap-4 px-5 pb-2 text-muted-foreground lg:grid">
             <span>Pillar</span>
             <span>Progress</span>
             <span className="text-right">Done</span>
@@ -61,7 +61,7 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem]">
       <div className="min-w-0">
         <div className="flex items-center gap-2 font-medium">
-          <span className="size-3 border-2 border-ink" style={{ background: PILLAR_COLOR[id] }} />
+          <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[id] }} />
           {p.name}
         </div>
         <div className="mt-0.5 text-xs text-muted-foreground">
@@ -210,7 +210,7 @@ export function ProjectsCard({ now }: { now: Date }) {
                       >
                         <span
                           className={cn(
-                            "grid size-4.5 flex-none place-items-center border-2 border-ink",
+                            "grid size-4.5 flex-none place-items-center rounded-[6px] border border-ink shadow-xs",
                             on ? "bg-primary text-primary-foreground" : "bg-card",
                           )}
                         >

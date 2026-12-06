@@ -76,7 +76,7 @@ function Kpi({
   return (
     <Card size="sm" className="gap-2">
       <CardHeader>
-        <CardDescription className="eyebrow flex items-center gap-2 uppercase [&_svg]:size-3.5">
+        <CardDescription className="eyebrow flex items-center gap-2 [&_svg]:size-3.5">
           {icon}
           {label}
         </CardDescription>
@@ -111,7 +111,7 @@ function WeekDots({ now }: { now: Date }) {
         const on = activity(log[dayKey(d)]) > 0;
         return (
           <div key={dayKey(d)} className="flex flex-1 flex-col items-center gap-1">
-            <span className={cn("h-2.5 w-full border-2 border-ink", on ? "bg-primary" : "bg-card")} />
+            <span className={cn("h-2 w-full rounded-full", on ? "bg-primary" : "bg-muted")} />
             <span className="text-[10px] text-muted-foreground">{d.toLocaleDateString("en-IN", { weekday: "narrow" })}</span>
           </div>
         );
@@ -138,7 +138,7 @@ export function ProgressChart({ now }: { now: Date }) {
         {last && (
           <CardAction className="text-right">
             <div className="display text-4xl text-brand-text tabular-nums">{last.actual}%</div>
-            <div className="eyebrow text-muted-foreground">TODAY</div>
+            <div className="eyebrow text-muted-foreground">Today</div>
           </CardAction>
         )}
       </CardHeader>

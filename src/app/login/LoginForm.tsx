@@ -59,8 +59,8 @@ export function LoginForm() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-6">
       <div className="flex items-center gap-2.5 self-center">
-        <span className="display grid size-9 place-items-center brut-sm bg-primary text-lg text-primary-foreground">P</span>
-        <span className="display text-xl tracking-wide">Placement Prep</span>
+        <span className="display grid size-9 place-items-center rounded-xl bg-primary text-xl text-primary-foreground shadow-(--shadow-btn)">P</span>
+        <span className="display text-2xl">Placement Prep</span>
       </div>
 
       <Card>
@@ -121,7 +121,7 @@ export function LoginForm() {
             </div>
           )}
           {error && (
-            <p className="mt-4 border-2 border-destructive bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>
+            <p className="mt-4 rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>
           )}
         </CardContent>
 
@@ -139,7 +139,7 @@ export function LoginForm() {
 
 function SetupNote() {
   return (
-    <div className="border-2 border-dashed border-ink bg-muted/50 p-4 text-sm">
+    <div className="rounded-xl border border-dashed border-input bg-muted/50 p-4 text-sm">
       <p className="mb-2 font-medium">Supabase isn&apos;t connected yet</p>
       <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
         <li>Create a project at supabase.com.</li>

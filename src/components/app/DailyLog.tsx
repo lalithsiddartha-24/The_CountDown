@@ -103,7 +103,7 @@ export function ActivityCard({ now }: { now: Date }) {
         </div>
 
         <div>
-          <h3 className="eyebrow mb-1 text-muted-foreground uppercase">Recent days</h3>
+          <h3 className="eyebrow mb-1 text-muted-foreground">Recent days</h3>
           <ul className="divide-y text-sm">
             {recent.length ? (
               recent.map((k) => {
@@ -113,7 +113,7 @@ export function ActivityCard({ now }: { now: Date }) {
                     <time className="w-14 text-muted-foreground tabular-nums">{shortDate(parseKey(k))}</time>
                     {items(e).map(([p, n]) => (
                       <span key={p} className="flex items-center gap-1.5">
-                        <span className="size-2.5 border border-ink" style={{ background: PILLAR_COLOR[p] }} />
+                        <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[p] }} />
                         {n} {NAME[p]}
                       </span>
                     ))}

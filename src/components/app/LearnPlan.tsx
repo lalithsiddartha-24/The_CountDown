@@ -41,7 +41,7 @@ export function LearnHeader({ now }: { now: Date }) {
           </div>
           <div className="flex flex-wrap items-end gap-2">
             <div className="grid gap-1.5">
-              <Label htmlFor="learn-pick" className="eyebrow text-muted-foreground uppercase">
+              <Label htmlFor="learn-pick" className="eyebrow text-muted-foreground">
                 Day 1
               </Label>
               <Input id="learn-pick" type="date" value={pick} min={today} onChange={(e) => e.target.value && setPick(e.target.value)} />
@@ -69,7 +69,7 @@ export function LearnHeader({ now }: { now: Date }) {
         <Stat label="Tasks done" value={`${st.done}`} suffix={`/ ${st.total}`} />
         <Stat label="Finishes" value={st.endDate ? shortDate(st.endDate) : "–"} />
         <div className="col-span-3 grid gap-1.5 md:col-span-1">
-          <Label htmlFor="learn-start" className="eyebrow text-muted-foreground uppercase">
+          <Label htmlFor="learn-start" className="eyebrow text-muted-foreground">
             Day 1 is
           </Label>
           <Input id="learn-start" type="date" value={learn.start ?? ""} onChange={(e) => e.target.value && startLearning(e.target.value)} />
@@ -99,7 +99,7 @@ export function LearnHeader({ now }: { now: Date }) {
 function Stat({ label, value, suffix }: { label: string; value: string; suffix?: string }) {
   return (
     <div>
-      <div className="eyebrow text-muted-foreground uppercase">{label}</div>
+      <div className="eyebrow text-muted-foreground">{label}</div>
       <div className="display mt-1 text-3xl tabular-nums sm:text-4xl">
         {value}
         {suffix && <span className="ml-1 text-base text-muted-foreground sm:text-xl">{suffix}</span>}
@@ -131,7 +131,7 @@ export function LearnTodayCard({ now }: { now: Date }) {
         {(d || st.day < 1) && <DayBody day={d ?? first} big />}
         {st.overdue.length > 0 && (
           <div>
-            <h3 className="eyebrow mb-2 text-destructive uppercase">Catch up · {st.overdue.length} from earlier days</h3>
+            <h3 className="eyebrow mb-2 text-destructive">Catch up · {st.overdue.length} from earlier days</h3>
             <ul className="flex flex-col gap-2">
               {st.overdue.slice(0, 4).map((x) => (
                 <TaskRow key={x.key} item={x} showDay />
@@ -153,7 +153,7 @@ function DayBody({ day, big }: { day: LearnDay; big?: boolean }) {
           <TaskRow key={x.key} item={x} big={big} />
         ))}
       </ul>
-      <p className="border-l-4 border-ink bg-muted/60 px-3 py-2 text-sm">
+      <p className="rounded-xl bg-muted/70 px-3.5 py-2.5 text-sm">
         <span className="font-semibold">You understand it when you can: </span>
         {day.check}
       </p>
@@ -166,7 +166,7 @@ export function TaskRow({ item, big, showDay }: { item: LearnItem; big?: boolean
   const toggle = usePrep((s) => s.toggleLearnTask);
 
   return (
-    <li className={cn("flex items-start gap-3", big && "border-2 border-ink bg-card p-3")}>
+    <li className={cn("flex items-start gap-3", big && "rounded-xl border bg-card p-3.5 shadow-xs")}>
       <button
         type="button"
         role="checkbox"
@@ -177,9 +177,9 @@ export function TaskRow({ item, big, showDay }: { item: LearnItem; big?: boolean
           if (!done) toast.success("Learning task done", { description: item.text });
         }}
         className={cn(
-          "mt-0.5 grid flex-none place-items-center border-2 border-ink transition-colors",
+          "mt-0.5 grid flex-none place-items-center rounded-[6px] border border-ink shadow-xs transition-colors",
           big ? "size-6" : "size-4.5",
-          done ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
+          done ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
         )}
       >
         {done && <Check className={big ? "size-4" : "size-3"} strokeWidth={3} />}
@@ -229,14 +229,14 @@ export function LearnPlanCard({ now }: { now: Date }) {
           const first = learnDate(learn, b.days[0].day);
           const last = learnDate(learn, b.days.at(-1)!.day);
           return (
-            <div key={b.id} className={cn("border-2 border-ink", bi === currentIdx && st.started && st.day >= 1 && "shadow-[3px_3px_0_0_var(--primary)]")}>
+            <div key={b.id} className={cn("overflow-hidden rounded-xl border", bi === currentIdx && st.started && st.day >= 1 && "border-foreground/20 shadow-(--shadow-soft)")}>
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => flip(bi)}
                 className={cn(
                   "flex w-full items-center gap-3 px-3 py-2.5 text-left",
-                  doneN === items.length ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
+                  doneN === items.length ? "bg-success/10" : "bg-card hover:bg-muted/60",
                 )}
               >
                 <span className="eyebrow w-6 opacity-60">{String(bi + 1).padStart(2, "0")}</span>
@@ -251,7 +251,7 @@ export function LearnPlanCard({ now }: { now: Date }) {
                 <ChevronDown className={cn("size-4 transition-transform", isOpen && "rotate-180")} />
               </button>
               {isOpen && (
-                <ul className="divide-y border-t-2 border-ink bg-card">
+                <ul className="divide-y border-t bg-card">
                   {b.days.map((d) => {
                     const its = dayItems(d);
                     const n = its.filter((x) => learn.done[x.key]).length;
@@ -267,11 +267,11 @@ export function LearnPlanCard({ now }: { now: Date }) {
                           onClick={() => setOpenDay(shown ? null : d.day)}
                           className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-muted/60"
                         >
-                          <span className="eyebrow w-14 flex-none text-muted-foreground uppercase">Day {d.day}</span>
+                          <span className="eyebrow w-14 flex-none text-muted-foreground">Day {d.day}</span>
                           <span className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium">
                             {d.build && <Hammer className="size-3.5 flex-none text-brand-text" aria-label="Mini-build" />}
                             <span className="line-clamp-2 sm:truncate">{d.topic}</span>
-                            {isToday && <span className="eyebrow bg-foreground px-1.5 text-background">Today</span>}
+                            {isToday && <span className="eyebrow rounded-full bg-foreground px-2 text-background">Today</span>}
                             {late && <span className="eyebrow text-destructive">Overdue</span>}
                           </span>
                           <span className="eyebrow hidden text-muted-foreground sm:inline">
@@ -309,7 +309,7 @@ export function CostCard() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ul className="divide-y-2 divide-dashed divide-border">
+        <ul className="divide-y">
           {COSTS.map((c) => (
             <li key={c.part} className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
               <span className="font-semibold">{c.part}</span>

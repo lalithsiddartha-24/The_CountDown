@@ -57,7 +57,7 @@ export function Mascot({ now }: { now: Date }) {
       {open && (
         <div
           role="status"
-          className="tick-pop pointer-events-auto relative max-w-[260px] border-2 border-ink bg-foreground py-2.5 pr-8 pl-3 text-sm leading-snug text-background shadow-[4px_4px_0_0_var(--primary)]"
+          className="tick-pop pointer-events-auto relative max-w-[270px] rounded-2xl bg-foreground py-3 pr-8 pl-3.5 text-sm leading-snug text-background shadow-[0_18px_40px_-16px_rgb(0_0_0/0.45)]"
         >
           {text}
           <button
@@ -69,7 +69,7 @@ export function Mascot({ now }: { now: Date }) {
             <X className="size-3.5" />
           </button>
           {/* Tail pointing at Tick. */}
-          <span className="absolute -bottom-[9px] right-10 size-4 rotate-45 border-r-2 border-b-2 border-ink bg-foreground" />
+          <span className="absolute -bottom-[6px] right-10 size-3.5 rotate-45 rounded-[3px] bg-foreground" />
         </div>
       )}
       <button
@@ -124,19 +124,19 @@ function buildTips(data: ReturnType<typeof usePrep.getState>["data"], now: Date)
 function TickArt({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 96 100" className={cn("overflow-visible", className)} aria-hidden>
-      <g stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <g stroke="var(--foreground)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
         {/* Shadow */}
-        <ellipse cx="48" cy="95" rx="24" ry="3.5" fill="var(--ink)" stroke="none" opacity="0.18" />
+        <ellipse cx="48" cy="95" rx="24" ry="3.5" fill="var(--foreground)" stroke="none" opacity="0.18" />
         {/* Legs */}
         <path d="M37 78 L33 91" fill="none" />
         <path d="M59 78 L63 91" fill="none" />
-        <rect x="26" y="89" width="11" height="5" fill="var(--ink)" />
-        <rect x="59" y="89" width="11" height="5" fill="var(--ink)" />
+        <rect x="26" y="89" width="11" height="5" fill="var(--foreground)" />
+        <rect x="59" y="89" width="11" height="5" fill="var(--foreground)" />
         {/* Bells and hammer */}
-        <path d="M18 30 A12 12 0 0 1 36 16 Z" fill="var(--primary)" />
-        <path d="M78 30 A12 12 0 0 0 60 16 Z" fill="var(--primary)" />
+        <path d="M18 30 A12 12 0 0 1 36 16 Z" fill="var(--brand)" />
+        <path d="M78 30 A12 12 0 0 0 60 16 Z" fill="var(--brand)" />
         <path d="M48 14 L48 20" fill="none" />
-        <rect x="43" y="9" width="10" height="5" fill="var(--ink)" />
+        <rect x="43" y="9" width="10" height="5" fill="var(--foreground)" />
         {/* Left arm on hip */}
         <path d="M20 56 Q10 58 14 68" fill="none" />
         {/* Right arm, waving */}
@@ -145,17 +145,17 @@ function TickArt({ className }: { className?: string }) {
           <circle cx="88" cy="33" r="4" fill="var(--card)" />
         </g>
         {/* Body */}
-        <circle cx="48" cy="52" r="29" fill="var(--primary)" />
+        <circle cx="48" cy="52" r="29" fill="var(--brand)" />
         <circle cx="48" cy="52" r="21" fill="var(--card)" strokeWidth="2.5" />
         {/* Hour marks */}
         <path d="M48 34 L48 37 M48 67 L48 70 M30 52 L33 52 M63 52 L66 52" strokeWidth="2" fill="none" />
         {/* Face */}
         <g className="tick-blink">
-          <ellipse cx="41" cy="48" rx="2.8" ry="3.6" fill="var(--ink)" stroke="none" />
-          <ellipse cx="55" cy="48" rx="2.8" ry="3.6" fill="var(--ink)" stroke="none" />
+          <ellipse cx="41" cy="48" rx="2.8" ry="3.6" fill="var(--foreground)" stroke="none" />
+          <ellipse cx="55" cy="48" rx="2.8" ry="3.6" fill="var(--foreground)" stroke="none" />
         </g>
-        <circle cx="35.5" cy="56" r="2.6" fill="var(--primary)" stroke="none" opacity="0.55" />
-        <circle cx="60.5" cy="56" r="2.6" fill="var(--primary)" stroke="none" opacity="0.55" />
+        <circle cx="35.5" cy="56" r="2.6" fill="var(--brand)" stroke="none" opacity="0.55" />
+        <circle cx="60.5" cy="56" r="2.6" fill="var(--brand)" stroke="none" opacity="0.55" />
         <path d="M42 56 Q48 62 54 56" fill="none" strokeWidth="2.5" />
       </g>
     </svg>

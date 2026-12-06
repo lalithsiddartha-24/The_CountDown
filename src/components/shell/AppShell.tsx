@@ -67,8 +67,8 @@ function useActive() {
 function Brand() {
   return (
     <Link href="/" className="flex items-center gap-2.5">
-      <span className="display grid size-8 place-items-center border-2 border-ink bg-primary text-base text-primary-foreground">P</span>
-      <span className="display text-lg tracking-wide">Placement Prep</span>
+      <span className="display grid size-8 place-items-center rounded-[10px] bg-primary text-lg text-primary-foreground shadow-(--shadow-btn)">P</span>
+      <span className="display text-xl">Placement Prep</span>
     </Link>
   );
 }
@@ -81,7 +81,7 @@ function Sidebar({ now }: { now: Date }) {
   const left = Math.max(0, daysBetween(now, deadline()));
 
   return (
-    <aside className="sticky top-0 hidden h-screen flex-col gap-8 border-r-2 border-ink bg-sidebar px-4 py-6 lg:flex">
+    <aside className="sticky top-0 hidden h-screen flex-col gap-8 border-r bg-sidebar px-4 py-6 lg:flex">
       <Brand />
       <nav className="flex flex-col gap-1" aria-label="Pages">
         {NAV.map(({ href, label, Icon }) => (
@@ -90,8 +90,8 @@ function Sidebar({ now }: { now: Date }) {
             href={href}
             aria-current={isActive(href) ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition-colors",
-              isActive(href) ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+              isActive(href) ? "bg-card text-foreground shadow-(--shadow-soft)" : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
             <Icon className="size-4" />
@@ -102,13 +102,13 @@ function Sidebar({ now }: { now: Date }) {
 
       <div className="mt-auto flex flex-col gap-5">
         <div>
-          <div className="eyebrow text-muted-foreground uppercase">Placements in</div>
+          <div className="eyebrow text-muted-foreground">Placements in</div>
           <div className="display mt-1 text-3xl tabular-nums">
             {left} <span className="text-brand-text">days</span>
           </div>
-          <PaceBar value={1 - left / span} color="var(--primary)" className="mt-2 h-2.5" />
+          <PaceBar value={1 - left / span} color="var(--brand)" className="mt-3" />
         </div>
-        <div className="flex flex-col gap-2 border-t-2 border-ink pt-4">
+        <div className="flex flex-col gap-2 border-t pt-4">
           {!user && (
             <div className="flex items-center justify-between">
               <SyncStatusLine />
@@ -125,7 +125,7 @@ function Sidebar({ now }: { now: Date }) {
 function MobileTop() {
   const user = useSync((s) => s.user);
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between border-b-2 border-ink bg-background/95 px-4 py-2.5 backdrop-blur lg:hidden">
+    <header className="sticky top-0 z-20 flex items-center justify-between border-b bg-background/80 px-4 py-2.5 backdrop-blur-xl lg:hidden">
       <Brand />
       <div className="flex items-center gap-1">
         {!user && <ThemeToggle />}
@@ -140,7 +140,7 @@ function MobileTabs() {
   return (
     <nav
       aria-label="Pages"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t-2 border-ink bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t bg-background/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       {NAV.map(({ href, label, Icon }) => (
         <Link
@@ -152,7 +152,7 @@ function MobileTabs() {
             isActive(href) ? "text-foreground" : "text-muted-foreground",
           )}
         >
-          <span className={cn("grid h-7 w-10 place-items-center sm:w-12", isActive(href) && "bg-primary text-primary-foreground")}>
+          <span className={cn("grid h-7 w-10 place-items-center sm:w-12", isActive(href) && "rounded-full bg-primary text-primary-foreground")}>
             <Icon className="size-4.5" />
           </span>
           {label}
@@ -177,8 +177,8 @@ export function PageTitle({
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-2">
-        {eyebrow && <span className="eyebrow text-muted-foreground uppercase">{eyebrow}</span>}
-        <h1 className="display text-4xl sm:text-5xl">{title}</h1>
+        {eyebrow && <span className="eyebrow text-muted-foreground">{eyebrow}</span>}
+        <h1 className="display text-[2.6rem] sm:text-[3.4rem]">{title}</h1>
         {description && <p className="max-w-2xl text-sm text-muted-foreground">{description}</p>}
       </div>
       {action}
@@ -199,7 +199,7 @@ function subscribeHydration(onChange: () => void) {
 function LoadingShell() {
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]" aria-busy="true">
-      <aside className="hidden border-r-2 border-ink bg-sidebar lg:block" />
+      <aside className="hidden border-r bg-sidebar lg:block" />
       <main className="mx-auto flex w-full max-w-[1080px] flex-col gap-4 px-4 py-10 lg:px-10">
         <Skeleton className="h-12 w-72" />
         <Skeleton className="h-80" />
