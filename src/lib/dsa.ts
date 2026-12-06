@@ -37,18 +37,30 @@ const p = (no: number, title: string, slug: string, diff: Difficulty, pattern: s
   pattern,
 });
 
-// Concepts in the recommended order: each ladder builds on earlier ones
-// (Recursion comes before Subarrays-Subsequences because Subsets II needs it).
+// Concept order: Recursion, Bit Manipulation and Strings first, for the TCS CodeVita
+// pre-qualifier (11–12 Dec 2026), then the general interview order. Recursion still
+// comes before Subarrays & Subsequences, because Subsets II builds on Subsets.
 const LADDER: Concept[] = [
   {
-    name: "Hashing",
+    name: "Recursion",
     problems: [
-      p(217, "Contains Duplicate", "contains-duplicate", "Easy", "HashSet membership check in O(1)"),
-      p(242, "Valid Anagram", "valid-anagram", "Easy", "Frequency counting with int[26] or a HashMap"),
-      p(1, "Two Sum", "two-sum", "Easy", "Complement lookup: value → index in one pass"),
-      p(49, "Group Anagrams", "group-anagrams", "Medium", "Canonical key (sorted string or count signature) → list"),
-      p(347, "Top K Frequent Elements", "top-k-frequent-elements", "Medium", "Frequency map, then bucket sort or a heap"),
-      p(128, "Longest Consecutive Sequence", "longest-consecutive-sequence", "Medium", "HashSet; only count from sequence starts, O(n)"),
+      p(509, "Fibonacci Number", "fibonacci-number", "Easy", "Base case + recurrence, then memoize"),
+      p(50, "Pow(x, n)", "powx-n", "Medium", "Halve n recursively; watch Integer.MIN_VALUE"),
+      p(78, "Subsets", "subsets", "Medium", "Pick / not-pick recursion"),
+      p(17, "Letter Combinations of a Phone Number", "letter-combinations-of-a-phone-number", "Medium", "Backtracking over digit → letters"),
+      p(39, "Combination Sum", "combination-sum", "Medium", "Backtracking with reuse + pruning"),
+      p(46, "Permutations", "permutations", "Medium", "Backtracking with used[]; undo on return"),
+    ],
+  },
+  {
+    name: "Bit Manipulation",
+    problems: [
+      p(231, "Power of Two", "power-of-two", "Easy", "n & (n-1) clears the lowest set bit"),
+      p(191, "Number of 1 Bits", "number-of-1-bits", "Easy", "Count set bits; use >>> in Java"),
+      p(136, "Single Number", "single-number", "Easy", "XOR cancels pairs"),
+      p(268, "Missing Number", "missing-number", "Easy", "XOR indices with values"),
+      p(338, "Counting Bits", "counting-bits", "Easy", "ans[i] = ans[i >> 1] + (i & 1)"),
+      p(371, "Sum of Two Integers", "sum-of-two-integers", "Medium", "XOR for sum, AND << 1 for carry"),
     ],
   },
   {
@@ -60,6 +72,17 @@ const LADDER: Concept[] = [
       p(151, "Reverse Words in a String", "reverse-words-in-a-string", "Medium", "Tokenising, extra spaces, StringBuilder"),
       p(3, "Longest Substring Without Repeating Characters", "longest-substring-without-repeating-characters", "Medium", "Sliding window + last-seen index map"),
       p(5, "Longest Palindromic Substring", "longest-palindromic-substring", "Medium", "Expand around the centre (odd and even)"),
+    ],
+  },
+  {
+    name: "Hashing",
+    problems: [
+      p(217, "Contains Duplicate", "contains-duplicate", "Easy", "HashSet membership check in O(1)"),
+      p(242, "Valid Anagram", "valid-anagram", "Easy", "Frequency counting with int[26] or a HashMap"),
+      p(1, "Two Sum", "two-sum", "Easy", "Complement lookup: value → index in one pass"),
+      p(49, "Group Anagrams", "group-anagrams", "Medium", "Canonical key (sorted string or count signature) → list"),
+      p(347, "Top K Frequent Elements", "top-k-frequent-elements", "Medium", "Frequency map, then bucket sort or a heap"),
+      p(128, "Longest Consecutive Sequence", "longest-consecutive-sequence", "Medium", "HashSet; only count from sequence starts, O(n)"),
     ],
   },
   {
@@ -118,17 +141,6 @@ const LADDER: Concept[] = [
     ],
   },
   {
-    name: "Recursion",
-    problems: [
-      p(509, "Fibonacci Number", "fibonacci-number", "Easy", "Base case + recurrence, then memoize"),
-      p(50, "Pow(x, n)", "powx-n", "Medium", "Halve n recursively; watch Integer.MIN_VALUE"),
-      p(78, "Subsets", "subsets", "Medium", "Pick / not-pick recursion"),
-      p(17, "Letter Combinations of a Phone Number", "letter-combinations-of-a-phone-number", "Medium", "Backtracking over digit → letters"),
-      p(39, "Combination Sum", "combination-sum", "Medium", "Backtracking with reuse + pruning"),
-      p(46, "Permutations", "permutations", "Medium", "Backtracking with used[]; undo on return"),
-    ],
-  },
-  {
     name: "Subarrays & Subsequences",
     problems: [
       p(724, "Find Pivot Index", "find-pivot-index", "Easy", "Running prefix sum vs total minus prefix"),
@@ -137,17 +149,6 @@ const LADDER: Concept[] = [
       p(560, "Subarray Sum Equals K", "subarray-sum-equals-k", "Medium", "Prefix sum + HashMap of counts"),
       p(209, "Minimum Size Subarray Sum", "minimum-size-subarray-sum", "Medium", "Variable-size sliding window"),
       p(90, "Subsets II", "subsets-ii", "Medium", "Sort, then skip equal siblings"),
-    ],
-  },
-  {
-    name: "Bit Manipulation",
-    problems: [
-      p(231, "Power of Two", "power-of-two", "Easy", "n & (n-1) clears the lowest set bit"),
-      p(191, "Number of 1 Bits", "number-of-1-bits", "Easy", "Count set bits; use >>> in Java"),
-      p(136, "Single Number", "single-number", "Easy", "XOR cancels pairs"),
-      p(268, "Missing Number", "missing-number", "Easy", "XOR indices with values"),
-      p(338, "Counting Bits", "counting-bits", "Easy", "ans[i] = ans[i >> 1] + (i & 1)"),
-      p(371, "Sum of Two Integers", "sum-of-two-integers", "Medium", "XOR for sum, AND << 1 for carry"),
     ],
   },
 ];
