@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { getSupabase } from "@/lib/supabase/client";
+import { continueAsGuest } from "@/lib/guest";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/env";
 
 type Phase = "idle" | "sending" | "sent";
@@ -126,7 +127,7 @@ export function LoginForm() {
         </CardContent>
 
         <CardFooter className="justify-center border-t">
-          <Link href="/" className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+          <Link href="/" onClick={continueAsGuest} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="size-4" /> Continue without an account
           </Link>
         </CardFooter>

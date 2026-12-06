@@ -121,7 +121,7 @@ function buildTips(data: ReturnType<typeof usePrep.getState>["data"], now: Date)
 }
 
 /** An alarm clock with legs. Original artwork, drawn in the app's ink-and-orange style. */
-function TickArt({ className }: { className?: string }) {
+export function TickArt({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 96 100" className={cn("overflow-visible", className)} aria-hidden>
       <g stroke="var(--foreground)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">

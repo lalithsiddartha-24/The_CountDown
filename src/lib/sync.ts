@@ -36,6 +36,21 @@ function deviceId() {
 
 const stamp = (d?: PrepData | null) => d?.updatedAt ?? 0;
 
+/** Turn a Supabase error into something a person can act on. */
+function explain(e: { message: string; code?: string }) {
+  if (e.code === "PGRST205" || /schema cache|does not exist/i.test(e.message))
+    return "Cloud storage isn't set up yet: the prep_state table is missing in Supabase. Run supabase/migrations/001_prep_state.sql once in the Supabase SQL Editor, then press Retry.";
+  if (e.code === "42501" || /row-level security|permission denied/i.test(e.message))
+    return "Supabase refused the save (row-level security). Re-run the setup SQL so the access policies exist.";
+  if (/jwt|token|session/i.test(e.message)) return "Your sign-in expired. Sign out and sign in again.";
+  if (/failed to fetch|network/i.test(e.message)) return "Couldn't reach Supabase. Check your connection, then Retry.";
+  return e.message;
+}
+
+let retryHook: (() => void) | null = null;
+/** Try the cloud again after an error (e.g. once the table exists). */
+export const retrySync = () => retryHook?.();
+
 /**
  * Keeps the local store and the user's `prep_state` row in step:
  * pull on sign-in (newer copy wins), push edits after a short pause,
@@ -75,7 +90,7 @@ export function useCloudSync() {
         const { error } = await supabase!
           .from("prep_state")
           .upsert({ user_id: user!.id, data, device_id: me, updated_at: new Date().toISOString() });
-        setSync(error ? { status: "error", error: error.message } : { status: "synced", error: undefined });
+        setSync(error ? { status: "error", error: explain(error) } : { status: "synced", error: undefined });
       })();
       await inFlight;
       inFlight = null;
@@ -100,13 +115,13 @@ export function useCloudSync() {
         .select("data")
         .eq("user_id", user.id)
         .maybeSingle();
-      if (error) return setSync({ status: "error", error: error.message });
+      if (error) return setSync({ status: "error", error: explain(error) });
 
       const local = usePrep.getState().data;
       const remote = row?.data as PrepData | undefined;
       if (remote && (local.sample || stamp(remote) >= stamp(local))) {
         applyRemote(remote);
-        setSync({ status: "synced" });
+        setSync({ status: "synced", error: undefined });
       } else if (!local.sample) {
         await push();
       } else {
@@ -143,6 +158,16 @@ export function useCloudSync() {
       if (!disposed) listen();
     }
 
+    retryHook = () => {
+      if (!user || disposed) return;
+      if (channel) void supabase.removeChannel(channel);
+      channel = null;
+      void pull().then(() => !disposed && listen());
+    };
+    // After an error, try again when the tab comes back into focus.
+    const onFocus = () => useSync.getState().status === "error" && retryHook?.();
+    addEventListener("focus", onFocus);
+
     // Who's signed in now, and later changes (sign in / out in another tab, token refresh).
     void supabase.auth.getUser().then(({ data }) => onUser(data.user));
     const { data: auth } = supabase.auth.onAuthStateChange((_e, session) => {
@@ -173,6 +198,8 @@ export function useCloudSync() {
 
     return () => {
       disposed = true;
+      retryHook = null;
+      removeEventListener("focus", onFocus);
       flush();
       unsub();
       auth.subscription.unsubscribe();

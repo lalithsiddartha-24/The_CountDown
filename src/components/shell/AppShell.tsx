@@ -4,9 +4,11 @@ import { BarChart3, Code2, FolderKanban, GraduationCap, MessageSquareText, Sun }
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from "react";
+import { RefreshCw, TriangleAlert } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { daysBetween, dayKey, deadline, parseKey } from "@/lib/dates";
-import { useCloudSync, useSync } from "@/lib/sync";
+import { retrySync, useCloudSync, useSync } from "@/lib/sync";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { AccountMenu, SyncStatusLine, ThemeToggle } from "../app/AccountMenu";
@@ -49,6 +51,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="min-w-0">
           <MobileTop />
           <main className="mx-auto flex max-w-[1080px] flex-col gap-6 px-4 pt-6 pb-32 sm:px-6 lg:px-10 lg:pt-10 lg:pb-24">
+            <SyncAlert />
             {children}
           </main>
         </div>
@@ -159,6 +162,24 @@ function MobileTabs() {
         </Link>
       ))}
     </nav>
+  );
+}
+
+/** Shown when the cloud copy can't be read or saved, with what to do about it. */
+function SyncAlert() {
+  const { status, error } = useSync();
+  if (status !== "error") return null;
+  return (
+    <div role="alert" className="flex flex-wrap items-start gap-3 rounded-2xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm">
+      <TriangleAlert className="mt-0.5 size-4 flex-none text-destructive" />
+      <div className="min-w-0 flex-1">
+        <p className="font-medium text-destructive">Sync isn&apos;t working</p>
+        <p className="mt-0.5 text-muted-foreground">{error} Your progress is still saved on this device.</p>
+      </div>
+      <Button variant="outline" size="sm" onClick={retrySync}>
+        <RefreshCw /> Retry
+      </Button>
+    </div>
   );
 }
 
