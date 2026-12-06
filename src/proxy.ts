@@ -14,6 +14,16 @@ export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const guest = request.cookies.has(GUEST_COOKIE);
 
+  // If Supabase falls back to the Site URL, the sign-in code lands on "/?code=…".
+  // Send it to the callback so the session still gets created.
+  const code = request.nextUrl.searchParams.get("code");
+  if (code) {
+    const to = new URL("/auth/callback", request.url);
+    to.searchParams.set("code", code);
+    if (path !== "/") to.searchParams.set("next", path);
+    return NextResponse.redirect(to);
+  }
+
   let response = NextResponse.next({ request });
   let signedIn = false;
 
