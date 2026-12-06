@@ -8,7 +8,7 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { addDays, dayKey, longDate, shortDate } from "@/lib/dates";
-import { NEXT_TARGET, type PlanDay, type PlanItem, planDate, problemUrl, sprintStatus, sprintToday } from "@/lib/dsa";
+import { NEXT_TARGET, perDayOn, type PlanDay, type PlanItem, planDate, problemUrl, REVISION, type Sprint, sprintStatus, sprintToday } from "@/lib/dsa";
 import { round1 } from "@/lib/pace";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
@@ -63,7 +63,7 @@ function SprintHeader({ now }: { now: Date }) {
                 {st.total} problems <span className="text-brand-text">in {st.sprint.days} days</span>
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                {st.sprint.perDay} a day, one concept every {Math.round(6 / st.sprint.perDay)} days. Start today and the target date is{" "}
+                {paceText(st.sprint)} Start today and the target date is{" "}
                 <span className="font-medium text-foreground">{longDate(addDays(now, st.sprint.days - 1))}</span>.
               </p>
             </div>
@@ -72,7 +72,7 @@ function SprintHeader({ now }: { now: Date }) {
               className="h-11 px-5 text-base"
               onClick={() => {
                 startSprint(today);
-                toast.success("Sprint started", { description: `Day 1 of ${st.sprint.days}. Two problems today.` });
+                toast.success("Sprint started", { description: `Day 1 of ${st.sprint.days}. ${perDayOn(st.sprint, 1)} problems today.` });
               }}
             >
               <Play /> Start the sprint today
@@ -134,11 +134,15 @@ function TodayCard({ now }: { now: Date }) {
       <CardHeader>
         <CardTitle>{todayPlan ? `Today · Day ${todayPlan.day}` : "Today"}</CardTitle>
         <CardDescription>
-          {todayPlan ? `${todayPlan.concept}. Solve in Java, then tick it off.` : "No new problems are planned for today."}
+          {todayPlan?.items.length
+            ? `${todayPlan.concept}${st.sprint.boost && todayPlan.day <= st.sprint.boost.days ? ` · ${st.sprint.boost.why}, ${st.sprint.boost.perDay} today` : ""}. Solve in Java, then tick it off.`
+            : todayPlan
+              ? "Revision day: no new problems."
+              : "No new problems are planned for today."}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        {todayPlan && (
+        {todayPlan && todayPlan.items.length > 0 && (
           <ul className="flex flex-col gap-2">
             {todayPlan.items.map((x) => (
               <ProblemRow key={x.key} item={x} big />
@@ -158,8 +162,8 @@ function TodayCard({ now }: { now: Date }) {
             )}
           </div>
         )}
-        {!todayPlan && overdue.length === 0 && (
-          <p className="text-sm text-muted-foreground">You&apos;re clear. Redo a Medium from last week without notes.</p>
+        {!todayPlan?.items.length && overdue.length === 0 && (
+          <p className="text-sm text-muted-foreground">You&apos;re clear. {REVISION_TIP}</p>
         )}
       </CardContent>
     </Card>
@@ -212,7 +216,7 @@ function PlanCard({ now }: { now: Date }) {
       <CardHeader className="border-b-2 border-ink">
         <CardTitle>{st.sprint.days}-day checklist</CardTitle>
         <CardDescription>
-          {st.sprint.perDay} problems a day, concepts in order. Each ladder starts easy and ends on an interview-grade Medium.
+          {paceText(st.sprint)} Each ladder starts easy and ends on an interview-grade Medium.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4 md:grid-cols-2">
@@ -220,16 +224,16 @@ function PlanCard({ now }: { now: Date }) {
           const items = g.days.flatMap((d) => d.items);
           const solved = items.filter((x) => dsa.done[x.key]).length;
           const current = st.started && g.days.some((d) => d.day === st.day);
+          const revision = g.concept === REVISION;
+          const complete = !revision && solved === items.length;
           return (
             <div key={g.concept} className={cn("border-2 border-ink bg-card", current && "shadow-[4px_4px_0_0_var(--primary)]")}>
-              <div className={cn("flex items-center justify-between border-b-2 border-ink px-3 py-2", solved === items.length ? "bg-primary text-primary-foreground" : "bg-muted")}>
+              <div className={cn("flex items-center justify-between border-b-2 border-ink px-3 py-2", complete ? "bg-primary text-primary-foreground" : "bg-muted")}>
                 <span className="display text-lg tracking-wide">
                   <span className="mr-2 opacity-60">{String(gi + 1).padStart(2, "0")}</span>
                   {g.concept}
                 </span>
-                <span className="eyebrow tabular-nums">
-                  {solved}/{items.length}
-                </span>
+                <span className="eyebrow tabular-nums">{revision ? `${g.days.length} days` : `${solved}/${items.length}`}</span>
               </div>
               <div className="divide-y">
                 {g.days.map((d) => {
@@ -244,11 +248,15 @@ function PlanCard({ now }: { now: Date }) {
                         {isToday && <span className="bg-foreground px-1.5 text-background">Today</span>}
                         {late && <span className="text-destructive">Overdue</span>}
                       </div>
-                      <ul className="flex flex-col">
-                        {d.items.map((x) => (
-                          <ProblemRow key={x.key} item={x} compact />
-                        ))}
-                      </ul>
+                      {d.items.length ? (
+                        <ul className="flex flex-col">
+                          {d.items.map((x) => (
+                            <ProblemRow key={x.key} item={x} compact />
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="py-1 text-sm text-muted-foreground">{REVISION_TIP}</p>
+                      )}
                     </div>
                   );
                 })}
@@ -311,4 +319,13 @@ function ProblemRow({ item, big, compact }: { item: PlanItem; big?: boolean; com
       </div>
     </li>
   );
+}
+
+const REVISION_TIP = "Redo the last problem of a few concepts without notes, timed.";
+
+/** "3 a day for the first 6 days (CodeVita week), then 2 a day." */
+function paceText(s: Sprint) {
+  return s.boost
+    ? `${s.boost.perDay} a day for the first ${s.boost.days} days (${s.boost.why}), then ${s.perDay} a day, with revision days at the end.`
+    : `${s.perDay} problems a day, concepts in order.`;
 }

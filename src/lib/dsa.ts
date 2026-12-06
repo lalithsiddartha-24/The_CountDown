@@ -26,6 +26,8 @@ export type Sprint = {
   goal: string;
   days: number;
   perDay: number;
+  /** A faster start: `perDay` problems a day for the first `days` days. */
+  boost?: { days: number; perDay: number; why: string };
   concepts: Concept[];
 };
 
@@ -160,6 +162,9 @@ export const SPRINTS: Sprint[] = [
     goal: "60 LeetCode problems across 10 concepts, easy warm-ups up to interview-grade mediums.",
     days: 30,
     perDay: 2,
+    // 3 a day for 6 days finishes Recursion, Bit Manipulation and Strings by CodeVita (11 Dec).
+    // Then 2 a day finishes the rest on day 27; days 28–30 are for revision.
+    boost: { days: 6, perDay: 3, why: "CodeVita week" },
     concepts: LADDER,
   },
 ];
@@ -183,14 +188,25 @@ export function sprintProblems(s: Sprint): PlanItem[] {
   return s.concepts.flatMap((c) => c.problems.map((pr) => ({ ...pr, key: problemKey(pr), concept: c.name })));
 }
 
-/** The sprint split into days of `perDay` problems. */
+export const REVISION = "Revision";
+
+/** Problems planned for a given day (1-based) of the sprint. */
+export const perDayOn = (s: Sprint, day: number) => (s.boost && day <= s.boost.days ? s.boost.perDay : s.perDay);
+
+/**
+ * The sprint split into days. Days left over after the last problem are
+ * revision days (no new problems).
+ */
 export function sprintPlan(s: Sprint): PlanDay[] {
   const all = sprintProblems(s);
+  let next = 0;
   return Array.from({ length: s.days }, (_, i) => {
-    const items = all.slice(i * s.perDay, (i + 1) * s.perDay);
+    const n = perDayOn(s, i + 1);
+    const items = all.slice(next, next + n);
+    next += items.length;
     const concepts = [...new Set(items.map((x) => x.concept))];
-    return { day: i + 1, concept: concepts.join(" + "), items };
-  }).filter((d) => d.items.length > 0);
+    return { day: i + 1, concept: items.length ? concepts.join(" + ") : REVISION, items };
+  });
 }
 
 export type SprintStatus = {
