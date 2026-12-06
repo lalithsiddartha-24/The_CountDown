@@ -20,7 +20,7 @@ const FIELDS: Field[] = [
   { group: "leftOff", key: "topic", label: "Last topic", placeholder: "DBMS: 3NF" },
 ];
 
-const NAME = { coding: "Coding", apt: "Aptitude", cs: "CS", proj: "Project" } as const;
+const NAME = { coding: "Coding", apt: "Aptitude", cs: "CS", learn: "Learning", proj: "Project" } as const;
 
 /** Free time, breaks and where you left off: feeds the daily schedule prompt. */
 export function DayFields() {

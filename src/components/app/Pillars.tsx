@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, Check, Minus, Plus } from "lucide-react";
+import { ArrowRight, Check, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { COUNTERS, type CounterId, PROJECT_NAMES, PROJECTS, SUBJECTS, type Subject, TOTALS } from "@/lib/config";
+import { COUNTERS, type CounterId, PROJECT_INFO, PROJECT_NAMES, PROJECTS, SUBJECTS, type Subject, TOTALS } from "@/lib/config";
 import { dayKey } from "@/lib/dates";
 import { nextMilestone, pillars, round1 } from "@/lib/pace";
 import { PILLAR_COLOR } from "@/lib/stats";
@@ -16,7 +16,10 @@ import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { PaceBar } from "./PaceBar";
 
-const LOG_KEY = { coding: "c", apt: "a", cs: "s" } as const;
+const LOG_KEY = { coding: "c", apt: "a", cs: "s", learn: "l" } as const;
+/** Pillars ticked off on their own page rather than with + / −. */
+const PLAN_LINK = { coding: { href: "/dsa", label: "Checklist", note: "Sprint checklist" }, learn: { href: "/learn", label: "Plan", note: "45-day plan" } } as const;
+type RowId = CounterId | "learn";
 
 export function PillarsSection({ now }: { now: Date }) {
   return (
@@ -24,7 +27,7 @@ export function PillarsSection({ now }: { now: Date }) {
         <CardHeader className="border-b-2 border-ink">
           <CardTitle>Pillars</CardTitle>
           <CardDescription>
-            Coding comes from the DSA checklist. For the others, + logs one item for today and clicking a number corrects it without logging. The tick marks today&apos;s pace.
+            Coding and Learning come from their checklists. For the others, + logs one item for today and clicking a number corrects it without logging. The tick marks today&apos;s pace.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
@@ -40,17 +43,19 @@ export function PillarsSection({ now }: { now: Date }) {
             {COUNTERS.map((c) => (
               <CounterRow key={c.id} id={c.id} now={now} />
             ))}
+            <CounterRow id="learn" now={now} />
           </div>
         </CardContent>
       </Card>
   );
 }
 
-function CounterRow({ id, now }: { id: CounterId; now: Date }) {
+function CounterRow({ id, now }: { id: RowId; now: Date }) {
   const data = usePrep((s) => s.data);
   const { bump, setSubject } = usePrep.getState();
   const p = pillars(data, now).find((x) => x.id === id)!;
   const today = data.log[dayKey(now)]?.[LOG_KEY[id]] ?? 0;
+  const plan = id === "coding" || id === "learn" ? PLAN_LINK[id] : null;
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem]">
@@ -62,7 +67,7 @@ function CounterRow({ id, now }: { id: CounterId; now: Date }) {
         <div className="mt-0.5 text-xs text-muted-foreground">
           {today ? `+${today} today` : "Nothing logged today"}
           {id === "cs" && ` · ${data.subject}`}
-          {id === "coding" && " · Sprint checklist"}
+          {plan && ` · ${plan.note}`}
         </div>
       </div>
 
@@ -87,7 +92,7 @@ function CounterRow({ id, now }: { id: CounterId; now: Date }) {
       </div>
 
       <div className="hidden text-right lg:block">
-        {id === "coding" ? (
+        {id === "coding" || id === "learn" ? (
           <span className="text-sm font-medium tabular-nums">{p.done}</span>
         ) : (
           <CountInput key={p.done} id={id} value={p.done} />
@@ -105,10 +110,10 @@ function CounterRow({ id, now }: { id: CounterId; now: Date }) {
         <span className="mr-1 text-sm tabular-nums lg:hidden">
           {p.done}/{p.total}
         </span>
-        {id === "coding" ? (
-          // Coding is ticked off problem by problem in the DSA sprint checklist.
-          <Button variant="outline" size="sm" render={<Link href="/dsa" />} nativeButton={false}>
-            Checklist <ArrowDown />
+        {id === "coding" || id === "learn" ? (
+          // Ticked off item by item on its own page.
+          <Button variant="outline" size="sm" render={<Link href={PLAN_LINK[id].href} />} nativeButton={false}>
+            {PLAN_LINK[id].label} <ArrowRight />
           </Button>
         ) : (
           <>
@@ -168,13 +173,13 @@ export function ProjectsCard({ now }: { now: Date }) {
     <Card id="projects">
       <CardHeader className="border-b">
         <CardTitle>Projects</CardTitle>
-        <CardDescription>Four weekly milestones per project. Tick one off when it&apos;s working end to end.</CardDescription>
+        <CardDescription>Build in order. Each milestone says which learning days to finish first. Tick it when it works end to end.</CardDescription>
         <CardAction className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground tabular-nums">{p.done} / 12</span>
+          <span className="text-sm text-muted-foreground tabular-nums">{p.done} / {p.total}</span>
           <StatusBadge gap={p.gap} behind={p.behind} />
         </CardAction>
       </CardHeader>
-      <CardContent className="grid gap-6 md:grid-cols-3">
+      <CardContent className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {PROJECT_NAMES.map((name) => {
           const steps = data.projects[name];
           const n = steps.filter(Boolean).length;
@@ -182,9 +187,10 @@ export function ProjectsCard({ now }: { now: Date }) {
             <div key={name} className="flex flex-col gap-3">
               <div className="flex items-baseline justify-between">
                 <h3 className="font-medium">{name}</h3>
-                <span className="text-xs text-muted-foreground tabular-nums">{n}/4</span>
+                <span className="text-xs text-muted-foreground tabular-nums">{n}/{steps.length}</span>
               </div>
-              <PaceBar value={n / 4} color={PILLAR_COLOR.proj} />
+              <p className="text-xs text-muted-foreground">{PROJECT_INFO[name].pitch}</p>
+              <PaceBar value={n / steps.length} color={PILLAR_COLOR.proj} />
               <ul className="flex flex-col">
                 {PROJECTS[name].map((t, i) => {
                   const on = steps[i];
@@ -195,7 +201,7 @@ export function ProjectsCard({ now }: { now: Date }) {
                         aria-pressed={on}
                         onClick={() => {
                           toggle(name, i);
-                          if (!on) toast.success("Milestone completed", { description: `${name}, week ${i + 1}: ${t}` });
+                          if (!on) toast.success("Milestone completed", { description: `${name}, step ${i + 1}: ${t}` });
                         }}
                         className={cn(
                           "flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-sm transition-colors hover:bg-muted",
@@ -210,8 +216,13 @@ export function ProjectsCard({ now }: { now: Date }) {
                         >
                           {on && <Check className="size-3" strokeWidth={3} />}
                         </span>
-                        <span className={cn("flex-1", on && "text-muted-foreground line-through")}>
-                          <span className="text-muted-foreground">W{i + 1}</span> {t}
+                        <span className="flex-1">
+                          <span className={cn(on && "text-muted-foreground line-through")}>
+                            <span className="text-muted-foreground">{i + 1}.</span> {t}
+                          </span>
+                          <span className="block text-xs text-muted-foreground">
+                            Learn first: days {PROJECT_INFO[name].needs[i][0]}–{PROJECT_INFO[name].needs[i][1]}
+                          </span>
                         </span>
                         {isNext && (
                           <Badge variant="secondary" className="text-[10px]">

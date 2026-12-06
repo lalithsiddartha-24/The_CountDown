@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Code2, FolderKanban, MessageSquareText, Sun } from "lucide-react";
+import { BarChart3, Code2, FolderKanban, GraduationCap, MessageSquareText, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from "react";
@@ -16,6 +16,7 @@ import { PaceBar } from "../app/PaceBar";
 export const NAV = [
   { href: "/", label: "Today", Icon: Sun },
   { href: "/dsa", label: "DSA", Icon: Code2 },
+  { href: "/learn", label: "Learn", Icon: GraduationCap },
   { href: "/progress", label: "Progress", Icon: BarChart3 },
   { href: "/projects", label: "Projects", Icon: FolderKanban },
   { href: "/coach", label: "Coach", Icon: MessageSquareText },
@@ -139,7 +140,7 @@ function MobileTabs() {
   return (
     <nav
       aria-label="Pages"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t-2 border-ink bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t-2 border-ink bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       {NAV.map(({ href, label, Icon }) => (
         <Link
@@ -147,11 +148,11 @@ function MobileTabs() {
           href={href}
           aria-current={isActive(href) ? "page" : undefined}
           className={cn(
-            "flex flex-col items-center gap-1 py-2 text-[11px] font-medium",
+            "flex min-w-0 flex-col items-center gap-1 py-2 text-[10px] font-medium sm:text-[11px]",
             isActive(href) ? "text-foreground" : "text-muted-foreground",
           )}
         >
-          <span className={cn("grid h-7 w-12 place-items-center", isActive(href) && "bg-primary text-primary-foreground")}>
+          <span className={cn("grid h-7 w-10 place-items-center sm:w-12", isActive(href) && "bg-primary text-primary-foreground")}>
             <Icon className="size-4.5" />
           </span>
           {label}

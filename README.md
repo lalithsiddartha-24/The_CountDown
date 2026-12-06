@@ -1,8 +1,20 @@
 # Placement Prep Tracker
 
-Countdown to campus placements (1 June 2027), pace tracking for four pillars
-(Coding 125, Aptitude 40, CS fundamentals 60, Projects 12 milestones), a daily
-log with a streak grid, and your six coach prompts filled in from your numbers.
+Countdown to campus placements (1 June 2027), with one page per area:
+
+- **Today**: one checklist for DSA, aptitude, CS, learning and the next project step.
+- **DSA**: a 30-day sprint over 60 LeetCode problems, ordered for TCS CodeVita.
+- **Learn**: a 45-day AI plan. Days 1–15 cover LLMs and fine-tuning (LoRA/QLoRA on free Colab),
+  days 16–30 RAG (embeddings, pgvector, hybrid search, evaluation), days 31–45 MCP.
+  Each day has 2–4 tasks with time estimates, a free resource and a self-check, and each block
+  ends with a mini-build. You can do it all for free; the page lists what could cost money.
+- **Progress**: pace for every pillar, a chart and the daily log.
+- **Projects**: three resume projects, each milestone linked to the learning days it needs:
+  - *AI Interview Video Coach*: practise on camera; speech-to-text, grammar fixes, confidence signals.
+  - *Placement Notes Assistant*: RAG over your CS notes, with citations and an eval set.
+  - *CountDown MCP Server*: lets Claude read your progress and plan your day.
+- **Coach**: six prompts filled in from your numbers. The project prompt makes the AI teach each
+  concept before writing code, explain every line, and tell you how to test each piece.
 
 ## Run it
 
@@ -23,11 +35,14 @@ npm run build   # production build
 
 | Path | What it is |
 | --- | --- |
-| `src/lib/config.ts` | Deadline, targets, CS subjects, project milestones: edit these to change goals |
+| `src/lib/config.ts` | Deadline, targets, CS subjects, projects and their milestones: edit these to change goals |
+| `src/lib/dsa.ts` | The DSA sprint: problems, concept order, daily plan |
+| `src/lib/learn.ts` | The 45-day learning plan, its resources, and the cost notes |
 | `src/lib/pace.ts` | Pace maths: expected-by-today, ahead/behind, per-week need, streak |
 | `src/lib/prompts.ts` | The six coach prompts, filled from your data |
-| `src/store/usePrep.ts` | All state and actions (bump, toggle milestone, undo, start fresh) |
-| `src/components/` | TopCards (countdown, level, streak, focus), Pillars (rings + roadmap), TodayPanel, PromptStudio, AccountMenu |
+| `src/store/usePrep.ts` | All state and actions (bump, tick problems/tasks/milestones, undo, start fresh) and migration of older saved data |
+| `src/app/(app)/` | One route per page: `/`, `/dsa`, `/learn`, `/progress`, `/projects`, `/coach` |
+| `src/components/` | `pages/` (one component per route), `app/` (cards), `shell/` (sidebar, tabs), `ui/` (shadcn) |
 | `src/lib/sync.ts`, `src/lib/supabase/` | Supabase clients and cloud sync |
 
 ## How pace works
@@ -35,6 +50,8 @@ npm run build   # production build
 From your start date to the deadline, each pillar should grow in a straight
 line. "Pace says X by today" is `total × days elapsed ÷ total days`. You're
 "behind" when you're more than 1 item under (half a milestone for projects).
+DSA and Learning follow their own day-by-day plans instead: the target is
+everything scheduled before today.
 
 ## Sign-in and sync (Supabase)
 

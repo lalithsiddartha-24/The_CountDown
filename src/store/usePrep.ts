@@ -12,7 +12,7 @@ import {
 } from "@/lib/config";
 import { addDays, dayKey } from "@/lib/dates";
 import { sprintById, sprintProblems } from "@/lib/dsa";
-import type { DayLog, DsaState, PrepData, PromptInputs } from "@/lib/types";
+import type { DayLog, DsaState, LearnState, PrepData, PromptInputs } from "@/lib/types";
 
 const emptyDay = (): DayLog => ({ c: 0, a: 0, s: 0, p: 0, note: "" });
 const emptyProjects = () =>
@@ -21,11 +21,21 @@ const emptyProjects = () =>
   ) as Record<ProjectName, boolean[]>;
 
 const emptyDsa = (): DsaState => ({ sprint: 1, start: null, done: {} });
+const emptyLearn = (): LearnState => ({ start: null, done: {} });
 
 /** Fill in fields that older saved copies (this device or the cloud) don't have. */
 export function normalize(d: PrepData): PrepData {
   if (!d.dsa) d.dsa = emptyDsa();
   d.dsa.done ??= {};
+  if (!d.learn) d.learn = emptyLearn();
+  d.learn.done ??= {};
+  // Projects were replaced: reset ticks when the saved names or lengths don't match.
+  const p = (d.projects ?? {}) as Record<string, boolean[]>;
+  const same =
+    Object.keys(p).length === PROJECT_NAMES.length &&
+    PROJECT_NAMES.every((n) => Array.isArray(p[n]) && p[n].length === PROJECTS[n].length);
+  if (!same) d.projects = emptyProjects();
+  if (d.inputs && !PROJECT_NAMES.includes(d.inputs.project)) d.inputs.project = PROJECT_NAMES[0];
   return d;
 }
 
@@ -35,7 +45,7 @@ const defaultInputs: PromptInputs = {
   aptTopic: "Time & Work",
   aptLevel: "have done basics",
   csTopic: "Normalization",
-  project: "Notes RAG",
+  project: PROJECT_NAMES[0],
   stuck: "",
 };
 
@@ -53,7 +63,7 @@ export function sampleData(now = new Date()): PrepData {
   for (const [o, c, a, s, p] of days)
     log[dayKey(addDays(now, o))] = { c, a, s, p, note: "" };
   const projects = emptyProjects();
-  projects["Notes RAG"][0] = true;
+  projects[PROJECT_NAMES[0]][0] = true;
   // Sprint started 4 days ago, 7 of the first 8 problems solved.
   const dsaDone: Record<string, string> = {};
   sprintProblems(sprintById(1))
@@ -71,6 +81,8 @@ export function sampleData(now = new Date()): PrepData {
     inputs: defaultInputs,
     log,
     dsa: { sprint: 1, start: dayKey(addDays(now, -4)), done: dsaDone },
+    // Learning started 2 days ago, day 1 done.
+    learn: { start: dayKey(addDays(now, -2)), done: { "l1-0": dayKey(addDays(now, -2)), "l1-1": dayKey(addDays(now, -2)) } },
   };
 }
 
@@ -85,10 +97,11 @@ export function freshData(now = new Date()): PrepData {
     today: { free: "", breaks: "", special: "nothing" },
     log: {},
     dsa: emptyDsa(),
+    learn: emptyLearn(),
   };
 }
 
-const LOG_KEY: Record<CounterId, keyof Omit<DayLog, "note">> = { coding: "c", apt: "a", cs: "s" };
+const LOG_KEY: Record<CounterId, "c" | "a" | "s"> = { coding: "c", apt: "a", cs: "s" };
 
 type State = {
   data: PrepData;
@@ -102,6 +115,10 @@ type State = {
   toggleProblem: (key: string, label: string) => void;
   /** Start the current sprint on a given day ("yyyy-mm-dd"), or move its start. */
   startSprint: (day: string) => void;
+  /** Tick a learning task on/off; ticking logs it for today. */
+  toggleLearnTask: (key: string) => void;
+  /** Set day 1 of the learning plan ("yyyy-mm-dd"); can be in the future. */
+  startLearning: (day: string) => void;
   setSubject: (s: Subject) => void;
   setField: <K extends "leftOff" | "today">(group: K, key: keyof PrepData[K], value: string) => void;
   setNote: (note: string) => void;
@@ -168,6 +185,20 @@ export const usePrep = create<State>()(
             d.counts.coding = Object.keys(d.dsa.done).length;
           }),
         startSprint: (day) => change((d) => void (d.dsa.start = day)),
+        toggleLearnTask: (key) =>
+          change((d) => {
+            const t = dayKey(new Date());
+            const was = d.learn.done[key];
+            const e = today(d);
+            if (was) {
+              delete d.learn.done[key];
+              if (was === t) e.l = Math.max(0, (e.l ?? 0) - 1);
+            } else {
+              d.learn.done[key] = t;
+              e.l = (e.l ?? 0) + 1;
+            }
+          }),
+        startLearning: (day) => change((d) => void (d.learn.start = day)),
         setSubject: (s) => change((d) => void (d.subject = s)),
         setField: (group, key, value) =>
           change((d) => {
@@ -186,8 +217,8 @@ export const usePrep = create<State>()(
     },
     {
       name: "placement-prep",
-      version: 2,
-      // v1 copies have no DSA sprint yet.
+      version: 3,
+      // v1 copies have no DSA sprint; v2 copies have no learning plan and the old projects.
       migrate: (persisted) => {
         const s = persisted as { data?: PrepData };
         if (s?.data) normalize(s.data);

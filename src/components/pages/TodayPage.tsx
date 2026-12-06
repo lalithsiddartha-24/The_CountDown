@@ -14,6 +14,7 @@ import { overall, PILLAR_COLOR } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { ProblemRow } from "../app/DsaSprint";
+import { TaskRow, useLearnToday } from "../app/LearnPlan";
 import { PageTitle, useNow } from "../shell/AppShell";
 
 /** Home: just what to do today, as one checklist. */
@@ -58,7 +59,7 @@ function Checklist({ now }: { now: Date }) {
     <Card>
       <CardHeader>
         <CardTitle className="text-2xl">Today&apos;s checklist</CardTitle>
-        <CardDescription>Four things. Tick them off as you go.</CardDescription>
+        <CardDescription>Five things. Tick them off as you go.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col divide-y-2 divide-dashed divide-border">
         <Block
@@ -121,7 +122,9 @@ function Checklist({ now }: { now: Date }) {
           />
         </Block>
 
-        <Block color={PILLAR_COLOR.proj} title="Project" meta={next ? `${next.name} · week ${next.index + 1}` : "All milestones done"}>
+        <LearnBlock now={now} />
+
+        <Block color={PILLAR_COLOR.proj} title="Project" meta={next ? `${next.name} · step ${next.index + 1}` : "All milestones done"}>
           {next ? (
             <button
               type="button"
@@ -145,6 +148,46 @@ function Checklist({ now }: { now: Date }) {
         </Block>
       </CardContent>
     </Card>
+  );
+}
+
+function LearnBlock({ now }: { now: Date }) {
+  const { st, left, startsIn } = useLearnToday(now);
+  const d = st.today;
+  return (
+    <Block
+      color={PILLAR_COLOR.learn}
+      title="Learning"
+      meta={
+        d ? `Day ${d.day} · ${d.topic} · ${left ? `${left} left` : "done"}` : !st.started ? "Not started" : startsIn ? `Starts in ${startsIn} ${startsIn === 1 ? "day" : "days"}` : "Plan complete"
+      }
+    >
+      {d ? (
+        <ul className="flex flex-col gap-3">
+          {st.todayItems.map((x) => (
+            <TaskRow key={x.key} item={x} />
+          ))}
+        </ul>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">
+            {!st.started
+              ? "45 days: fine-tuning, RAG, then MCP. Pick a start date."
+              : startsIn
+                ? "Day 1 is How LLMs work. You can start early on the Learn page."
+                : "All 45 days done. Revisit anything that didn't click."}
+          </p>
+          <Button variant="outline" render={<Link href="/learn" />} nativeButton={false}>
+            Open plan <ArrowRight />
+          </Button>
+        </div>
+      )}
+      {st.overdue.length > 0 && (
+        <Link href="/learn" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-destructive hover:underline">
+          {st.overdue.length} learning {st.overdue.length === 1 ? "task" : "tasks"} to catch up <ArrowRight className="size-4" />
+        </Link>
+      )}
+    </Block>
   );
 }
 

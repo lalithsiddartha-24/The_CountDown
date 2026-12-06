@@ -4,7 +4,7 @@
 export const DEADLINE = { year: 2027, month: 6, day: 1 };
 
 export type CounterId = "coding" | "apt" | "cs";
-export type PillarId = CounterId | "proj";
+export type PillarId = CounterId | "learn" | "proj";
 
 export const TOTALS: Record<CounterId, number> = {
   coding: 60, // Sprint 1 of the DSA plan; the real total comes from lib/dsa.ts
@@ -21,27 +21,48 @@ export const COUNTERS: { id: CounterId; name: string; unit: string }[] = [
 export const SUBJECTS = ["DBMS", "OOPs", "OS", "CN"] as const;
 export type Subject = (typeof SUBJECTS)[number];
 
-/** Four weekly milestones per project. */
+/** Milestones per project, in build order. */
 export const PROJECTS = {
-  "Notes RAG": [
-    "PDF upload → text → chunks",
-    "Embeddings into pgvector",
-    "Retrieval + answers with sources",
-    "React UI + deploy on Vercel",
+  "AI Interview Video Coach": [
+    "Interview room: camera, mic and a question on screen",
+    "Live transcript with speech-to-text",
+    "Grammar fixes + a confident rewrite of each answer",
+    "Confidence signals: pace, filler words, pauses",
+    "Report card + score history in Supabase",
+    "Optional: peer mock interview over WebRTC",
   ],
-  "AI Interview Coach": [
-    "Question bank + Express API",
-    "Answer capture + LLM feedback",
-    "Score history in Supabase",
-    "Polish + deploy",
+  "Placement Notes Assistant": [
+    "Upload PDFs → clean text → chunks",
+    "Embeddings into Supabase pgvector",
+    "Answers with citations to your notes",
+    "Hybrid search + reranking",
+    "Eval set: recall@5 and faithfulness",
+    "Chat UI + deploy on Vercel",
   ],
-  "IssueFlow + AI": [
-    "Issue CRUD + Supabase auth",
-    "Board UI in React",
-    "AI triage: labels and priority",
-    "Deploy + README",
+  "CountDown MCP Server": [
+    "Server with a get_today tool over stdio",
+    "Tools, resources and prompts on your real data",
+    "Connect it to Claude and plan a day",
+    "HTTP transport + confirm-before-write",
+    "Tests, demo video and README",
   ],
 } as const;
+
+/** One line on what each project is, and the learning days each milestone needs. */
+export const PROJECT_INFO: Record<keyof typeof PROJECTS, { pitch: string; needs: [number, number][] }> = {
+  "AI Interview Video Coach": {
+    pitch: "Practise answers on camera with an AI interviewer that fixes your grammar and scores your confidence.",
+    needs: [[1, 4], [1, 6], [4, 8], [5, 8], [13, 15], [13, 15]],
+  },
+  "Placement Notes Assistant": {
+    pitch: "Ask questions about your DBMS, OS, CN and OOPs notes and get answers that cite the page.",
+    needs: [[16, 19], [17, 20], [21, 22], [23, 25], [26, 28], [29, 30]],
+  },
+  "CountDown MCP Server": {
+    pitch: "Let Claude read your CountDown progress and plan your day through MCP.",
+    needs: [[31, 35], [36, 40], [39, 40], [41, 42], [43, 45]],
+  },
+};
 
 export type ProjectName = keyof typeof PROJECTS;
 export const PROJECT_NAMES = Object.keys(PROJECTS) as ProjectName[];

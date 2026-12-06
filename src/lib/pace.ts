@@ -9,6 +9,7 @@ import {
 } from "./config";
 import { daysBetween, deadline, parseKey } from "./dates";
 import { sprintStatus } from "./dsa";
+import { LEARN_LENGTH, learnStatus } from "./learn";
 import type { DayLog, PrepData } from "./types";
 
 export type Pillar = {
@@ -37,8 +38,8 @@ export function nextMilestone(d: PrepData) {
 export function projectStep(d: PrepData, name: ProjectName) {
   const i = d.projects[name].indexOf(false);
   return i < 0
-    ? "all 4 weeks done, polishing"
-    : `week ${i + 1}: ${PROJECTS[name][i]}`;
+    ? `all ${PROJECTS[name].length} milestones done, polishing`
+    : `milestone ${i + 1} of ${PROJECTS[name].length}: ${PROJECTS[name][i]}`;
 }
 
 export const milestonesDone = (d: PrepData) =>
@@ -89,14 +90,30 @@ export function pillars(d: PrepData, now: Date): Pillar[] {
     behind: st.done - st.expected < -1,
   };
 
+  // Learning follows its 45-day plan; before day 1 nothing is expected.
+  const ls = learnStatus(d.learn, now);
+  const learnDaysLeft = ls.started ? Math.max(1, LEARN_LENGTH - Math.max(1, ls.day) + 1) : LEARN_LENGTH;
+  const learn: Pillar = {
+    id: "learn",
+    name: "Learning",
+    unit: "tasks",
+    done: ls.done,
+    total: ls.total,
+    expected: ls.expected,
+    gap: ls.done - ls.expected,
+    perWeek: Math.max(0, ls.total - ls.done) / (learnDaysLeft / 7),
+    behind: ls.done - ls.expected < -2,
+  };
+
   return [
     coding,
     ...COUNTERS.filter((c) => c.id !== "coding").map((c) => make(c.id, c.name, c.unit, d.counts[c.id], TOTALS[c.id])),
+    learn,
     make("proj", "Projects", "milestones", milestonesDone(d), PROJECT_TOTAL),
   ];
 }
 
-export const activity = (e?: DayLog) => (e ? e.c + e.a + e.s + e.p : 0);
+export const activity = (e?: DayLog) => (e ? e.c + e.a + e.s + e.p + (e.l ?? 0) : 0);
 
 /** Consecutive days with logged work, ending today (or yesterday if today is empty). */
 export function streak(log: Record<string, DayLog>, now: Date, key: (d: Date) => string) {

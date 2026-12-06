@@ -7,10 +7,11 @@ export const PILLAR_COLOR = {
   coding: "var(--chart-1)",
   apt: "var(--chart-2)",
   cs: "var(--chart-3)",
+  learn: "var(--chart-5)",
   proj: "var(--chart-4)",
 } as const;
 
-/** Overall completion: the average of the four pillars' completion, 0–100. */
+/** Overall completion: the average of the pillars' completion, 0–100. */
 export function overall(d: PrepData, now: Date) {
   const ps = pillars(d, now);
   const done = ps.reduce((s, p) => s + p.done / p.total, 0) / ps.length;
@@ -18,7 +19,7 @@ export function overall(d: PrepData, now: Date) {
   return { done: done * 100, pace: pace * 100 };
 }
 
-const LOG_FIELD = { coding: "c", apt: "a", cs: "s", proj: "p" } as const;
+const LOG_FIELD = { coding: "c", apt: "a", cs: "s", learn: "l", proj: "p" } as const;
 
 /**
  * Day-by-day completion from the start date to today, rebuilt from the log:
@@ -32,7 +33,7 @@ export function history(d: PrepData, now: Date) {
   const span = Math.max(1, daysBetween(start, deadline()));
 
   // Running "logged after this day" totals, walking backwards from today.
-  const after = { coding: 0, apt: 0, cs: 0, proj: 0 };
+  const after = { coding: 0, apt: 0, cs: 0, learn: 0, proj: 0 };
   const rows: { date: string; actual: number; pace: number }[] = [];
   for (let i = days; i >= 0; i--) {
     const day = addDays(start, i);
@@ -54,6 +55,6 @@ export function thisWeek(d: PrepData, now: Date) {
 }
 
 export const items = (e?: DayLog) =>
-  e ? [e.c && ["coding", e.c], e.a && ["apt", e.a], e.s && ["cs", e.s], e.p && ["proj", e.p]].filter(Boolean) as [keyof typeof PILLAR_COLOR, number][] : [];
+  e ? [e.c && ["coding", e.c], e.a && ["apt", e.a], e.s && ["cs", e.s], e.l && ["learn", e.l], e.p && ["proj", e.p]].filter(Boolean) as [keyof typeof PILLAR_COLOR, number][] : [];
 
 const round = (n: number) => Math.round(n * 10) / 10;

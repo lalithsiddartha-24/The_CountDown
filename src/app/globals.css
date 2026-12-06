@@ -35,12 +35,12 @@
   --success: oklch(0.5 0.12 150);
   --warning: oklch(0.62 0.14 65);
   --dot: rgb(19 14 11 / 0.08);
-  /* Pillars: coding, aptitude, CS, projects. */
+  /* Pillars: coding, aptitude, CS, projects, learning. */
   --chart-1: #f25820;
   --chart-2: #2e6450;
   --chart-3: #3d4fb0;
   --chart-4: #d49a12;
-  --chart-5: #8a7f75;
+  --chart-5: #a3378f;
   --radius: 0rem;
   --sidebar: #efebe3;
   --sidebar-foreground: #130e0b;
@@ -82,7 +82,7 @@
   --chart-2: #4fa585;
   --chart-3: #7b8cf0;
   --chart-4: #e8b23a;
-  --chart-5: #8a7f75;
+  --chart-5: #d478c2;
   --sidebar: #19140f;
   --sidebar-foreground: #f3efe6;
   --sidebar-primary: #f3efe6;

@@ -1,5 +1,7 @@
 import { daysBetween, deadline, longDate } from "./dates";
+import { PROJECT_INFO, PROJECTS, type ProjectName } from "./config";
 import { sprintToday } from "./dsa";
+import { learnStatus } from "./learn";
 import { nextMilestone, pillars, projectStep } from "./pace";
 import type { PrepData } from "./types";
 
@@ -17,7 +19,8 @@ export type PromptId = (typeof PROMPT_TABS)[number]["id"];
 /** Your six coach prompts, filled in from the tracker. */
 export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
   const ps = pillars(d, now);
-  const [coding, apt, cs, proj] = ps;
+  const pick = (id: string) => ps.find((p) => p.id === id)!;
+  const [coding, apt, cs, learn, proj] = ["coding", "apt", "cs", "learn", "proj"].map(pick);
   const behind = ps.filter((p) => p.behind).map((p) => p.name);
   const behindText = behind.length ? behind.join(", ") : "nothing, on pace everywhere";
   const next = nextMilestone(d);
@@ -33,6 +36,15 @@ export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
     ...sp.overdue.slice(0, 2).map((x) => `${lc(x)} [catch-up]`),
   ];
 
+  const ls = learnStatus(d.learn, now);
+  const learnLine = !ls.started
+    ? "not started yet"
+    : ls.day < 1
+      ? `starts in ${1 - ls.day} days`
+      : ls.today
+        ? `day ${ls.day}/45, today: ${ls.today.topic} (${ls.todayItems.filter((x) => !d.learn.done[x.key]).map((x) => x.text).join("; ") || "done"})${ls.overdue.length ? `, ${ls.overdue.length} tasks to catch up` : ""}`
+        : "all 45 days done";
+
   switch (id) {
     case "daily":
       return `You are my placement-prep coach. Campus placement deadline: June 1, 2027.
@@ -41,9 +53,10 @@ Today is ${longDate(now)}. Days left: ${daysLeft}.
 <my_progress>
 Coding: ${coding.done}/${coding.total} problems, ${sprintLine} (plan says ~${Math.round(coding.expected)} by now)
 Today's DSA from my plan: ${todayDsa.length ? todayDsa.join("; ") : "nothing pending"}
-Aptitude: ${apt.done}/40 topics or mocks (pace says ~${Math.round(apt.expected)})
-CS fundamentals: ${cs.done}/60 topics (pace says ~${Math.round(cs.expected)}), current subject: ${d.subject}
-Projects: ${proj.done}/12 milestones, current milestone: ${next ? `${next.name}, week ${next.index + 1} (${next.title})` : "all milestones done"}
+Aptitude: ${apt.done}/${apt.total} topics or mocks (pace says ~${Math.round(apt.expected)})
+CS fundamentals: ${cs.done}/${cs.total} topics (pace says ~${Math.round(cs.expected)}), current subject: ${d.subject}
+AI learning plan (fine-tuning → RAG → MCP): ${learn.done}/${learn.total} tasks, ${learnLine}
+Projects: ${proj.done}/${proj.total} milestones, current milestone: ${next ? `${next.name}, step ${next.index + 1} (${next.title})` : "all milestones done"}
 Behind on: ${behindText}
 </my_progress>
 
@@ -58,6 +71,7 @@ Rules:
 - Give more time to the pillars I'm behind on.
 - Every task must be specific ("LC 238 + 1 similar problem"), not vague ("do arrays").
 - Use the DSA problems listed above for the coding slot, in Java.
+- Give the learning tasks above a 1.5–2 hour slot; if time is short, keep at least one of them.
 - End with a 2-minute checklist of what to log in my countdown app tonight.`;
 
     case "dsa":
@@ -100,24 +114,53 @@ Subject: ${d.subject}. Topic: ${I.csTopic || "(topic)"}.
 
 Where possible, connect the topic to my projects (React, Express, Supabase/PostgreSQL), because interviewers like answers that link to real work.`;
 
-    case "proj":
-      return `Be my project mentor. I'm a 3rd-year CS student building AI projects for my placement resume.
-Project: ${I.project}.
-Stack: React + Vite + Tailwind, Node.js + Express, Supabase (Postgres + pgvector), deployed on Vercel.
-Current step: ${projectStep(d, I.project)}.
-Problem I'm stuck on (if any): ${I.stuck || "nothing yet"}.
+    case "proj": {
+      const name = I.project;
+      const i = d.projects[name].indexOf(false);
+      const needs = i >= 0 ? PROJECT_INFO[name].needs[i] : null;
+      return `Be my project mentor and teacher. I'm a 3rd-year CS student building AI projects for my placement resume, and I want to understand every line, not just have working code.
+
+<project>
+Name: ${name}
+What it is: ${PROJECT_INFO[name].pitch}
+Milestones: ${PROJECTS[name].map((t, k) => `${k + 1}. ${t}`).join(" | ")}
+Current step: ${projectStep(d, name)}
+Learning days this step builds on: ${needs ? `days ${needs[0]}–${needs[1]} of my plan (${learn.done}/${learn.total} learning tasks done)` : "none, polishing"}
+Stack: ${STACK[name]}
+Stuck on: ${I.stuck || "nothing yet"}
+</project>
 
 Rules:
-- Teach before building: explain what this step does and why it's needed, with an analogy.
-- Give code in small pieces. Explain each line: what, why, and what breaks without it.
-- After each piece, tell me how to test that it works before moving on.
-- If I hit an error, help me debug by reasoning about it, not by rewriting everything.
-- End each session with: what I learned (3 lines), the next step, and one interview question about today's work with a model answer.`;
+1. Teach the concept first. Before any code, explain the ideas this step needs, picked from: ${CONCEPTS[name]}, in simple words with an analogy and a small diagram I can draw. Ask me 2 quick questions to check I got it, and wait for my answers.
+2. Then build in small pieces (one file or function at a time, under ~30 lines). For each line or block: what it does, why it's needed, and what breaks without it.
+3. After each piece, tell me exactly how to test it (a command, a curl, a console.log or a browser check) and what I should see. Wait for me to confirm before the next piece.
+4. If I hit an error, help me read it and reason about the cause. Don't rewrite everything.
+5. Prefer free options: free tiers, local models with Ollama, browser APIs. Say clearly if something would cost money. Never put secret keys in the frontend.
+6. End each session with: what I learned (3 lines), the exact next step, and one interview question about today's work with a model answer.`;
+    }
 
     case "mock":
       return `Run a 30-minute mock placement round: 2 DSA questions (medium), 5 aptitude questions (timed),
 3 CS fundamentals questions, and 1 question about my project ${I.project} (${projectStep(d, I.project)}).
 Score each part and tell me which pillar to focus on this week.
-For context: coding ${coding.done}/${coding.total} in my DSA sprint, aptitude ${apt.done}/40, CS ${cs.done}/60 (on ${d.subject}), projects ${proj.done}/12, ${daysLeft} days left. Behind on: ${behind.length ? behind.join(", ") : "nothing"}.`;
+For context: coding ${coding.done}/${coding.total} in my DSA sprint, aptitude ${apt.done}/${apt.total}, CS ${cs.done}/${cs.total} (on ${d.subject}), learning ${learn.done}/${learn.total}, projects ${proj.done}/${proj.total}, ${daysLeft} days left. Behind on: ${behind.length ? behind.join(", ") : "nothing"}.`;
   }
 }
+
+const STACK: Record<ProjectName, string> = {
+  "AI Interview Video Coach":
+    "React + Vite + Tailwind, browser getUserMedia + Web Speech API (or Whisper), Node.js + Express, an LLM via a free tier or Ollama, Supabase, deployed on Vercel",
+  "Placement Notes Assistant":
+    "React + Vite + Tailwind, Node.js + Express, pdf-parse, embeddings (nomic-embed-text via Ollama or a free API), Supabase Postgres + pgvector, deployed on Vercel",
+  "CountDown MCP Server":
+    "TypeScript, the official MCP TypeScript SDK, zod, stdio then Streamable HTTP transport, read-only access to my CountDown data, tested with MCP Inspector and Claude",
+};
+
+const CONCEPTS: Record<ProjectName, string> = {
+  "AI Interview Video Coach":
+    "camera and mic access, speech-to-text, WebRTC if it comes up, prompting vs fine-tuning for grammar feedback, and how to measure confidence from pace, filler words and pauses",
+  "Placement Notes Assistant":
+    "RAG, chunking, embeddings and cosine similarity, pgvector indexes, hybrid search, reranking, citations, and retrieval evaluation",
+  "CountDown MCP Server":
+    "MCP and the problem it solves, hosts/clients/servers, JSON-RPC, tools vs resources vs prompts, transports, and keeping a server safe",
+};
