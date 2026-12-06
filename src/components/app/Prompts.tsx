@@ -10,6 +10,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PROJECT_NAMES, type ProjectName } from "@/lib/config";
+import { sprintToday } from "@/lib/dsa";
 import { buildPrompt, PROMPT_TABS, type PromptId } from "@/lib/prompts";
 import type { PromptInputs } from "@/lib/types";
 import { usePrep } from "@/store/usePrep";
@@ -83,6 +84,7 @@ export function Prompts({ now }: { now: Date }) {
                 Built from your pillar numbers and the Today card. Nothing to fill in here.
               </p>
             )}
+            {tab === "dsa" && <FromSprint now={now} />}
             {tab === "cs" && (
               <p className="text-sm text-muted-foreground">
                 Subject: <span className="font-medium text-foreground">{data.subject}</span> (change it in Pillars).
@@ -153,5 +155,31 @@ export function Prompts({ now }: { now: Date }) {
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+/** One click to fill the DSA prompt with the next unsolved problem from the sprint plan. */
+function FromSprint({ now }: { now: Date }) {
+  const dsa = usePrep((s) => s.data.dsa);
+  const setInput = usePrep((s) => s.setInput);
+  const { next } = sprintToday(dsa, now);
+  if (!next) return null;
+  return (
+    <div className="flex flex-col gap-2 border-2 border-dashed border-ink p-3 text-sm">
+      <span>
+        Next in your sprint: <span className="font-medium">LC {next.no} {next.title}</span>
+      </span>
+      <Button
+        variant="outline"
+        size="sm"
+        className="w-fit"
+        onClick={() => {
+          setInput("dsaTopic", `${next.concept}: ${next.pattern}`);
+          setInput("dsaProblem", `LC ${next.no} ${next.title}`);
+        }}
+      >
+        Use this problem
+      </Button>
+    </div>
   );
 }

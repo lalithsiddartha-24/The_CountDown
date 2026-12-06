@@ -1,0 +1,314 @@
+"use client";
+
+import { Check, ExternalLink, Flag, Lock, Play, Trophy } from "lucide-react";
+import { toast } from "sonner";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { addDays, dayKey, longDate, shortDate } from "@/lib/dates";
+import { NEXT_TARGET, type PlanDay, type PlanItem, planDate, problemUrl, sprintStatus, sprintToday } from "@/lib/dsa";
+import { round1 } from "@/lib/pace";
+import { cn } from "@/lib/utils";
+import { usePrep } from "@/store/usePrep";
+import { PaceBar } from "./PaceBar";
+
+/** The DSA pillar as a 30-day checklist: today's problems, catch-up, the full plan and the next target. */
+export function DsaSprint({ now }: { now: Date }) {
+  const dsa = usePrep((s) => s.data.dsa);
+  const st = sprintStatus(dsa, now);
+
+  return (
+    <section id="dsa" className="grid gap-4">
+      <SprintHeader now={now} />
+      {st.started && (
+        <div className="grid gap-4 xl:grid-cols-5">
+          <TodayCard now={now} />
+          <NextTarget now={now} />
+        </div>
+      )}
+      <PlanCard now={now} />
+    </section>
+  );
+}
+
+function SprintHeader({ now }: { now: Date }) {
+  const dsa = usePrep((s) => s.data.dsa);
+  const startSprint = usePrep((s) => s.startSprint);
+  const st = sprintStatus(dsa, now);
+  const gap = st.done - st.expected;
+  const today = dayKey(now);
+
+  return (
+    <Card>
+      <CardHeader className="border-b-2 border-ink">
+        <span className="eyebrow text-muted-foreground uppercase">DSA pillar · {st.sprint.days}-day sprint</span>
+        <CardTitle className="text-3xl">{st.sprint.name}</CardTitle>
+        <CardDescription>{st.sprint.goal}</CardDescription>
+        {st.started && (
+          <CardAction>
+            <Badge variant="outline" className={cn("tabular-nums", gap < -1 ? "text-destructive" : "text-success")}>
+              {st.finished ? "Complete" : gap >= 0 ? (gap === 0 ? "On track" : `${gap} ahead`) : `${-gap} behind`}
+            </Badge>
+          </CardAction>
+        )}
+      </CardHeader>
+
+      <CardContent>
+        {!st.started ? (
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="display text-4xl">
+                {st.total} problems <span className="text-brand-text">in {st.sprint.days} days</span>
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {st.sprint.perDay} a day, one concept every {Math.round(6 / st.sprint.perDay)} days. Start today and the target date is{" "}
+                <span className="font-medium text-foreground">{longDate(addDays(now, st.sprint.days - 1))}</span>.
+              </p>
+            </div>
+            <Button
+              size="lg"
+              className="h-11 px-5 text-base"
+              onClick={() => {
+                startSprint(today);
+                toast.success("Sprint started", { description: `Day 1 of ${st.sprint.days}. Two problems today.` });
+              }}
+            >
+              <Play /> Start the sprint today
+            </Button>
+          </div>
+        ) : (
+          <div className="grid gap-5 md:grid-cols-[repeat(4,minmax(0,1fr))]">
+            <Stat label="Day" value={`${Math.min(st.day, st.sprint.days)}`} suffix={`/ ${st.sprint.days}`} />
+            <Stat label="Solved" value={`${st.done}`} suffix={`/ ${st.total}`} />
+            <Stat label="Target date" value={st.endDate ? shortDate(st.endDate) : "–"} />
+            <div className="grid gap-1.5">
+              <Label htmlFor="sprint-start" className="eyebrow text-muted-foreground uppercase">
+                Started on
+              </Label>
+              <Input
+                id="sprint-start"
+                type="date"
+                value={dsa.start ?? ""}
+                max={today}
+                onChange={(e) => e.target.value && startSprint(e.target.value)}
+              />
+            </div>
+            <div className="md:col-span-4">
+              <PaceBar value={st.done / st.total} pace={st.expected / st.total} color="var(--chart-1)" />
+              <p className="mt-2 text-xs text-muted-foreground">
+                {st.finished
+                  ? "Every problem in this sprint is solved."
+                  : st.day > st.sprint.days
+                    ? `The ${st.sprint.days} days are up. Finish the last ${st.total - st.done}, then plan the next target.`
+                    : `The tick is where the plan says you should be. ${round1((st.total - st.done) / Math.max(1, st.sprint.days - st.day + 1))} a day from here finishes on time.`}
+              </p>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function Stat({ label, value, suffix }: { label: string; value: string; suffix?: string }) {
+  return (
+    <div>
+      <div className="eyebrow text-muted-foreground uppercase">{label}</div>
+      <div className="display mt-1 text-4xl tabular-nums">
+        {value}
+        {suffix && <span className="ml-1 text-xl text-muted-foreground">{suffix}</span>}
+      </div>
+    </div>
+  );
+}
+
+function TodayCard({ now }: { now: Date }) {
+  const dsa = usePrep((s) => s.data.dsa);
+  const { st, overdue } = sprintToday(dsa, now);
+  const todayPlan = st.plan[st.day - 1];
+
+  return (
+    <Card className="xl:col-span-3">
+      <CardHeader>
+        <CardTitle>{todayPlan ? `Today · Day ${todayPlan.day}` : "Today"}</CardTitle>
+        <CardDescription>
+          {todayPlan ? `${todayPlan.concept}. Solve in Java, then tick it off.` : "No new problems are planned for today."}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        {todayPlan && (
+          <ul className="flex flex-col gap-2">
+            {todayPlan.items.map((x) => (
+              <ProblemRow key={x.key} item={x} big />
+            ))}
+          </ul>
+        )}
+        {overdue.length > 0 && (
+          <div>
+            <h3 className="eyebrow mb-2 text-destructive uppercase">Catch up · {overdue.length} left from earlier days</h3>
+            <ul className="flex flex-col gap-2">
+              {overdue.slice(0, 4).map((x) => (
+                <ProblemRow key={x.key} item={x} />
+              ))}
+            </ul>
+            {overdue.length > 4 && (
+              <p className="mt-2 text-xs text-muted-foreground">+{overdue.length - 4} more in the plan below.</p>
+            )}
+          </div>
+        )}
+        {!todayPlan && overdue.length === 0 && (
+          <p className="text-sm text-muted-foreground">You&apos;re clear. Redo a Medium from last week without notes.</p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function NextTarget({ now }: { now: Date }) {
+  const dsa = usePrep((s) => s.data.dsa);
+  const st = sprintStatus(dsa, now);
+  return (
+    <Card className="xl:col-span-2">
+      <CardHeader>
+        <CardTitle>Next target</CardTitle>
+        <CardDescription>What comes after this sprint.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-1 flex-col gap-3">
+        <div className={cn("flex items-start gap-3 border-2 border-dashed border-ink p-3", st.finished && "border-solid bg-primary text-primary-foreground")}>
+          {st.finished ? <Trophy className="mt-0.5 size-5 flex-none" /> : <Lock className="mt-0.5 size-5 flex-none" />}
+          <div>
+            <div className="display text-lg">{NEXT_TARGET.name}</div>
+            <p className={cn("mt-1 text-sm", !st.finished && "text-muted-foreground")}>{NEXT_TARGET.note}</p>
+          </div>
+        </div>
+        <ul className="mt-auto flex flex-col gap-1.5 text-sm">
+          <li className="flex items-center gap-2">
+            <Flag className="size-4 text-brand-text" /> Finish {st.total - st.done} more to unlock it
+          </li>
+          <li className="flex items-center gap-2">
+            <Check className="size-4 text-brand-text" /> Redo each concept&apos;s last problem a week later, without notes
+          </li>
+        </ul>
+      </CardContent>
+    </Card>
+  );
+}
+
+function PlanCard({ now }: { now: Date }) {
+  const dsa = usePrep((s) => s.data.dsa);
+  const st = sprintStatus(dsa, now);
+  // Group days by concept: each concept is a block of days.
+  const groups: { concept: string; days: PlanDay[] }[] = [];
+  for (const d of st.plan) {
+    const g = groups.at(-1);
+    if (g && g.concept === d.concept) g.days.push(d);
+    else groups.push({ concept: d.concept, days: [d] });
+  }
+
+  return (
+    <Card>
+      <CardHeader className="border-b-2 border-ink">
+        <CardTitle>{st.sprint.days}-day checklist</CardTitle>
+        <CardDescription>
+          {st.sprint.perDay} problems a day, concepts in order. Each ladder starts easy and ends on an interview-grade Medium.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-4 md:grid-cols-2">
+        {groups.map((g, gi) => {
+          const items = g.days.flatMap((d) => d.items);
+          const solved = items.filter((x) => dsa.done[x.key]).length;
+          const current = st.started && g.days.some((d) => d.day === st.day);
+          return (
+            <div key={g.concept} className={cn("border-2 border-ink bg-card", current && "shadow-[4px_4px_0_0_var(--primary)]")}>
+              <div className={cn("flex items-center justify-between border-b-2 border-ink px-3 py-2", solved === items.length ? "bg-primary text-primary-foreground" : "bg-muted")}>
+                <span className="display text-lg tracking-wide">
+                  <span className="mr-2 opacity-60">{String(gi + 1).padStart(2, "0")}</span>
+                  {g.concept}
+                </span>
+                <span className="eyebrow tabular-nums">
+                  {solved}/{items.length}
+                </span>
+              </div>
+              <div className="divide-y">
+                {g.days.map((d) => {
+                  const date = planDate(dsa, d.day);
+                  const isToday = st.started && d.day === st.day;
+                  const late = st.started && d.day < st.day && d.items.some((x) => !dsa.done[x.key]);
+                  return (
+                    <div key={d.day} className={cn("px-3 py-2", isToday && "bg-primary/10")}>
+                      <div className="eyebrow mb-1 flex items-center gap-2 text-muted-foreground uppercase">
+                        Day {d.day}
+                        {date && <span>· {shortDate(date)}</span>}
+                        {isToday && <span className="bg-foreground px-1.5 text-background">Today</span>}
+                        {late && <span className="text-destructive">Overdue</span>}
+                      </div>
+                      <ul className="flex flex-col">
+                        {d.items.map((x) => (
+                          <ProblemRow key={x.key} item={x} compact />
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </CardContent>
+    </Card>
+  );
+}
+
+function ProblemRow({ item, big, compact }: { item: PlanItem; big?: boolean; compact?: boolean }) {
+  const done = usePrep((s) => Boolean(s.data.dsa.done[item.key]));
+  const started = usePrep((s) => Boolean(s.data.dsa.start));
+  const toggle = usePrep((s) => s.toggleProblem);
+  const label = `LC ${item.no} ${item.title}`;
+
+  return (
+    <li className={cn("flex items-start gap-3", big && "border-2 border-ink bg-card p-3", compact && "py-1")}>
+      <button
+        type="button"
+        role="checkbox"
+        aria-checked={done}
+        aria-label={`Mark ${label} as ${done ? "not solved" : "solved"}`}
+        disabled={!started}
+        onClick={() => {
+          toggle(item.key, label);
+          if (!done) toast.success("Solved", { description: label });
+        }}
+        className={cn(
+          "mt-0.5 grid flex-none place-items-center border-2 border-ink transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+          big ? "size-6" : "size-4.5",
+          done ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
+        )}
+      >
+        {done && <Check className={big ? "size-4" : "size-3"} strokeWidth={3} />}
+      </button>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <a
+            href={problemUrl(item)}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(
+              "inline-flex items-center gap-1 font-medium underline-offset-2 hover:underline",
+              big ? "text-base" : "text-sm",
+              done && "text-muted-foreground line-through",
+            )}
+          >
+            <span className="font-mono text-xs text-muted-foreground">{item.no}.</span>
+            {item.title}
+            <ExternalLink className="size-3 flex-none opacity-50" />
+          </a>
+          <Badge variant="outline" className={item.diff === "Easy" ? "text-success" : "text-warning"}>
+            {item.diff}
+          </Badge>
+        </div>
+        {!compact && <p className="mt-0.5 text-xs text-muted-foreground">{item.pattern}</p>}
+      </div>
+    </li>
+  );
+}

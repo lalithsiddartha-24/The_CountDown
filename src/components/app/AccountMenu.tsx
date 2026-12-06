@@ -48,7 +48,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
   if (!user) {
     if (status === "loading") return null;
     return (
-      <Button variant="outline" className="w-full justify-start" render={<Link href="/login" />} nativeButton={false}>
+      <Button variant="outline" className={cn("justify-start", !compact && "w-full")} render={<Link href="/login" />} nativeButton={false}>
         <LogIn /> {compact ? "Sign in" : "Sign in to sync"}
       </Button>
     );

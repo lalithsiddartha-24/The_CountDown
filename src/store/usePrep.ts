@@ -11,13 +11,23 @@ import {
   TOTALS,
 } from "@/lib/config";
 import { addDays, dayKey } from "@/lib/dates";
-import type { DayLog, PrepData, PromptInputs } from "@/lib/types";
+import { sprintById, sprintProblems } from "@/lib/dsa";
+import type { DayLog, DsaState, PrepData, PromptInputs } from "@/lib/types";
 
 const emptyDay = (): DayLog => ({ c: 0, a: 0, s: 0, p: 0, note: "" });
 const emptyProjects = () =>
   Object.fromEntries(
     PROJECT_NAMES.map((n) => [n, PROJECTS[n].map(() => false)]),
   ) as Record<ProjectName, boolean[]>;
+
+const emptyDsa = (): DsaState => ({ sprint: 1, start: null, done: {} });
+
+/** Fill in fields that older saved copies (this device or the cloud) don't have. */
+export function normalize(d: PrepData): PrepData {
+  if (!d.dsa) d.dsa = emptyDsa();
+  d.dsa.done ??= {};
+  return d;
+}
 
 const defaultInputs: PromptInputs = {
   dsaTopic: "Sliding window",
@@ -44,6 +54,11 @@ export function sampleData(now = new Date()): PrepData {
     log[dayKey(addDays(now, o))] = { c, a, s, p, note: "" };
   const projects = emptyProjects();
   projects["Notes RAG"][0] = true;
+  // Sprint started 4 days ago, 7 of the first 8 problems solved.
+  const dsaDone: Record<string, string> = {};
+  sprintProblems(sprintById(1))
+    .slice(0, 7)
+    .forEach((pr, i) => (dsaDone[pr.key] = dayKey(addDays(now, -4 + Math.floor(i / 2)))));
   return {
     version: 1,
     sample: true,
@@ -55,6 +70,7 @@ export function sampleData(now = new Date()): PrepData {
     today: { free: "5 PM–11 PM", breaks: "dinner 8–9 PM", special: "nothing" },
     inputs: defaultInputs,
     log,
+    dsa: { sprint: 1, start: dayKey(addDays(now, -4)), done: dsaDone },
   };
 }
 
@@ -68,6 +84,7 @@ export function freshData(now = new Date()): PrepData {
     leftOff: { problem: "", topic: "" },
     today: { free: "", breaks: "", special: "nothing" },
     log: {},
+    dsa: emptyDsa(),
   };
 }
 
@@ -81,6 +98,10 @@ type State = {
   /** Correct a total without logging it. */
   setCount: (id: CounterId, value: number) => void;
   toggleMilestone: (project: ProjectName, index: number) => void;
+  /** Tick a sprint problem on/off; ticking logs it for today. */
+  toggleProblem: (key: string, label: string) => void;
+  /** Start the current sprint on a given day ("yyyy-mm-dd"), or move its start. */
+  startSprint: (day: string) => void;
   setSubject: (s: Subject) => void;
   setField: <K extends "leftOff" | "today">(group: K, key: keyof PrepData[K], value: string) => void;
   setNote: (note: string) => void;
@@ -131,6 +152,22 @@ export const usePrep = create<State>()(
             const e = today(d);
             e.p = Math.max(0, e.p + (on ? 1 : -1));
           }),
+        toggleProblem: (key, label) =>
+          change((d) => {
+            const t = dayKey(new Date());
+            const was = d.dsa.done[key];
+            const e = today(d);
+            if (was) {
+              delete d.dsa.done[key];
+              if (was === t) e.c = Math.max(0, e.c - 1); // only undo today's log
+            } else {
+              d.dsa.done[key] = t;
+              e.c += 1;
+              d.leftOff.problem = label;
+            }
+            d.counts.coding = Object.keys(d.dsa.done).length;
+          }),
+        startSprint: (day) => change((d) => void (d.dsa.start = day)),
         setSubject: (s) => change((d) => void (d.subject = s)),
         setField: (group, key, value) =>
           change((d) => {
@@ -144,12 +181,18 @@ export const usePrep = create<State>()(
           const last = history.at(-1);
           if (last) set({ data: { ...JSON.parse(last), updatedAt: Date.now() }, history: history.slice(0, -1) });
         },
-        replaceData: (d) => set({ data: d, history: [] }),
+        replaceData: (d) => set({ data: normalize(structuredClone(d)), history: [] }),
       };
     },
     {
       name: "placement-prep",
-      version: 1,
+      version: 2,
+      // v1 copies have no DSA sprint yet.
+      migrate: (persisted) => {
+        const s = persisted as { data?: PrepData };
+        if (s?.data) normalize(s.data);
+        return s as { data: PrepData };
+      },
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({ data: s.data }),
       // Read localStorage only after mount, so the server HTML and first client render match.

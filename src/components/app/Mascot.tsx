@@ -3,6 +3,7 @@
 import { X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { daysBetween, dayKey, deadline } from "@/lib/dates";
+import { sprintToday } from "@/lib/dsa";
 import { activity, nextMilestone, pillars, round1, streak } from "@/lib/pace";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
@@ -82,8 +83,13 @@ function buildTips(data: ReturnType<typeof usePrep.getState>["data"], now: Date)
   const today = activity(data.log[dayKey(now)]);
   const next = nextMilestone(data);
   const wd = now.getDay();
+  const sp = sprintToday(data.dsa, now);
 
   const tips: string[] = [];
+  if (!sp.st.started) tips.push("Your 30-day DSA sprint hasn't started. Press Start in the DSA sprint section: 2 problems a day.");
+  else if (sp.overdue.length > 0)
+    tips.push(`${sp.overdue.length} sprint ${sp.overdue.length === 1 ? "problem is" : "problems are"} overdue. Start with LC ${sp.overdue[0].no} ${sp.overdue[0].title}.`);
+  else if (sp.next) tips.push(`Next DSA problem: LC ${sp.next.no} ${sp.next.title}. Hint: ${sp.next.pattern}.`);
   if (today === 0) tips.push("Nothing logged today yet. One small item keeps the streak alive. Press + on any pillar.");
   else tips.push(`${today} ${today === 1 ? "item" : "items"} logged today. Nice. Log the next one while it's fresh.`);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Minus, Plus } from "lucide-react";
+import { ArrowDown, Check, Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -24,7 +24,7 @@ export function PillarsSection({ now }: { now: Date }) {
         <CardHeader className="border-b-2 border-ink">
           <CardTitle>Pillars</CardTitle>
           <CardDescription>
-            + logs one item for today. Click a number to correct it without logging. The dark tick marks today&apos;s pace.
+            Coding is ticked off in the DSA sprint below. For the others, + logs one item for today and clicking a number corrects it without logging. The tick marks today&apos;s pace.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
@@ -64,6 +64,7 @@ function CounterRow({ id, now }: { id: CounterId; now: Date }) {
         <div className="mt-0.5 text-xs text-muted-foreground">
           {today ? `+${today} today` : "Nothing logged today"}
           {id === "cs" && ` · ${data.subject}`}
+          {id === "coding" && " · Sprint checklist"}
         </div>
       </div>
 
@@ -88,7 +89,11 @@ function CounterRow({ id, now }: { id: CounterId; now: Date }) {
       </div>
 
       <div className="hidden text-right lg:block">
-        <CountInput key={p.done} id={id} value={p.done} />
+        {id === "coding" ? (
+          <span className="text-sm font-medium tabular-nums">{p.done}</span>
+        ) : (
+          <CountInput key={p.done} id={id} value={p.done} />
+        )}
         <span className="text-sm text-muted-foreground"> / {p.total}</span>
       </div>
 
@@ -102,12 +107,21 @@ function CounterRow({ id, now }: { id: CounterId; now: Date }) {
         <span className="mr-1 text-sm tabular-nums lg:hidden">
           {p.done}/{p.total}
         </span>
-        <Button variant="outline" size="icon" aria-label={`Minus one ${p.name}`} onClick={() => bump(id, -1)}>
-          <Minus />
-        </Button>
-        <Button size="icon" aria-label={`Plus one ${p.name}`} onClick={() => bump(id, 1)}>
-          <Plus />
-        </Button>
+        {id === "coding" ? (
+          // Coding is ticked off problem by problem in the DSA sprint checklist.
+          <Button variant="outline" size="sm" render={<a href="#dsa" />} nativeButton={false}>
+            Checklist <ArrowDown />
+          </Button>
+        ) : (
+          <>
+            <Button variant="outline" size="icon" aria-label={`Minus one ${p.name}`} onClick={() => bump(id, -1)}>
+              <Minus />
+            </Button>
+            <Button size="icon" aria-label={`Plus one ${p.name}`} onClick={() => bump(id, 1)}>
+              <Plus />
+            </Button>
+          </>
+        )}
       </div>
 
       <div className="col-span-2 flex items-center justify-between text-xs text-muted-foreground lg:hidden">

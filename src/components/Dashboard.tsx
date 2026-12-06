@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenCheck, FolderKanban, LayoutDashboard, ListTodo, MessageSquareText, Undo2 } from "lucide-react";
+import { BookOpenCheck, Code2, FolderKanban, LayoutDashboard, ListTodo, MessageSquareText, Undo2 } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { AccountMenu, SyncStatusLine, ThemeToggle } from "./app/AccountMenu";
 import { DailyLog } from "./app/DailyLog";
+import { DsaSprint } from "./app/DsaSprint";
 import { Mascot } from "./app/Mascot";
 import { Overview } from "./app/Overview";
 import { PaceBar } from "./app/PaceBar";
@@ -19,6 +20,7 @@ import { Prompts } from "./app/Prompts";
 const NAV = [
   { id: "overview", label: "Overview", Icon: LayoutDashboard },
   { id: "pillars", label: "Pillars", Icon: BookOpenCheck },
+  { id: "dsa", label: "DSA sprint", Icon: Code2 },
   { id: "projects", label: "Projects", Icon: FolderKanban },
   { id: "log", label: "Daily log", Icon: ListTodo },
   { id: "prompts", label: "Coach prompts", Icon: MessageSquareText },
@@ -50,6 +52,7 @@ export function Dashboard() {
           <SampleNotice />
           <Overview now={now} />
           <PillarsSection now={now} />
+          <DsaSprint now={now} />
           <DailyLog now={now} />
           <Prompts now={now} />
           <Footer />

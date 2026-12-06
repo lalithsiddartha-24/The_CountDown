@@ -1,4 +1,5 @@
 import { daysBetween, deadline, longDate } from "./dates";
+import { sprintToday } from "./dsa";
 import { nextMilestone, pillars, projectStep } from "./pace";
 import type { PrepData } from "./types";
 
@@ -22,6 +23,15 @@ export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
   const next = nextMilestone(d);
   const daysLeft = daysBetween(now, deadline());
   const I = d.inputs;
+  const sp = sprintToday(d.dsa, now);
+  const lc = (x: { no: number; title: string; pattern: string }) => `LC ${x.no} ${x.title} (${x.pattern})`;
+  const sprintLine = sp.st.started
+    ? `day ${Math.min(sp.st.day, sp.st.sprint.days)}/${sp.st.sprint.days} of my DSA sprint`
+    : "DSA sprint not started yet";
+  const todayDsa = [
+    ...sp.today.filter((x) => !d.dsa.done[x.key]).map(lc),
+    ...sp.overdue.slice(0, 2).map((x) => `${lc(x)} [catch-up]`),
+  ];
 
   switch (id) {
     case "daily":
@@ -29,7 +39,8 @@ export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
 Today is ${longDate(now)}. Days left: ${daysLeft}.
 
 <my_progress>
-Coding: ${coding.done}/125 problems (pace says ~${Math.round(coding.expected)})
+Coding: ${coding.done}/${coding.total} problems, ${sprintLine} (plan says ~${Math.round(coding.expected)} by now)
+Today's DSA from my plan: ${todayDsa.length ? todayDsa.join("; ") : "nothing pending"}
 Aptitude: ${apt.done}/40 topics or mocks (pace says ~${Math.round(apt.expected)})
 CS fundamentals: ${cs.done}/60 topics (pace says ~${Math.round(cs.expected)}), current subject: ${d.subject}
 Projects: ${proj.done}/12 milestones, current milestone: ${next ? `${next.name}, week ${next.index + 1} (${next.title})` : "all milestones done"}
@@ -46,6 +57,7 @@ Make today's schedule as a table (time, pillar, exact task).
 Rules:
 - Give more time to the pillars I'm behind on.
 - Every task must be specific ("LC 238 + 1 similar problem"), not vague ("do arrays").
+- Use the DSA problems listed above for the coding slot, in Java.
 - End with a 2-minute checklist of what to log in my countdown app tonight.`;
 
     case "dsa":
@@ -106,6 +118,6 @@ Rules:
       return `Run a 30-minute mock placement round: 2 DSA questions (medium), 5 aptitude questions (timed),
 3 CS fundamentals questions, and 1 question about my project ${I.project} (${projectStep(d, I.project)}).
 Score each part and tell me which pillar to focus on this week.
-For context: coding ${coding.done}/125, aptitude ${apt.done}/40, CS ${cs.done}/60 (on ${d.subject}), projects ${proj.done}/12, ${daysLeft} days left. Behind on: ${behind.length ? behind.join(", ") : "nothing"}.`;
+For context: coding ${coding.done}/${coding.total} in my DSA sprint, aptitude ${apt.done}/40, CS ${cs.done}/60 (on ${d.subject}), projects ${proj.done}/12, ${daysLeft} days left. Behind on: ${behind.length ? behind.join(", ") : "nothing"}.`;
   }
 }

@@ -13,6 +13,16 @@ export type PromptInputs = {
   stuck: string;
 };
 
+/** Progress through the DSA sprints (see lib/dsa.ts). */
+export type DsaState = {
+  /** Current sprint id. */
+  sprint: number;
+  /** Day the sprint started ("yyyy-mm-dd"), or null until you press Start. */
+  start: string | null;
+  /** Problem key (e.g. "lc-1") → day it was solved. */
+  done: Record<string, string>;
+};
+
 export type PrepData = {
   version: 1;
   sample: boolean;
@@ -26,6 +36,7 @@ export type PrepData = {
   today: { free: string; breaks: string; special: string };
   inputs: PromptInputs;
   log: Record<string, DayLog>;
+  dsa: DsaState;
   /** ms timestamp of the last edit; the newer copy wins when syncing devices. */
   updatedAt?: number;
 };

@@ -7,7 +7,7 @@ export type CounterId = "coding" | "apt" | "cs";
 export type PillarId = CounterId | "proj";
 
 export const TOTALS: Record<CounterId, number> = {
-  coding: 125,
+  coding: 60, // Sprint 1 of the DSA plan; the real total comes from lib/dsa.ts
   apt: 40,
   cs: 60,
 };
