@@ -20,8 +20,16 @@ export function Mascot({ now }: { now: Date }) {
   const [wave, setWave] = useState(0); // bump to replay the wave
   const touched = useRef(false); // once tapped, stop the greeting timers
 
-  // Say hi shortly after the page opens, then step back.
+  // Say hi once a day, shortly after the page opens, then step back.
   useEffect(() => {
+    const key = "tick-greeted";
+    const today = dayKey(new Date());
+    let greeted = false;
+    try {
+      greeted = localStorage.getItem(key) === today;
+      localStorage.setItem(key, today);
+    } catch {}
+    if (greeted) return;
     const show = setTimeout(() => !touched.current && setOpen(true), 900);
     const hide = setTimeout(() => !touched.current && setOpen(false), 9000);
     return () => {
@@ -44,7 +52,7 @@ export function Mascot({ now }: { now: Date }) {
   const text = i < 0 ? "Hi, I'm Tick. I count the days with you. Tap me any time for a tip." : tips[i % tips.length];
 
   return (
-    <div className="pointer-events-none fixed right-3 bottom-3 z-30 flex flex-col items-end gap-2 sm:right-6 sm:bottom-6">
+    <div className="pointer-events-none fixed right-3 bottom-20 z-30 flex flex-col items-end gap-2 lg:right-6 lg:bottom-6">
       {open && (
         <div
           role="status"
@@ -69,7 +77,7 @@ export function Mascot({ now }: { now: Date }) {
         aria-label={open ? "Next tip from Tick" : "Ask Tick for a tip"}
         className="tick-bob pointer-events-auto cursor-pointer outline-none focus-visible:drop-shadow-[0_0_0_var(--ring)]"
       >
-        <TickArt key={wave} className="size-16 sm:size-20" />
+        <TickArt key={wave} className="size-14 lg:size-16" />
       </button>
     </div>
   );
@@ -86,11 +94,11 @@ function buildTips(data: ReturnType<typeof usePrep.getState>["data"], now: Date)
   const sp = sprintToday(data.dsa, now);
 
   const tips: string[] = [];
-  if (!sp.st.started) tips.push("Your 30-day DSA sprint hasn't started. Press Start in the DSA sprint section: 2 problems a day.");
+  if (!sp.st.started) tips.push("Your 30-day DSA sprint hasn't started. Press Start on the Today page.");
   else if (sp.overdue.length > 0)
     tips.push(`${sp.overdue.length} sprint ${sp.overdue.length === 1 ? "problem is" : "problems are"} overdue. Start with LC ${sp.overdue[0].no} ${sp.overdue[0].title}.`);
   else if (sp.next) tips.push(`Next DSA problem: LC ${sp.next.no} ${sp.next.title}. Hint: ${sp.next.pattern}.`);
-  if (today === 0) tips.push("Nothing logged today yet. One small item keeps the streak alive. Press + on any pillar.");
+  if (today === 0) tips.push("Nothing logged today yet. One small item keeps the streak alive. Tick one off on Today.");
   else tips.push(`${today} ${today === 1 ? "item" : "items"} logged today. Nice. Log the next one while it's fresh.`);
 
   if (worst && worst.behind)
@@ -98,11 +106,11 @@ function buildTips(data: ReturnType<typeof usePrep.getState>["data"], now: Date)
   else tips.push("You're on pace everywhere. Keep the same rhythm, no need to cram.");
 
   if (s >= 2) tips.push(`${s}-day streak. Don't break the chain tonight.`);
-  if (wd === 0) tips.push("It's Sunday: run the 30-minute mock round. The prompt is in Coach prompts.");
+  if (wd === 0) tips.push("It's Sunday: run the 30-minute mock round. The prompt is on the Coach page.");
   if (wd === 6) tips.push("Tomorrow is Sunday mock day. Revise your weakest topic tonight.");
   if (next) tips.push(`Next project step: ${next.name}, ${next.title}.`);
   tips.push(`${left} days left, about ${Math.floor(left / 7)} weeks. Every day counts, so does rest.`);
-  tips.push("Stuck? Copy the Daily schedule prompt into Claude and get a plan for today.");
+  tips.push("Stuck? Copy the Daily schedule prompt from Coach into Claude and get a plan for today.");
   return tips;
 }
 

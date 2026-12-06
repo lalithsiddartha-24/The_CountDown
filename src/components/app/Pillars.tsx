@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowDown, Check, Minus, Plus } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -19,12 +20,11 @@ const LOG_KEY = { coding: "c", apt: "a", cs: "s" } as const;
 
 export function PillarsSection({ now }: { now: Date }) {
   return (
-    <section id="pillars" className="grid gap-4">
       <Card>
         <CardHeader className="border-b-2 border-ink">
           <CardTitle>Pillars</CardTitle>
           <CardDescription>
-            Coding is ticked off in the DSA sprint below. For the others, + logs one item for today and clicking a number corrects it without logging. The tick marks today&apos;s pace.
+            Coding comes from the DSA checklist. For the others, + logs one item for today and clicking a number corrects it without logging. The tick marks today&apos;s pace.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
@@ -43,8 +43,6 @@ export function PillarsSection({ now }: { now: Date }) {
           </div>
         </CardContent>
       </Card>
-      <ProjectsCard now={now} />
-    </section>
   );
 }
 
@@ -109,7 +107,7 @@ function CounterRow({ id, now }: { id: CounterId; now: Date }) {
         </span>
         {id === "coding" ? (
           // Coding is ticked off problem by problem in the DSA sprint checklist.
-          <Button variant="outline" size="sm" render={<a href="#dsa" />} nativeButton={false}>
+          <Button variant="outline" size="sm" render={<Link href="/dsa" />} nativeButton={false}>
             Checklist <ArrowDown />
           </Button>
         ) : (
@@ -132,7 +130,7 @@ function CounterRow({ id, now }: { id: CounterId; now: Date }) {
   );
 }
 
-function StatusBadge({ gap, behind }: { gap: number; behind: boolean }) {
+export function StatusBadge({ gap, behind }: { gap: number; behind: boolean }) {
   return (
     <Badge variant="outline" className={cn("tabular-nums", behind ? "text-destructive" : "text-success")}>
       <span className={cn("size-1.5 rounded-full", behind ? "bg-destructive" : "bg-success")} />
@@ -160,7 +158,7 @@ function CountInput({ id, value }: { id: CounterId; value: number }) {
   );
 }
 
-function ProjectsCard({ now }: { now: Date }) {
+export function ProjectsCard({ now }: { now: Date }) {
   const data = usePrep((s) => s.data);
   const toggle = usePrep((s) => s.toggleMilestone);
   const next = nextMilestone(data);

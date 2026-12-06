@@ -1,10 +1,11 @@
 "use client";
 
-import { Check, ExternalLink, Flag, Lock, Play, Trophy } from "lucide-react";
+import { Check, ChevronDown, ExternalLink, Flag, Lock, Play, Trophy } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { addDays, dayKey, longDate, shortDate } from "@/lib/dates";
@@ -14,26 +15,7 @@ import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { PaceBar } from "./PaceBar";
 
-/** The DSA pillar as a 30-day checklist: today's problems, catch-up, the full plan and the next target. */
-export function DsaSprint({ now }: { now: Date }) {
-  const dsa = usePrep((s) => s.data.dsa);
-  const st = sprintStatus(dsa, now);
-
-  return (
-    <section id="dsa" className="grid gap-4">
-      <SprintHeader now={now} />
-      {st.started && (
-        <div className="grid gap-4 xl:grid-cols-5">
-          <TodayCard now={now} />
-          <NextTarget now={now} />
-        </div>
-      )}
-      <PlanCard now={now} />
-    </section>
-  );
-}
-
-function SprintHeader({ now }: { now: Date }) {
+export function SprintHeader({ now }: { now: Date }) {
   const dsa = usePrep((s) => s.data.dsa);
   const startSprint = usePrep((s) => s.startSprint);
   const st = sprintStatus(dsa, now);
@@ -42,18 +24,6 @@ function SprintHeader({ now }: { now: Date }) {
 
   return (
     <Card>
-      <CardHeader className="border-b-2 border-ink">
-        <span className="eyebrow text-muted-foreground uppercase">DSA pillar · {st.sprint.days}-day sprint</span>
-        <CardTitle className="text-3xl">{st.sprint.name}</CardTitle>
-        <CardDescription>{st.sprint.goal}</CardDescription>
-        {st.started && (
-          <CardAction>
-            <Badge variant="outline" className={cn("tabular-nums", gap < -1 ? "text-destructive" : "text-success")}>
-              {st.finished ? "Complete" : gap >= 0 ? (gap === 0 ? "On track" : `${gap} ahead`) : `${-gap} behind`}
-            </Badge>
-          </CardAction>
-        )}
-      </CardHeader>
 
       <CardContent>
         {!st.started ? (
@@ -96,6 +66,9 @@ function SprintHeader({ now }: { now: Date }) {
               />
             </div>
             <div className="md:col-span-4">
+              <Badge variant="outline" className={cn("mb-3 tabular-nums", gap < -1 ? "text-destructive" : "text-success")}>
+                {st.finished ? "Complete" : gap >= 0 ? (gap === 0 ? "On track" : `${gap} ahead of plan`) : `${-gap} behind plan`}
+              </Badge>
               <PaceBar value={st.done / st.total} pace={st.expected / st.total} color="var(--chart-1)" />
               <p className="mt-2 text-xs text-muted-foreground">
                 {st.finished
@@ -124,7 +97,7 @@ function Stat({ label, value, suffix }: { label: string; value: string; suffix?:
   );
 }
 
-function TodayCard({ now }: { now: Date }) {
+export function DsaTodayCard({ now }: { now: Date }) {
   const dsa = usePrep((s) => s.data.dsa);
   const { st, overdue } = sprintToday(dsa, now);
   const todayPlan = st.plan[st.day - 1];
@@ -170,7 +143,7 @@ function TodayCard({ now }: { now: Date }) {
   );
 }
 
-function NextTarget({ now }: { now: Date }) {
+export function NextTarget({ now }: { now: Date }) {
   const dsa = usePrep((s) => s.data.dsa);
   const st = sprintStatus(dsa, now);
   return (
@@ -200,7 +173,7 @@ function NextTarget({ now }: { now: Date }) {
   );
 }
 
-function PlanCard({ now }: { now: Date }) {
+export function PlanCard({ now }: { now: Date }) {
   const dsa = usePrep((s) => s.data.dsa);
   const st = sprintStatus(dsa, now);
   // Group days by concept: each concept is a block of days.
@@ -210,57 +183,79 @@ function PlanCard({ now }: { now: Date }) {
     if (g && g.concept === d.concept) g.days.push(d);
     else groups.push({ concept: d.concept, days: [d] });
   }
+  const currentIdx = Math.max(0, st.started ? groups.findIndex((g) => g.days.some((d) => d.day === st.day)) : 0);
+  const [open, setOpen] = useState<Set<number>>(() => new Set([currentIdx]));
+  const flip = (i: number) =>
+    setOpen((o) => {
+      const n = new Set(o);
+      if (n.has(i)) n.delete(i);
+      else n.add(i);
+      return n;
+    });
 
   return (
     <Card>
-      <CardHeader className="border-b-2 border-ink">
-        <CardTitle>{st.sprint.days}-day checklist</CardTitle>
-        <CardDescription>
-          {paceText(st.sprint)} Each ladder starts easy and ends on an interview-grade Medium.
-        </CardDescription>
+      <CardHeader>
+        <CardTitle>Full plan</CardTitle>
+        <CardDescription>{paceText(st.sprint)} Tap a concept to open it.</CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-4 md:grid-cols-2">
+      <CardContent className="flex flex-col gap-2">
         {groups.map((g, gi) => {
           const items = g.days.flatMap((d) => d.items);
           const solved = items.filter((x) => dsa.done[x.key]).length;
-          const current = st.started && g.days.some((d) => d.day === st.day);
           const revision = g.concept === REVISION;
           const complete = !revision && solved === items.length;
+          const isOpen = open.has(gi);
+          const first = planDate(dsa, g.days[0].day);
+          const last = planDate(dsa, g.days.at(-1)!.day);
           return (
-            <div key={g.concept} className={cn("border-2 border-ink bg-card", current && "shadow-[4px_4px_0_0_var(--primary)]")}>
-              <div className={cn("flex items-center justify-between border-b-2 border-ink px-3 py-2", complete ? "bg-primary text-primary-foreground" : "bg-muted")}>
-                <span className="display text-lg tracking-wide">
-                  <span className="mr-2 opacity-60">{String(gi + 1).padStart(2, "0")}</span>
-                  {g.concept}
+            <div key={g.concept} className={cn("border-2 border-ink", gi === currentIdx && st.started && "shadow-[3px_3px_0_0_var(--primary)]")}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => flip(gi)}
+                className={cn(
+                  "flex w-full items-center gap-3 px-3 py-2.5 text-left",
+                  complete ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
+                )}
+              >
+                <span className="eyebrow w-6 opacity-60">{String(gi + 1).padStart(2, "0")}</span>
+                <span className="flex-1 font-semibold">{g.concept}</span>
+                <span className="eyebrow hidden opacity-70 sm:inline">
+                  Day {g.days[0].day}–{g.days.at(-1)!.day}
+                  {first && last && ` · ${shortDate(first)} – ${shortDate(last)}`}
                 </span>
-                <span className="eyebrow tabular-nums">{revision ? `${g.days.length} days` : `${solved}/${items.length}`}</span>
-              </div>
-              <div className="divide-y">
-                {g.days.map((d) => {
-                  const date = planDate(dsa, d.day);
-                  const isToday = st.started && d.day === st.day;
-                  const late = st.started && d.day < st.day && d.items.some((x) => !dsa.done[x.key]);
-                  return (
-                    <div key={d.day} className={cn("px-3 py-2", isToday && "bg-primary/10")}>
-                      <div className="eyebrow mb-1 flex items-center gap-2 text-muted-foreground uppercase">
-                        Day {d.day}
-                        {date && <span>· {shortDate(date)}</span>}
-                        {isToday && <span className="bg-foreground px-1.5 text-background">Today</span>}
-                        {late && <span className="text-destructive">Overdue</span>}
+                <span className="eyebrow w-12 text-right tabular-nums">{revision ? "" : `${solved}/${items.length}`}</span>
+                <ChevronDown className={cn("size-4 transition-transform", isOpen && "rotate-180")} />
+              </button>
+              {isOpen && (
+                <div className="divide-y border-t-2 border-ink bg-card">
+                  {g.days.map((d) => {
+                    const date = planDate(dsa, d.day);
+                    const isToday = st.started && d.day === st.day;
+                    const late = st.started && d.day < st.day && d.items.some((x) => !dsa.done[x.key]);
+                    return (
+                      <div key={d.day} className={cn("px-3 py-3", isToday && "bg-primary/10")}>
+                        <div className="eyebrow mb-2 flex items-center gap-2 text-muted-foreground uppercase">
+                          Day {d.day}
+                          {date && <span>· {shortDate(date)}</span>}
+                          {isToday && <span className="bg-foreground px-1.5 text-background">Today</span>}
+                          {late && <span className="text-destructive">Overdue</span>}
+                        </div>
+                        {d.items.length ? (
+                          <ul className="flex flex-col gap-2">
+                            {d.items.map((x) => (
+                              <ProblemRow key={x.key} item={x} />
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="text-sm text-muted-foreground">{REVISION_TIP}</p>
+                        )}
                       </div>
-                      {d.items.length ? (
-                        <ul className="flex flex-col">
-                          {d.items.map((x) => (
-                            <ProblemRow key={x.key} item={x} compact />
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="py-1 text-sm text-muted-foreground">{REVISION_TIP}</p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           );
         })}
@@ -269,7 +264,7 @@ function PlanCard({ now }: { now: Date }) {
   );
 }
 
-function ProblemRow({ item, big, compact }: { item: PlanItem; big?: boolean; compact?: boolean }) {
+export function ProblemRow({ item, big, compact }: { item: PlanItem; big?: boolean; compact?: boolean }) {
   const done = usePrep((s) => Boolean(s.data.dsa.done[item.key]));
   const started = usePrep((s) => Boolean(s.data.dsa.start));
   const toggle = usePrep((s) => s.toggleProblem);

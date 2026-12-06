@@ -1,20 +1,19 @@
 "use client";
 
-import { ArrowRight, CalendarClock, Flame, Gauge, ListChecks, Sparkles, TrendingDown, TrendingUp } from "lucide-react";
+import { CalendarClock, Flame, Gauge, ListChecks, TrendingDown, TrendingUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { Area, AreaChart, CartesianGrid, Line, XAxis, YAxis } from "recharts";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { addDays, dayKey, daysBetween, deadline, parseKey, shortDate } from "@/lib/dates";
-import { activity, nextMilestone, pillars, round1, streak } from "@/lib/pace";
-import { history, overall, PILLAR_COLOR, thisWeek } from "@/lib/stats";
+import { activity, round1, streak } from "@/lib/pace";
+import { history, overall, thisWeek } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { PaceBar } from "./PaceBar";
 
-export function Overview({ now }: { now: Date }) {
+export function Kpis({ now }: { now: Date }) {
   const data = usePrep((s) => s.data);
   const start = parseKey(data.start);
   const span = Math.max(1, daysBetween(start, deadline()));
@@ -26,7 +25,6 @@ export function Overview({ now }: { now: Date }) {
   const logged = Object.keys(data.log).filter((k) => activity(data.log[k]) > 0).length;
 
   return (
-    <section id="overview" className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Kpi icon={<CalendarClock />} label="Days left" value={String(left)} hint={`${Math.floor(left / 7)} weeks to 1 June 2027`}>
           <PaceBar value={1 - left / span} color="var(--foreground)" />
@@ -57,12 +55,6 @@ export function Overview({ now }: { now: Date }) {
           <WeekDots now={now} />
         </Kpi>
       </div>
-
-      <div className="grid gap-4 xl:grid-cols-3">
-        <ProgressChart now={now} />
-        <FocusCard now={now} />
-      </div>
-    </section>
   );
 }
 
@@ -133,13 +125,13 @@ const chartConfig = {
   pace: { label: "Pace", color: "var(--muted-foreground)" },
 } satisfies ChartConfig;
 
-function ProgressChart({ now }: { now: Date }) {
+export function ProgressChart({ now }: { now: Date }) {
   const data = usePrep((s) => s.data);
   const rows = history(data, now);
   const last = rows.at(-1);
 
   return (
-    <Card className="xl:col-span-2">
+    <Card>
       <CardHeader>
         <CardTitle>Progress vs. pace</CardTitle>
         <CardDescription>Overall completion since {shortDate(parseKey(data.start))}, against a steady pace to 1 June.</CardDescription>
@@ -187,52 +179,6 @@ function ProgressChart({ now }: { now: Date }) {
             <Line dataKey="pace" type="linear" stroke="var(--color-pace)" strokeDasharray="4 4" strokeWidth={1.5} dot={false} />
           </AreaChart>
         </ChartContainer>
-      </CardContent>
-    </Card>
-  );
-}
-
-function FocusCard({ now }: { now: Date }) {
-  const data = usePrep((s) => s.data);
-  const ps = pillars(data, now);
-  const sorted = [...ps].sort((a, b) => a.gap / a.total - b.gap / b.total);
-  const next = nextMilestone(data);
-  const wd = now.getDay();
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Today&apos;s focus</CardTitle>
-        <CardDescription>Pillars ranked by how far they are from pace.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-1 flex-col gap-3">
-        {(wd === 0 || wd === 6) && (
-          <div className="flex items-start gap-2 brut-sm bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">
-            <Sparkles className="mt-0.5 size-4 flex-none" />
-            {wd === 0 ? "Sunday: run the 30-minute mock round today." : "Tomorrow is Sunday: mock round day."}
-          </div>
-        )}
-        <ul className="divide-y">
-          {sorted.map((p) => (
-            <li key={p.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-              <span className="flex items-center gap-2">
-                <span className="size-2.5 border border-ink" style={{ background: PILLAR_COLOR[p.id] }} />
-                {p.name}
-              </span>
-              <span className={cn("tabular-nums", p.behind ? "text-destructive" : "text-muted-foreground")}>
-                {p.gap >= 0 ? `${round1(p.gap)} ahead` : `${round1(-p.gap)} behind`}
-              </span>
-            </li>
-          ))}
-        </ul>
-        {next && (
-          <p className="text-sm text-muted-foreground">
-            Next project step: <span className="text-foreground">{next.name}</span>, {next.title}.
-          </p>
-        )}
-        <Button variant="outline" className="mt-auto w-full" render={<a href="#prompts" />} nativeButton={false}>
-          Get today&apos;s schedule prompt <ArrowRight />
-        </Button>
       </CardContent>
     </Card>
   );

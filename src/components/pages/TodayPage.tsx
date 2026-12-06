@@ -1,0 +1,266 @@
+"use client";
+
+import { ArrowRight, Check, Minus, Play, Plus, Undo2 } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { daysBetween, dayKey, deadline, longDate } from "@/lib/dates";
+import { perDayOn, sprintToday } from "@/lib/dsa";
+import { nextMilestone, pillars, round1, streak } from "@/lib/pace";
+import { overall, PILLAR_COLOR } from "@/lib/stats";
+import { cn } from "@/lib/utils";
+import { usePrep } from "@/store/usePrep";
+import { ProblemRow } from "../app/DsaSprint";
+import { PageTitle, useNow } from "../shell/AppShell";
+
+/** Home: just what to do today, as one checklist. */
+export function TodayPage() {
+  const now = useNow();
+  const left = Math.max(0, daysBetween(now, deadline()));
+  const h = new Date().getHours();
+  const greeting = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+
+  return (
+    <>
+      <PageTitle
+        eyebrow={longDate(now)}
+        title={
+          <>
+            {greeting}. <span className="text-brand-text">{left} days to go.</span>
+          </>
+        }
+        action={<UndoButton />}
+      />
+      <SampleNotice />
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <Checklist now={now} />
+        <div className="flex flex-col gap-6">
+          <PaceCard now={now} />
+          <NoteCard now={now} />
+        </div>
+      </div>
+    </>
+  );
+}
+
+function Checklist({ now }: { now: Date }) {
+  const data = usePrep((s) => s.data);
+  const { bump, toggleMilestone, startSprint } = usePrep.getState();
+  const { st, today, overdue } = sprintToday(data.dsa, now);
+  const log = data.log[dayKey(now)];
+  const next = nextMilestone(data);
+  const dsaLeft = today.filter((x) => !data.dsa.done[x.key]).length;
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-2xl">Today&apos;s checklist</CardTitle>
+        <CardDescription>Four things. Tick them off as you go.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-col divide-y-2 divide-dashed divide-border">
+        <Block
+          color={PILLAR_COLOR.coding}
+          title="DSA"
+          meta={
+            st.started && today.length
+              ? `Day ${st.day} · ${today[0].concept} · ${dsaLeft ? `${dsaLeft} left` : "done"}`
+              : st.started
+                ? "Revision day"
+                : "Sprint not started"
+          }
+        >
+          {!st.started ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-muted-foreground">
+                60 problems in 30 days. Day 1 is {perDayOn(st.sprint, 1)} problems.
+              </p>
+              <Button onClick={() => startSprint(dayKey(now))}>
+                <Play /> Start the sprint
+              </Button>
+            </div>
+          ) : today.length ? (
+            <ul className="flex flex-col gap-3">
+              {today.map((x) => (
+                <ProblemRow key={x.key} item={x} />
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-muted-foreground">No new problems. Redo one Medium from last week without notes.</p>
+          )}
+          {overdue.length > 0 && (
+            <Link href="/dsa" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-destructive hover:underline">
+              {overdue.length} overdue from earlier days <ArrowRight className="size-4" />
+            </Link>
+          )}
+        </Block>
+
+        <Block color={PILLAR_COLOR.apt} title="Aptitude" meta={log?.a ? `${log.a} done today` : "One topic or a timed mock"}>
+          <Counter
+            label="aptitude"
+            value={log?.a ?? 0}
+            onMinus={() => bump("apt", -1)}
+            onPlus={() => {
+              bump("apt", 1);
+              toast.success("Aptitude logged");
+            }}
+          />
+        </Block>
+
+        <Block color={PILLAR_COLOR.cs} title="CS fundamentals" meta={log?.s ? `${log.s} done today` : `One ${data.subject} topic`}>
+          <Counter
+            label="CS topic"
+            value={log?.s ?? 0}
+            onMinus={() => bump("cs", -1)}
+            onPlus={() => {
+              bump("cs", 1);
+              toast.success(`${data.subject} topic logged`);
+            }}
+          />
+        </Block>
+
+        <Block color={PILLAR_COLOR.proj} title="Project" meta={next ? `${next.name} · week ${next.index + 1}` : "All milestones done"}>
+          {next ? (
+            <button
+              type="button"
+              onClick={() => {
+                toggleMilestone(next.name, next.index);
+                toast.success("Milestone completed", { description: next.title });
+              }}
+              className="flex w-full items-center gap-3 text-left text-sm hover:underline"
+            >
+              <span className="grid size-6 flex-none place-items-center border-2 border-ink bg-card" />
+              <span>
+                {next.title}
+                <span className="block text-xs text-muted-foreground">Tick when it works end to end.</span>
+              </span>
+            </button>
+          ) : (
+            <p className="flex items-center gap-2 text-sm">
+              <Check className="size-4" /> Polish and write READMEs.
+            </p>
+          )}
+        </Block>
+      </CardContent>
+    </Card>
+  );
+}
+
+function Block({ color, title, meta, children }: { color: string; title: string; meta: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-3 py-5 first:pt-0 last:pb-0">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="flex items-center gap-2 font-semibold">
+          <span className="size-3 border-2 border-ink" style={{ background: color }} />
+          {title}
+        </h2>
+        <span className="eyebrow truncate text-muted-foreground">{meta}</span>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Counter({ label, value, onMinus, onPlus }: { label: string; value: number; onMinus: () => void; onPlus: () => void }) {
+  return (
+    <div className="flex items-center gap-3">
+      <Button variant="outline" size="icon" aria-label={`Remove one ${label}`} onClick={onMinus} disabled={value === 0}>
+        <Minus />
+      </Button>
+      <span className="display w-8 text-center text-2xl tabular-nums">{value}</span>
+      <Button size="icon" aria-label={`Log one ${label}`} onClick={onPlus}>
+        <Plus />
+      </Button>
+      <span className="text-sm text-muted-foreground">today</span>
+    </div>
+  );
+}
+
+function PaceCard({ now }: { now: Date }) {
+  const data = usePrep((s) => s.data);
+  const s = streak(data.log, now, dayKey);
+  const o = overall(data, now);
+  const ps = pillars(data, now);
+
+  return (
+    <Card size="sm">
+      <CardContent className="flex flex-col gap-4">
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <div className="eyebrow text-muted-foreground uppercase">Streak</div>
+            <div className="display text-4xl tabular-nums">{s}d</div>
+          </div>
+          <div>
+            <div className="eyebrow text-muted-foreground uppercase">Overall</div>
+            <div className="display text-4xl tabular-nums">{round1(o.done)}%</div>
+          </div>
+        </div>
+        <ul className="flex flex-col gap-1.5 text-sm">
+          {ps.map((p) => (
+            <li key={p.id} className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2">
+                <span className="size-2.5 border border-ink" style={{ background: PILLAR_COLOR[p.id] }} />
+                {p.name}
+              </span>
+              <span className={cn("tabular-nums", p.behind ? "text-destructive" : "text-muted-foreground")}>
+                {p.behind ? `${round1(-p.gap)} behind` : "on pace"}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <Link href="/progress" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">
+          See progress <ArrowRight className="size-4" />
+        </Link>
+      </CardContent>
+    </Card>
+  );
+}
+
+function NoteCard({ now }: { now: Date }) {
+  const note = usePrep((s) => s.data.log[dayKey(now)]?.note ?? "");
+  const setNote = usePrep((s) => s.setNote);
+  return (
+    <Card size="sm">
+      <CardContent className="grid gap-2">
+        <label htmlFor="today-note" className="eyebrow text-muted-foreground uppercase">
+          Note for tonight
+        </label>
+        <Textarea
+          id="today-note"
+          className="min-h-24"
+          placeholder="What clicked, what to revise tomorrow"
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+      </CardContent>
+    </Card>
+  );
+}
+
+function UndoButton() {
+  const canUndo = usePrep((s) => s.history.length > 0);
+  const undo = usePrep((s) => s.undo);
+  return (
+    <Button variant="outline" onClick={undo} disabled={!canUndo}>
+      <Undo2 /> Undo
+    </Button>
+  );
+}
+
+function SampleNotice() {
+  const sample = usePrep((s) => s.data.sample);
+  const startFresh = usePrep((s) => s.startFresh);
+  if (!sample) return null;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-dashed border-ink px-4 py-3 text-sm">
+      <span>
+        <span className="font-medium">You&apos;re looking at sample data.</span>{" "}
+        <span className="text-muted-foreground">Start fresh when you&apos;re ready to track your own.</span>
+      </span>
+      <Button onClick={startFresh}>Start with my own numbers</Button>
+    </div>
+  );
+}
+

@@ -3,7 +3,6 @@
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { addDays, dayKey, daysBetween, deadline, parseKey, shortDate } from "@/lib/dates";
 import { activity } from "@/lib/pace";
@@ -11,40 +10,32 @@ import { items, PILLAR_COLOR } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 
-type Field = { group: "today" | "leftOff"; key: string; label: string; wide?: boolean; placeholder: string };
+type Field = { group: "today" | "leftOff"; key: string; label: string; placeholder: string };
 
 const FIELDS: Field[] = [
   { group: "today", key: "free", label: "Free time", placeholder: "5 PM–11 PM" },
   { group: "today", key: "breaks", label: "Breaks", placeholder: "Dinner 8–9 PM" },
-  { group: "today", key: "special", label: "Anything special today", wide: true, placeholder: "CodeChef contest, college test, nothing" },
+  { group: "today", key: "special", label: "Anything special today", placeholder: "CodeChef contest, college test, nothing" },
   { group: "leftOff", key: "problem", label: "Last problem", placeholder: "LC 238" },
   { group: "leftOff", key: "topic", label: "Last topic", placeholder: "DBMS: 3NF" },
 ];
 
 const NAME = { coding: "Coding", apt: "Aptitude", cs: "CS", proj: "Project" } as const;
 
-export function DailyLog({ now }: { now: Date }) {
-  return (
-    <section id="log" className="grid gap-4 xl:grid-cols-5">
-      <TodayCard now={now} />
-      <ActivityCard now={now} />
-    </section>
-  );
-}
-
-function TodayCard({ now }: { now: Date }) {
+/** Free time, breaks and where you left off: feeds the daily schedule prompt. */
+export function DayFields() {
   const data = usePrep((s) => s.data);
-  const { setField, setNote } = usePrep.getState();
+  const { setField } = usePrep.getState();
 
   return (
-    <Card className="xl:col-span-2">
+    <Card>
       <CardHeader>
-        <CardTitle>Today</CardTitle>
-        <CardDescription>Used to fill in your daily schedule prompt.</CardDescription>
+        <CardTitle>About today</CardTitle>
+        <CardDescription>Fill these in and the Daily schedule prompt uses them.</CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-4 sm:grid-cols-2">
+      <CardContent className="grid gap-4">
         {FIELDS.map((f) => (
-          <div key={f.key} className={cn("grid gap-1.5", f.wide && "sm:col-span-2")}>
+          <div key={f.key} className="grid gap-1.5">
             <Label htmlFor={`f-${f.key}`}>{f.label}</Label>
             <Input
               id={`f-${f.key}`}
@@ -54,21 +45,12 @@ function TodayCard({ now }: { now: Date }) {
             />
           </div>
         ))}
-        <div className="grid gap-1.5 sm:col-span-2">
-          <Label htmlFor="f-note">Notes for tonight</Label>
-          <Textarea
-            id="f-note"
-            placeholder="What clicked today, what to revise tomorrow"
-            value={data.log[dayKey(now)]?.note ?? ""}
-            onChange={(e) => setNote(e.target.value)}
-          />
-        </div>
       </CardContent>
     </Card>
   );
 }
 
-function ActivityCard({ now }: { now: Date }) {
+export function ActivityCard({ now }: { now: Date }) {
   const data = usePrep((s) => s.data);
   const start = parseKey(data.start);
   const total = Math.max(0, daysBetween(start, deadline()));
@@ -80,7 +62,7 @@ function ActivityCard({ now }: { now: Date }) {
     .slice(0, 8);
 
   return (
-    <Card className="xl:col-span-3">
+    <Card>
       <CardHeader>
         <CardTitle>Activity</CardTitle>
         <CardDescription>One square per day from {shortDate(start)} to 1 June.</CardDescription>
@@ -140,7 +122,7 @@ function ActivityCard({ now }: { now: Date }) {
                 );
               })
             ) : (
-              <li className="py-3 text-muted-foreground">Nothing logged yet. Use + on a pillar to log your first item.</li>
+              <li className="py-3 text-muted-foreground">Nothing logged yet. Tick something off on the Today page.</li>
             )}
           </ul>
         </div>
