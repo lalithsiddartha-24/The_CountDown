@@ -61,12 +61,12 @@ export function LoginForm() {
     <div className="flex w-full max-w-sm flex-col gap-6">
       <div className="flex items-center gap-2.5 self-center">
         <span className="display grid size-9 place-items-center rounded-xl bg-primary text-xl text-primary-foreground shadow-(--shadow-btn)">P</span>
-        <span className="display text-2xl">Placement Prep</span>
+        <span className="display text-xl tracking-[-0.02em]">Placement Prep</span>
       </div>
 
       <Card>
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl">{phase === "sent" ? "Check your email" : "Sign in"}</CardTitle>
+          <CardTitle className="text-2xl">{phase === "sent" ? "Check your email" : "Sign in"}</CardTitle>
           <CardDescription>
             {phase === "sent" ? (
               <>

@@ -6,7 +6,7 @@
 
 /*
  * Clean product theme: white surfaces, hairline rings, soft layered shadows,
- * pill buttons, Geist for UI text and a serif for headings and big numbers.
+ * pill buttons, Schibsted Grotesk throughout (bold and tight for headings).
  * --ink is the outline colour for small controls (checkboxes, swatches).
  */
 :root {
@@ -100,11 +100,10 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-serif-display);
-  --font-display: var(--font-serif-display);
-  --font-heading: var(--font-serif-display);
+  --font-sans: var(--font-schibsted);
+  --font-mono: var(--font-plex-mono);
+  --font-display: var(--font-schibsted);
+  --font-heading: var(--font-schibsted);
   --color-brand: var(--brand);
   --color-brand-text: var(--brand-text);
   --color-ink: var(--ink);
@@ -189,12 +188,12 @@
     transform: translateY(0) scale(0.98);
   }
 }
-/* Serif for headings and big numbers. */
+/* Headings and big numbers: same family, heavier and tighter. */
 @utility display {
-  font-family: var(--font-serif-display), ui-serif, Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
   letter-spacing: -0.035em;
-  line-height: 1.04;
+  line-height: 1.05;
 }
 /* Small label above a value or section. */
 @utility eyebrow {

@@ -66,7 +66,7 @@ export function SprintHeader({ now }: { now: Date }) {
               />
             </div>
             <div className="col-span-3 md:col-span-4">
-              <Badge variant="outline" className={cn("mb-3 tabular-nums", gap < -1 ? "text-destructive" : "text-success")}>
+              <Badge variant="outline" className={cn("mb-3", gap < -1 ? "text-destructive" : "text-success")}>
                 {st.finished ? "Complete" : gap >= 0 ? (gap === 0 ? "On track" : `${gap} ahead of plan`) : `${-gap} behind plan`}
               </Badge>
               <PaceBar value={st.done / st.total} pace={st.expected / st.total} color="var(--chart-1)" />
@@ -89,7 +89,7 @@ function Stat({ label, value, suffix }: { label: string; value: string; suffix?:
   return (
     <div>
       <div className="eyebrow text-muted-foreground">{label}</div>
-      <div className="display mt-1 text-3xl tabular-nums sm:text-4xl">
+      <div className="display mt-1 text-[1.65rem] whitespace-nowrap sm:text-4xl">
         {value}
         {suffix && <span className="ml-1 text-xl text-muted-foreground">{suffix}</span>}
       </div>
@@ -225,7 +225,7 @@ export function PlanCard({ now }: { now: Date }) {
                   Day {g.days[0].day}–{g.days.at(-1)!.day}
                   {first && last && ` · ${shortDate(first)} – ${shortDate(last)}`}
                 </span>
-                <span className="eyebrow w-12 text-right tabular-nums">{revision ? "" : `${solved}/${items.length}`}</span>
+                <span className="eyebrow w-12 text-right">{revision ? "" : `${solved}/${items.length}`}</span>
                 <ChevronDown className={cn("size-4 transition-transform", isOpen && "rotate-180")} />
               </button>
               {isOpen && (

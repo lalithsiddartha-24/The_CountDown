@@ -37,7 +37,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       className={cn(
-        "display text-[1.45rem] group-data-[size=sm]/card:text-lg",
+        "display text-lg tracking-[-0.02em] group-data-[size=sm]/card:text-base",
         className
       )}
       {...props}

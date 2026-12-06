@@ -110,7 +110,7 @@ export function ActivityCard({ now }: { now: Date }) {
                 const e = data.log[k];
                 return (
                   <li key={k} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
-                    <time className="w-14 text-muted-foreground tabular-nums">{shortDate(parseKey(k))}</time>
+                    <time className="w-14 text-muted-foreground">{shortDate(parseKey(k))}</time>
                     {items(e).map(([p, n]) => (
                       <span key={p} className="flex items-center gap-1.5">
                         <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[p] }} />

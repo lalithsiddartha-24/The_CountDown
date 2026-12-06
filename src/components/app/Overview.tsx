@@ -83,7 +83,7 @@ function Kpi({
         {badge && <CardAction>{badge}</CardAction>}
       </CardHeader>
       <CardContent>
-        <div className="display text-5xl tabular-nums">{value}</div>
+        <div className="display text-[2.5rem]">{value}</div>
         <p className="mt-1 mb-3 text-xs text-muted-foreground">{hint}</p>
         {children}
       </CardContent>
@@ -94,7 +94,7 @@ function Kpi({
 function Trend({ value, unit }: { value: number; unit: string }) {
   const up = value >= 0;
   return (
-    <Badge variant="outline" className={cn("gap-1 tabular-nums", up ? "text-success" : "text-destructive")}>
+    <Badge variant="outline" className={cn("gap-1", up ? "text-success" : "text-destructive")}>
       {up ? <TrendingUp /> : <TrendingDown />}
       {up ? "+" : "−"}
       {round1(Math.abs(value))}
@@ -137,7 +137,7 @@ export function ProgressChart({ now }: { now: Date }) {
         <CardDescription>Overall completion since {shortDate(parseKey(data.start))}, against a steady pace to 1 June.</CardDescription>
         {last && (
           <CardAction className="text-right">
-            <div className="display text-4xl text-brand-text tabular-nums">{last.actual}%</div>
+            <div className="display text-4xl text-brand-text">{last.actual}%</div>
             <div className="eyebrow text-muted-foreground">Today</div>
           </CardAction>
         )}
@@ -169,7 +169,7 @@ export function ProgressChart({ now }: { now: Date }) {
                   formatter={(v, name) => (
                     <span className="flex w-full justify-between gap-4">
                       <span className="text-muted-foreground">{chartConfig[name as keyof typeof chartConfig]?.label}</span>
-                      <span className="font-mono tabular-nums">{String(v)}%</span>
+                      <span className="font-mono">{String(v)}%</span>
                     </span>
                   )}
                 />

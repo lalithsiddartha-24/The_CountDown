@@ -53,7 +53,7 @@ export function Landing() {
           <span className="display grid size-8 place-items-center rounded-[10px] bg-primary text-lg text-primary-foreground shadow-(--shadow-btn)">
             P
           </span>
-          <span className="display text-xl">Placement Prep</span>
+          <span className="display text-[1.05rem] tracking-[-0.02em]">Placement Prep</span>
         </Link>
         <Button variant="outline" render={<Link href="/login" />} nativeButton={false}>
           Sign in
@@ -69,7 +69,7 @@ export function Landing() {
             {days === null ? "Placement season 2027" : `${days} days to placements · 1 June 2027`}
           </span>
 
-          <h1 className="display mt-6 text-[2.7rem] sm:text-[4rem]">
+          <h1 className="display mt-6 text-[2.05rem] sm:text-[3.6rem]">
             Get placement-ready,
             <br />
             one day at a time.
@@ -106,7 +106,7 @@ export function Landing() {
         <Stats days={days} />
 
         <section className="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-          <h2 className="display text-center text-[2.1rem] sm:text-[2.6rem]">Everything for the season, in one place.</h2>
+          <h2 className="display text-center text-[1.9rem] sm:text-[2.3rem]">Everything for the season, in one place.</h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-muted-foreground">
             Each part has its own page, so the plan stays simple while you work through it.
           </p>
@@ -135,7 +135,7 @@ export function Landing() {
         <section className="mx-auto max-w-2xl px-5 pb-24 text-center">
           <div className="rounded-3xl bg-card px-6 py-12 shadow-(--shadow-card) sm:px-12">
             <TickArt className="mx-auto size-20" />
-            <h2 className="display mt-5 text-[2rem] sm:text-[2.4rem]">
+            <h2 className="display mt-5 text-[1.8rem] sm:text-[2.1rem]">
               {days === null ? "The countdown has started." : `${days} days. Make them count.`}
             </h2>
             <p className="mt-3 text-muted-foreground">Sign in once and your progress follows you to every device.</p>
@@ -294,7 +294,7 @@ function Stats({ days }: { days: number | null }) {
             <span className="grid size-11 place-items-center rounded-xl bg-card shadow-(--shadow-soft)" style={{ color: s.tint }}>
               <s.Icon className="size-5" />
             </span>
-            <span className="display mt-4 text-[2.6rem] tabular-nums">{s.value}</span>
+            <span className="display mt-4 text-[2.3rem]">{s.value}</span>
             <span className="mt-1 max-w-[12rem] text-sm text-muted-foreground">{s.label}</span>
           </div>
         ))}

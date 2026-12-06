@@ -75,7 +75,7 @@ export function LearnHeader({ now }: { now: Date }) {
           <Input id="learn-start" type="date" value={learn.start ?? ""} onChange={(e) => e.target.value && startLearning(e.target.value)} />
         </div>
         <div className="col-span-3 md:col-span-4">
-          <Badge variant="outline" className={cn("mb-3 tabular-nums", gap < -2 ? "text-destructive" : "text-success")}>
+          <Badge variant="outline" className={cn("mb-3", gap < -2 ? "text-destructive" : "text-success")}>
             {waiting
               ? `Starts in ${1 - st.day} ${1 - st.day === 1 ? "day" : "days"}`
               : st.done === st.total
@@ -100,7 +100,7 @@ function Stat({ label, value, suffix }: { label: string; value: string; suffix?:
   return (
     <div>
       <div className="eyebrow text-muted-foreground">{label}</div>
-      <div className="display mt-1 text-3xl tabular-nums sm:text-4xl">
+      <div className="display mt-1 text-[1.65rem] whitespace-nowrap sm:text-4xl">
         {value}
         {suffix && <span className="ml-1 text-base text-muted-foreground sm:text-xl">{suffix}</span>}
       </div>
@@ -188,7 +188,7 @@ export function TaskRow({ item, big, showDay }: { item: LearnItem; big?: boolean
         <p className={cn(big ? "text-base" : "text-sm", done && "text-muted-foreground line-through")}>{item.text}</p>
         <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {showDay && <span>Day {item.day} · {item.topic}</span>}
-          <span className="tabular-nums">{item.mins} min</span>
+          <span className="">{item.mins} min</span>
           {item.url && (
             <a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-2 hover:underline">
               {new URL(item.url).hostname.replace(/^www\./, "")}
@@ -245,7 +245,7 @@ export function LearnPlanCard({ now }: { now: Date }) {
                   Day {b.days[0].day}–{b.days.at(-1)!.day}
                   {first && last && ` · ${shortDate(first)} – ${shortDate(last)}`}
                 </span>
-                <span className="eyebrow w-12 text-right tabular-nums">
+                <span className="eyebrow w-12 text-right">
                   {doneN}/{items.length}
                 </span>
                 <ChevronDown className={cn("size-4 transition-transform", isOpen && "rotate-180")} />
@@ -277,7 +277,7 @@ export function LearnPlanCard({ now }: { now: Date }) {
                           <span className="eyebrow hidden text-muted-foreground sm:inline">
                             {date ? shortDate(date) : hours(minsOf(d))}
                           </span>
-                          <span className={cn("eyebrow w-8 text-right tabular-nums", n === its.length ? "text-success" : "text-muted-foreground")}>
+                          <span className={cn("eyebrow w-8 text-right", n === its.length ? "text-success" : "text-muted-foreground")}>
                             {n}/{its.length}
                           </span>
                         </button>

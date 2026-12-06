@@ -93,7 +93,7 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
 
       <div className="hidden text-right lg:block">
         {id === "coding" || id === "learn" ? (
-          <span className="text-sm font-medium tabular-nums">{p.done}</span>
+          <span className="text-sm font-medium">{p.done}</span>
         ) : (
           <CountInput key={p.done} id={id} value={p.done} />
         )}
@@ -104,10 +104,10 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
         <StatusBadge gap={p.gap} behind={p.behind} />
       </div>
 
-      <div className="hidden text-right text-sm tabular-nums lg:block">{round1(p.perWeek)}</div>
+      <div className="hidden text-right text-sm lg:block">{round1(p.perWeek)}</div>
 
       <div className="row-start-1 flex items-center justify-end gap-1.5 lg:row-start-auto">
-        <span className="mr-1 text-sm tabular-nums lg:hidden">
+        <span className="mr-1 text-sm lg:hidden">
           {p.done}/{p.total}
         </span>
         {id === "coding" || id === "learn" ? (
@@ -137,7 +137,7 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
 
 export function StatusBadge({ gap, behind }: { gap: number; behind: boolean }) {
   return (
-    <Badge variant="outline" className={cn("tabular-nums", behind ? "text-destructive" : "text-success")}>
+    <Badge variant="outline" className={cn("", behind ? "text-destructive" : "text-success")}>
       <span className={cn("size-1.5 rounded-full", behind ? "bg-destructive" : "bg-success")} />
       {gap >= 0 ? `${round1(gap)} ahead` : `${round1(-gap)} behind`}
     </Badge>
@@ -154,7 +154,7 @@ function CountInput({ id, value }: { id: CounterId; value: number }) {
       min={0}
       max={TOTALS[id]}
       aria-label="Total done"
-      className="w-12 rounded-md bg-transparent text-right text-sm font-medium tabular-nums outline-none hover:bg-muted focus:bg-muted [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+      className="w-12 rounded-md bg-transparent text-right text-sm font-medium outline-none hover:bg-muted focus:bg-muted [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
       value={draft}
       onChange={(e) => setDraft(e.target.value)}
       onBlur={() => Number(draft) !== value && setCount(id, Number(draft))}
@@ -175,7 +175,7 @@ export function ProjectsCard({ now }: { now: Date }) {
         <CardTitle>Projects</CardTitle>
         <CardDescription>Build in order. Each milestone says which learning days to finish first. Tick it when it works end to end.</CardDescription>
         <CardAction className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground tabular-nums">{p.done} / {p.total}</span>
+          <span className="text-sm text-muted-foreground">{p.done} / {p.total}</span>
           <StatusBadge gap={p.gap} behind={p.behind} />
         </CardAction>
       </CardHeader>
@@ -187,7 +187,7 @@ export function ProjectsCard({ now }: { now: Date }) {
             <div key={name} className="flex flex-col gap-3">
               <div className="flex items-baseline justify-between">
                 <h3 className="font-medium">{name}</h3>
-                <span className="text-xs text-muted-foreground tabular-nums">{n}/{steps.length}</span>
+                <span className="text-xs text-muted-foreground">{n}/{steps.length}</span>
               </div>
               <p className="text-xs text-muted-foreground">{PROJECT_INFO[name].pitch}</p>
               <PaceBar value={n / steps.length} color={PILLAR_COLOR.proj} />

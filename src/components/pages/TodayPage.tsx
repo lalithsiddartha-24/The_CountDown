@@ -212,7 +212,7 @@ function Counter({ label, value, onMinus, onPlus }: { label: string; value: numb
       <Button variant="outline" size="icon" aria-label={`Remove one ${label}`} onClick={onMinus} disabled={value === 0}>
         <Minus />
       </Button>
-      <span className="display w-8 text-center text-2xl tabular-nums">{value}</span>
+      <span className="display w-8 text-center text-2xl">{value}</span>
       <Button size="icon" aria-label={`Log one ${label}`} onClick={onPlus}>
         <Plus />
       </Button>
@@ -233,11 +233,11 @@ function PaceCard({ now }: { now: Date }) {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <div className="eyebrow text-muted-foreground">Streak</div>
-            <div className="display text-4xl tabular-nums">{s}d</div>
+            <div className="display text-4xl">{s}d</div>
           </div>
           <div>
             <div className="eyebrow text-muted-foreground">Overall</div>
-            <div className="display text-4xl tabular-nums">{round1(o.done)}%</div>
+            <div className="display text-4xl">{round1(o.done)}%</div>
           </div>
         </div>
         <ul className="flex flex-col gap-1.5 text-sm">
@@ -247,7 +247,7 @@ function PaceCard({ now }: { now: Date }) {
                 <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[p.id] }} />
                 {p.name}
               </span>
-              <span className={cn("tabular-nums", p.behind ? "text-destructive" : "text-muted-foreground")}>
+              <span className={cn("", p.behind ? "text-destructive" : "text-muted-foreground")}>
                 {p.behind ? `${round1(-p.gap)} behind` : "on pace"}
               </span>
             </li>

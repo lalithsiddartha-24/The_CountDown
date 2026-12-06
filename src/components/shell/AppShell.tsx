@@ -71,7 +71,7 @@ function Brand() {
   return (
     <Link href="/" className="flex items-center gap-2.5">
       <span className="display grid size-8 place-items-center rounded-[10px] bg-primary text-lg text-primary-foreground shadow-(--shadow-btn)">P</span>
-      <span className="display text-xl">Placement Prep</span>
+      <span className="display text-[1.05rem] tracking-[-0.02em]">Placement Prep</span>
     </Link>
   );
 }
@@ -106,7 +106,7 @@ function Sidebar({ now }: { now: Date }) {
       <div className="mt-auto flex flex-col gap-5">
         <div>
           <div className="eyebrow text-muted-foreground">Placements in</div>
-          <div className="display mt-1 text-3xl tabular-nums">
+          <div className="display mt-1 text-[1.75rem]">
             {left} <span className="text-brand-text">days</span>
           </div>
           <PaceBar value={1 - left / span} color="var(--brand)" className="mt-3" />
@@ -199,7 +199,7 @@ export function PageTitle({
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-2">
         {eyebrow && <span className="eyebrow text-muted-foreground">{eyebrow}</span>}
-        <h1 className="display text-[2.6rem] sm:text-[3.4rem]">{title}</h1>
+        <h1 className="display text-[2.1rem] sm:text-[2.75rem]">{title}</h1>
         {description && <p className="max-w-2xl text-sm text-muted-foreground">{description}</p>}
       </div>
       {action}
