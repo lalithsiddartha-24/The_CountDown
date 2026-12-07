@@ -40,8 +40,10 @@ const stamp = (d?: PrepData | null) => d?.updatedAt ?? 0;
 function explain(e: { message: string; code?: string }) {
   if (e.code === "PGRST205" || /schema cache|does not exist/i.test(e.message))
     return "Cloud storage isn't set up yet: the prep_state table is missing in Supabase. Run supabase/migrations/001_prep_state.sql once in the Supabase SQL Editor, then press Retry.";
-  if (e.code === "42501" || /row-level security|permission denied/i.test(e.message))
-    return "Supabase refused the save (row-level security). Re-run the setup SQL so the access policies exist.";
+  if (/permission denied for table/i.test(e.message))
+    return "Signed-in users have no access to the prep_state table. In the Supabase SQL Editor, run: grant select, insert, update, delete on public.prep_state to authenticated;";
+  if (e.code === "42501" || /row-level security/i.test(e.message))
+    return "Supabase's row-level security blocked the save: the access policies on prep_state are missing or wrong. Re-run the policy part of the setup SQL.";
   if (/jwt|token|session/i.test(e.message)) return "Your sign-in expired. Sign out and sign in again.";
   if (/failed to fetch|network/i.test(e.message)) return "Couldn't reach Supabase. Check your connection, then Retry.";
   return e.message;
