@@ -9,7 +9,7 @@ import {
 } from "./config";
 import { daysBetween, deadline, parseKey } from "./dates";
 import { sprintStatus } from "./dsa";
-import { LEARN_LENGTH, learnStatus } from "./learn";
+import { learnStatus } from "./learn";
 import type { DayLog, PrepData } from "./types";
 
 export type Pillar = {
@@ -90,9 +90,9 @@ export function pillars(d: PrepData, now: Date): Pillar[] {
     behind: st.done - st.expected < -1,
   };
 
-  // Learning follows its 45-day plan; before day 1 nothing is expected.
+  // Learning follows the active plan; before its first day nothing is expected.
   const ls = learnStatus(d.learn, now);
-  const learnDaysLeft = ls.started ? Math.max(1, LEARN_LENGTH - Math.max(1, ls.day) + 1) : LEARN_LENGTH;
+  const learnDaysLeft = ls.started ? Math.max(1, ls.track.length - Math.max(1, ls.day) + 1) : ls.track.length;
   const learn: Pillar = {
     id: "learn",
     name: "Learning",

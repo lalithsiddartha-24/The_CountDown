@@ -12,6 +12,7 @@ import {
 } from "@/lib/config";
 import { addDays, dayKey } from "@/lib/dates";
 import { sprintById, sprintProblems } from "@/lib/dsa";
+import { type TrackId, trackOf } from "@/lib/learn";
 import type { DayLog, DsaState, LearnState, PrepData, PromptInputs } from "@/lib/types";
 
 const emptyDay = (): DayLog => ({ c: 0, a: 0, s: 0, p: 0, note: "" });
@@ -21,7 +22,7 @@ const emptyProjects = () =>
   ) as Record<ProjectName, boolean[]>;
 
 const emptyDsa = (): DsaState => ({ sprint: 1, start: null, done: {} });
-const emptyLearn = (): LearnState => ({ start: null, done: {} });
+const emptyLearn = (): LearnState => ({ track: "roadmap", roadStart: null, start: null, done: {} });
 
 /** Fill in fields that older saved copies (this device or the cloud) don't have. */
 export function normalize(d: PrepData): PrepData {
@@ -29,6 +30,8 @@ export function normalize(d: PrepData): PrepData {
   d.dsa.done ??= {};
   if (!d.learn) d.learn = emptyLearn();
   d.learn.done ??= {};
+  d.learn.track ??= "roadmap";
+  d.learn.roadStart ??= null;
   // Projects were replaced: reset ticks when the saved names or lengths don't match.
   const p = (d.projects ?? {}) as Record<string, boolean[]>;
   const same =
@@ -81,8 +84,13 @@ export function sampleData(now = new Date()): PrepData {
     inputs: defaultInputs,
     log,
     dsa: { sprint: 1, start: dayKey(addDays(now, -4)), done: dsaDone },
-    // Learning started 2 days ago, day 1 done.
-    learn: { start: dayKey(addDays(now, -2)), done: { "l1-0": dayKey(addDays(now, -2)), "l1-1": dayKey(addDays(now, -2)) } },
+    // Roadmap started 2 days ago, first day done.
+    learn: {
+      track: "roadmap",
+      roadStart: dayKey(addDays(now, -2)),
+      start: null,
+      done: Object.fromEntries([0, 1, 2, 3].map((i) => [`r1.3-${i}`, dayKey(addDays(now, -2))])),
+    },
   };
 }
 
@@ -117,8 +125,10 @@ type State = {
   startSprint: (day: string) => void;
   /** Tick a learning task on/off; ticking logs it for today. */
   toggleLearnTask: (key: string) => void;
-  /** Set day 1 of the learning plan ("yyyy-mm-dd"); can be in the future. */
+  /** Set the first day of the active learning plan ("yyyy-mm-dd"); can be in the future. */
   startLearning: (day: string) => void;
+  /** Choose which learning plan to follow. Ticks and dates in both are kept. */
+  setTrack: (track: TrackId) => void;
   setSubject: (s: Subject) => void;
   setField: <K extends "leftOff" | "today">(group: K, key: keyof PrepData[K], value: string) => void;
   setNote: (note: string) => void;
@@ -198,7 +208,12 @@ export const usePrep = create<State>()(
               e.l = (e.l ?? 0) + 1;
             }
           }),
-        startLearning: (day) => change((d) => void (d.learn.start = day)),
+        startLearning: (day) =>
+          change((d) => {
+            if (trackOf(d.learn).id === "roadmap") d.learn.roadStart = day;
+            else d.learn.start = day;
+          }),
+        setTrack: (track) => change((d) => void (d.learn.track = track)),
         setSubject: (s) => change((d) => void (d.subject = s)),
         setField: (group, key, value) =>
           change((d) => {
@@ -217,8 +232,8 @@ export const usePrep = create<State>()(
     },
     {
       name: "placement-prep",
-      version: 3,
-      // v1 copies have no DSA sprint; v2 copies have no learning plan and the old projects.
+      version: 4,
+      // v1 copies have no DSA sprint; v2 copies have no learning plan and the old projects; v3 copies have no roadmap.
       migrate: (persisted) => {
         const s = persisted as { data?: PrepData };
         if (s?.data) normalize(s.data);

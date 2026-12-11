@@ -18,7 +18,7 @@ import { PaceBar } from "./PaceBar";
 
 const LOG_KEY = { coding: "c", apt: "a", cs: "s", learn: "l" } as const;
 /** Pillars ticked off on their own page rather than with + / −. */
-const PLAN_LINK = { coding: { href: "/dsa", label: "Checklist", note: "Sprint checklist" }, learn: { href: "/learn", label: "Plan", note: "45-day plan" } } as const;
+const PLAN_LINK = { coding: { href: "/dsa", label: "Checklist", note: "Sprint checklist" }, learn: { href: "/learn", label: "Plan", note: "Day-by-day plan" } } as const;
 type RowId = CounterId | "learn";
 
 export function PillarsSection({ now }: { now: Date }) {
@@ -173,7 +173,7 @@ export function ProjectsCard({ now }: { now: Date }) {
     <Card id="projects">
       <CardHeader className="border-b">
         <CardTitle>Projects</CardTitle>
-        <CardDescription>Build in order. Each milestone says which learning days to finish first. Tick it when it works end to end.</CardDescription>
+        <CardDescription>Build in order. Each milestone lists the days of the 45-day plan that teach it. Tick it when it works end to end.</CardDescription>
         <CardAction className="flex items-center gap-2">
           <span className="text-sm text-muted-foreground">{p.done} / {p.total}</span>
           <StatusBadge gap={p.gap} behind={p.behind} />
@@ -221,7 +221,7 @@ export function ProjectsCard({ now }: { now: Date }) {
                             <span className="text-muted-foreground">{i + 1}.</span> {t}
                           </span>
                           <span className="block text-xs text-muted-foreground">
-                            Learn first: days {PROJECT_INFO[name].needs[i][0]}–{PROJECT_INFO[name].needs[i][1]}
+                            45-day plan: days {PROJECT_INFO[name].needs[i][0]}–{PROJECT_INFO[name].needs[i][1]}
                           </span>
                         </span>
                         {isNext && (

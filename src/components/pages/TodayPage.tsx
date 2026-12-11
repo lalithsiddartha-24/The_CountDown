@@ -14,6 +14,7 @@ import { overall, PILLAR_COLOR } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { ProblemRow } from "../app/DsaSprint";
+import { dayLabel } from "@/lib/learn";
 import { TaskRow, useLearnToday } from "../app/LearnPlan";
 import { PageTitle, useNow } from "../shell/AppShell";
 
@@ -159,7 +160,7 @@ function LearnBlock({ now }: { now: Date }) {
       color={PILLAR_COLOR.learn}
       title="Learning"
       meta={
-        d ? `Day ${d.day} · ${d.topic} · ${left ? `${left} left` : "done"}` : !st.started ? "Not started" : startsIn ? `Starts in ${startsIn} ${startsIn === 1 ? "day" : "days"}` : "Plan complete"
+        d ? `${dayLabel(d)} · ${d.topic} · ${left ? `${left} left` : "done"}` : !st.started ? "Not started" : startsIn ? `Starts in ${startsIn} ${startsIn === 1 ? "day" : "days"}` : st.rest ? "Free day" : "Plan complete"
       }
     >
       {d ? (
@@ -172,10 +173,12 @@ function LearnBlock({ now }: { now: Date }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted-foreground">
             {!st.started
-              ? "45 days: fine-tuning, RAG, then MCP. Pick a start date."
+              ? `${st.track.name}: ${st.track.path}. Pick a start date.`
               : startsIn
-                ? "Day 1 is How LLMs work. You can start early on the Learn page."
-                : "All 45 days done. Revisit anything that didn't click."}
+                ? `First up: ${st.track.days[0].topic}. You can start early on the Learn page.`
+                : st.rest
+                  ? "No new tasks today. Rest, or catch up."
+                  : "Plan finished. Revisit anything that didn't click."}
           </p>
           <Button variant="outline" render={<Link href="/learn" />} nativeButton={false}>
             Open plan <ArrowRight />

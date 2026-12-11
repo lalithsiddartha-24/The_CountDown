@@ -23,11 +23,15 @@ export type DsaState = {
   done: Record<string, string>;
 };
 
-/** Progress through the 45-day learning plan (see lib/learn.ts). */
+/** Progress through the learning plans (see lib/learn.ts). */
 export type LearnState = {
-  /** Day 1 of the plan ("yyyy-mm-dd"), or null until you pick one. */
+  /** The plan being followed; older saved copies have none and get the roadmap. */
+  track?: "roadmap" | "plan45";
+  /** First day of the 8-week roadmap ("yyyy-mm-dd"), or null until you pick one. */
+  roadStart?: string | null;
+  /** Day 1 of the 45-day plan ("yyyy-mm-dd"), or null until you pick one. */
   start: string | null;
-  /** Task key (e.g. "l3-1") → day it was done. */
+  /** Task key ("l3-1" in the 45-day plan, "r1.3-0" in the roadmap) → day it was done. */
   done: Record<string, string>;
 };
 

@@ -1,24 +1,29 @@
 "use client";
 
-import { CostCard, LearnHeader, LearnPlanCard, LearnTodayCard } from "../app/LearnPlan";
+import { trackOf } from "@/lib/learn";
+import { usePrep } from "@/store/usePrep";
+import { CostCard, LearnHeader, LearnPlanCard, LearnTodayCard, TrackPicker } from "../app/LearnPlan";
 import { PageTitle, useNow } from "../shell/AppShell";
 
 export function LearnPage() {
   const now = useNow();
+  const track = usePrep((s) => trackOf(s.data.learn));
   return (
     <>
       <PageTitle
-        eyebrow="Learning · 45 days"
+        eyebrow={`Learning · ${track.name}`}
         title={
           <>
-            Fine-tuning, RAG, <span className="text-brand-text">MCP.</span>
+            {track.id === "roadmap" ? "Tools, RAG, agents," : "Fine-tuning, RAG,"} <span className="text-brand-text">MCP.</span>
           </>
         }
-        description="Learn each idea right before a project needs it. Every day has a few tasks, a free resource and a check to prove you got it."
+        description="A few tasks a day, with free resources and a check to prove you got it."
       />
-      <LearnHeader now={now} />
+      <TrackPicker />
+      {/* Keyed so the open week and day reset when you switch plans. */}
+      <LearnHeader key={`h-${track.id}`} now={now} />
       <LearnTodayCard now={now} />
-      <LearnPlanCard now={now} />
+      <LearnPlanCard key={`p-${track.id}`} now={now} />
       <CostCard />
     </>
   );

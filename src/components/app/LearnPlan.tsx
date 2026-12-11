@@ -8,8 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { dayKey, longDate, parseKey, shortDate } from "@/lib/dates";
-import { COSTS, dayItems, LEARN_BLOCKS, LEARN_LENGTH, type LearnDay, type LearnItem, learnDate, learnStatus, minsOf, suggestedStart } from "@/lib/learn";
+import { COSTS, dayItems, dayLabel, type LearnBlock, type LearnDay, type LearnItem, learnDate, learnStatus, minsOf, startOf, suggestedStart, TRACK_IDS, TRACKS, type TrackId, trackOf } from "@/lib/learn";
 import { round1 } from "@/lib/pace";
 import { PILLAR_COLOR } from "@/lib/stats";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,26 @@ import { PaceBar } from "./PaceBar";
 
 const hours = (mins: number) => (mins < 60 ? `${mins} min` : `${round1(mins / 60)} h`);
 
+/** Last block that has begun by this day; the first one before the plan starts. */
+const blockAt = (blocks: LearnBlock[], day: number) => Math.max(0, blocks.filter((b) => b.days[0].day <= day).length - 1);
+
+export function TrackPicker() {
+  const learn = usePrep((s) => s.data.learn);
+  const setTrack = usePrep((s) => s.setTrack);
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <ToggleGroup value={[trackOf(learn).id]} onValueChange={(v) => v[0] && setTrack(v[0] as TrackId)} variant="outline" spacing={0} aria-label="Learning plan to follow">
+        {TRACK_IDS.map((id) => (
+          <ToggleGroupItem key={id} value={id} className="px-4">
+            {TRACKS[id].name}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <p className="text-sm text-muted-foreground">The plan you pick shows on Today. Ticks in both are kept.</p>
+    </div>
+  );
+}
+
 export function LearnHeader({ now }: { now: Date }) {
   const learn = usePrep((s) => s.data.learn);
   const startLearning = usePrep((s) => s.startLearning);
@@ -25,6 +46,7 @@ export function LearnHeader({ now }: { now: Date }) {
   const today = dayKey(now);
   const [pick, setPick] = useState(() => suggestedStart(today));
   const gap = st.done - st.expected;
+  const road = st.track.id === "roadmap";
   const waiting = st.started && st.day < 1;
 
   if (!st.started) {
@@ -33,16 +55,19 @@ export function LearnHeader({ now }: { now: Date }) {
         <CardContent className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="display text-4xl">
-              {LEARN_LENGTH} days <span className="text-brand-text">· 3 blocks</span>
+              {road ? `${st.track.blocks.length} weeks` : `${st.track.length} days`}{" "}
+              <span className="text-brand-text">· {road ? `${st.total} tasks` : `${st.track.blocks.length} blocks`}</span>
             </p>
             <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-              About 1.5–2 hours a day. 12 Dec is suggested, right after the CodeVita round, so the DSA sprint gets your full focus this week.
+              {road
+                ? "Starts at week 1, day 3. About 1.5 hours a day, six days a week, with day 7 free to rest or catch up."
+                : "About 1.5–2 hours a day, every day."}
             </p>
           </div>
           <div className="flex flex-wrap items-end gap-2">
             <div className="grid gap-1.5">
               <Label htmlFor="learn-pick" className="eyebrow text-muted-foreground">
-                Day 1
+                {road ? "Week 1, day 3 is on" : "Day 1 is on"}
               </Label>
               <Input id="learn-pick" type="date" value={pick} min={today} onChange={(e) => e.target.value && setPick(e.target.value)} />
             </div>
@@ -51,7 +76,7 @@ export function LearnHeader({ now }: { now: Date }) {
               className="h-11 px-5 text-base"
               onClick={() => {
                 startLearning(pick);
-                toast.success("Learning plan set", { description: `Day 1 is ${longDate(parseKey(pick))}.` });
+                toast.success("Learning plan set", { description: `${dayLabel(st.track.days[0])} is ${longDate(parseKey(pick))}.` });
               }}
             >
               <Play /> Set start date
@@ -65,14 +90,18 @@ export function LearnHeader({ now }: { now: Date }) {
   return (
     <Card>
       <CardContent className="grid grid-cols-3 gap-5 md:grid-cols-4">
-        <Stat label="Day" value={waiting ? "–" : `${Math.min(st.day, LEARN_LENGTH)}`} suffix={`/ ${LEARN_LENGTH}`} />
+        {road ? (
+          <Stat label="Week" value={waiting ? "–" : `${blockAt(st.track.blocks, st.day) + 1}`} suffix={`/ ${st.track.blocks.length}`} />
+        ) : (
+          <Stat label="Day" value={waiting ? "–" : `${Math.min(st.day, st.track.length)}`} suffix={`/ ${st.track.length}`} />
+        )}
         <Stat label="Tasks done" value={`${st.done}`} suffix={`/ ${st.total}`} />
         <Stat label="Finishes" value={st.endDate ? shortDate(st.endDate) : "–"} />
         <div className="col-span-3 grid gap-1.5 md:col-span-1">
           <Label htmlFor="learn-start" className="eyebrow text-muted-foreground">
-            Day 1 is
+            {road ? "Week 1, day 3 is" : "Day 1 is"}
           </Label>
-          <Input id="learn-start" type="date" value={learn.start ?? ""} onChange={(e) => e.target.value && startLearning(e.target.value)} />
+          <Input id="learn-start" type="date" value={startOf(learn) ?? ""} onChange={(e) => e.target.value && startLearning(e.target.value)} />
         </div>
         <div className="col-span-3 md:col-span-4">
           <Badge variant="outline" className={cn("mb-3", gap < -2 ? "text-destructive" : "text-success")}>
@@ -113,22 +142,25 @@ export function LearnTodayCard({ now }: { now: Date }) {
   const st = learnStatus(learn, now);
   if (!st.started) return null;
   const d = st.today;
-  const first = LEARN_BLOCKS[0].days[0];
+  const first = st.track.days[0];
+  const soon = st.day < 1;
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{d ? `Today · Day ${d.day}: ${d.topic}` : st.day < 1 ? `Coming up · Day 1: ${first.topic}` : "Today"}</CardTitle>
+        <CardTitle>{d ? `Today · ${d.topic}` : soon ? `Coming up · ${first.topic}` : st.rest ? "Today · Free day" : "Today"}</CardTitle>
         <CardDescription>
           {d
-            ? `About ${hours(minsOf(d))}.${d.build ? " Mini-build day: put the block together." : ""}`
-            : st.day < 1
-              ? `Starts ${longDate(parseKey(learn.start!))}. Here's day 1 if you want a head start.`
-              : "The 45 days are done. Go back to anything you ticked without really getting it."}
+            ? `${dayLabel(d)}. About ${hours(minsOf(d))}.${d.build ? " Build day: turn what you learned into something real." : ""}`
+            : soon
+              ? `${dayLabel(first)} is ${longDate(parseKey(startOf(learn)!))}. Start early if you like.`
+              : st.rest
+                ? "Nothing new today. Rest, or catch up on anything you missed."
+                : "The plan is finished. Go back to anything you ticked without really getting it."}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        {(d || st.day < 1) && <DayBody day={d ?? first} big />}
+        {(d || soon) && <DayBody day={d ?? first} big />}
         {st.overdue.length > 0 && (
           <div>
             <h3 className="eyebrow mb-2 text-destructive">Catch up · {st.overdue.length} from earlier days</h3>
@@ -153,10 +185,18 @@ function DayBody({ day, big }: { day: LearnDay; big?: boolean }) {
           <TaskRow key={x.key} item={x} big={big} />
         ))}
       </ul>
-      <p className="rounded-xl bg-muted/70 px-3.5 py-2.5 text-sm">
-        <span className="font-semibold">You understand it when you can: </span>
-        {day.check}
-      </p>
+      <div className="flex flex-col gap-1 rounded-xl bg-muted/70 px-3.5 py-2.5 text-sm">
+        {day.out && (
+          <p>
+            <span className="font-semibold">Deliverable: </span>
+            {day.out}
+          </p>
+        )}
+        <p>
+          <span className="font-semibold">{day.out ? "Check yourself: " : "You understand it when you can: "}</span>
+          {day.check}
+        </p>
+      </div>
     </div>
   );
 }
@@ -187,7 +227,7 @@ export function TaskRow({ item, big, showDay }: { item: LearnItem; big?: boolean
       <div className="min-w-0 flex-1">
         <p className={cn(big ? "text-base" : "text-sm", done && "text-muted-foreground line-through")}>{item.text}</p>
         <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-          {showDay && <span>Day {item.day} · {item.topic}</span>}
+          {showDay && <span>{item.label} · {item.topic}</span>}
           <span className="">{item.mins} min</span>
           {item.url && (
             <a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-2 hover:underline">
@@ -204,7 +244,9 @@ export function TaskRow({ item, big, showDay }: { item: LearnItem; big?: boolean
 export function LearnPlanCard({ now }: { now: Date }) {
   const learn = usePrep((s) => s.data.learn);
   const st = learnStatus(learn, now);
-  const currentIdx = Math.max(0, LEARN_BLOCKS.findIndex((b) => b.days.some((d) => d.day === st.day)));
+  const { blocks } = st.track;
+  const road = st.track.id === "roadmap";
+  const currentIdx = blockAt(blocks, st.day);
   const [open, setOpen] = useState<Set<number>>(() => new Set([currentIdx]));
   const [openDay, setOpenDay] = useState<number | null>(() => (st.today ? st.today.day : null));
   const flip = (i: number) =>
@@ -219,10 +261,10 @@ export function LearnPlanCard({ now }: { now: Date }) {
     <Card>
       <CardHeader>
         <CardTitle>Full plan</CardTitle>
-        <CardDescription>Fine-tuning, then RAG, then MCP. Each block ends with a mini-build. Tap a day to see its tasks.</CardDescription>
+        <CardDescription>{road ? "Each week ends with something for your GitHub." : "Fine-tuning, then RAG, then MCP. Each block ends with a mini-build."} Tap a day to see its tasks.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
-        {LEARN_BLOCKS.map((b, bi) => {
+        {blocks.map((b, bi) => {
           const items = b.days.flatMap(dayItems);
           const doneN = items.filter((x) => learn.done[x.key]).length;
           const isOpen = open.has(bi);
@@ -242,8 +284,7 @@ export function LearnPlanCard({ now }: { now: Date }) {
                 <span className="eyebrow w-6 opacity-60">{String(bi + 1).padStart(2, "0")}</span>
                 <span className="flex-1 font-semibold">{b.name}</span>
                 <span className="eyebrow hidden opacity-70 sm:inline">
-                  Day {b.days[0].day}–{b.days.at(-1)!.day}
-                  {first && last && ` · ${shortDate(first)} – ${shortDate(last)}`}
+                  {[!road && `Day ${b.days[0].day}–${b.days.at(-1)!.day}`, first && last && `${shortDate(first)} – ${shortDate(last)}`].filter(Boolean).join(" · ")}
                 </span>
                 <span className="eyebrow w-12 text-right">
                   {doneN}/{items.length}
@@ -267,7 +308,7 @@ export function LearnPlanCard({ now }: { now: Date }) {
                           onClick={() => setOpenDay(shown ? null : d.day)}
                           className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-muted/60"
                         >
-                          <span className="eyebrow w-14 flex-none text-muted-foreground">Day {d.day}</span>
+                          <span className="eyebrow w-14 flex-none text-muted-foreground">{dayLabel(d).split(" · ").at(-1)}</span>
                           <span className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium">
                             {d.build && <Hammer className="size-3.5 flex-none text-brand-text" aria-label="Mini-build" />}
                             <span className="line-clamp-2 sm:truncate">{d.topic}</span>
@@ -305,7 +346,7 @@ export function CostCard() {
       <CardHeader>
         <CardTitle>What this costs</CardTitle>
         <CardDescription>
-          You can do the whole plan and all three projects for free. Free tiers change, so check each provider&apos;s pricing page before you rely on it.
+          You can do either plan and all three projects for free. Free tiers change, so check each provider&apos;s pricing page before you rely on it.
         </CardDescription>
       </CardHeader>
       <CardContent>

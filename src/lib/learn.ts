@@ -1,11 +1,25 @@
-// The 45-day AI learning plan: LLM fine-tuning, then RAG, then MCP.
+// The learning plans. The 8-week roadmap lives in roadmap.ts; this file holds the
+// 45-day plan (LLM fine-tuning, then RAG, then MCP) and the maths both share.
 // About 1.5–2 hours a day. Each day: a few concrete tasks and one self-check.
 
 import { addDays, daysBetween, parseKey } from "./dates";
+import { ROADMAP_BLOCKS } from "./roadmap";
 import type { LearnState } from "./types";
 
 export type LearnTask = { text: string; mins: number; url?: string };
-export type LearnDay = { day: number; topic: string; tasks: LearnTask[]; check: string; build?: boolean };
+export type LearnDay = {
+  /** Calendar day in the plan, from 1. */
+  day: number;
+  topic: string;
+  tasks: LearnTask[];
+  check: string;
+  build?: boolean;
+  /** What you should have at the end of the day. */
+  out?: string;
+  /** Task-key prefix and display name, when they aren't just the day number. */
+  id?: string;
+  label?: string;
+};
 export type LearnBlock = { id: string; name: string; days: LearnDay[] };
 
 const t = (text: string, mins: number, url?: string): LearnTask => ({ text, mins, url });
@@ -252,44 +266,70 @@ export const LEARN_BLOCKS: LearnBlock[] = [
   },
 ];
 
-export const LEARN_DAYS: LearnDay[] = LEARN_BLOCKS.flatMap((b) => b.days);
-export const LEARN_LENGTH = LEARN_DAYS.length;
+export type TrackId = "roadmap" | "plan45";
 
-export const taskKey = (day: number, i: number) => `l${day}-${i}`;
-export const blockOf = (day: number) => LEARN_BLOCKS.find((b) => b.days.some((d) => d.day === day))!;
-
-export type LearnItem = LearnTask & { key: string; day: number; topic: string };
-
-const itemsOf = (d: LearnDay): LearnItem[] => d.tasks.map((x, i) => ({ ...x, key: taskKey(d.day, i), day: d.day, topic: d.topic }));
-
-export const LEARN_TOTAL = LEARN_DAYS.reduce((n, d) => n + d.tasks.length, 0);
-
-/** Where you are in the plan today. Day can be ≤ 0 when the start date is in the future. */
-export function learnStatus(s: LearnState, now: Date) {
-  const done = LEARN_DAYS.reduce((n, d) => n + d.tasks.filter((_, i) => s.done[taskKey(d.day, i)]).length, 0);
-  if (!s.start) {
-    return { started: false, day: 0, done, total: LEARN_TOTAL, expected: 0, today: null, todayItems: [] as LearnItem[], overdue: [] as LearnItem[], endDate: null as Date | null };
-  }
-  const start = parseKey(s.start);
-  const day = daysBetween(start, now) + 1;
-  const before = LEARN_DAYS.filter((d) => d.day < day);
-  const expected = before.reduce((n, d) => n + d.tasks.length, 0);
-  const today = LEARN_DAYS.find((d) => d.day === day) ?? null;
+const makeTrack = (id: TrackId, name: string, path: string, blocks: LearnBlock[]) => {
+  const days = blocks.flatMap((b) => b.days);
   return {
+    id,
+    name,
+    path,
+    blocks,
+    days,
+    /** Calendar days from the first day to the last, including free days. */
+    length: days.at(-1)!.day,
+    total: days.reduce((n, d) => n + d.tasks.length, 0),
+  };
+};
+
+/** The two plans you can follow. One is active at a time; ticks in the other are kept. */
+export const TRACKS = {
+  roadmap: makeTrack("roadmap", "8-week roadmap", "tool calling → embeddings → RAG → agents → MCP → capstone", ROADMAP_BLOCKS),
+  plan45: makeTrack("plan45", "45-day plan", "fine-tuning → RAG → MCP", LEARN_BLOCKS),
+};
+export const TRACK_IDS = Object.keys(TRACKS) as TrackId[];
+
+export const trackOf = (s: LearnState) => TRACKS[s.track ?? "roadmap"];
+export const startOf = (s: LearnState) => (trackOf(s).id === "roadmap" ? (s.roadStart ?? null) : s.start);
+
+export const dayLabel = (d: LearnDay) => d.label ?? `Day ${d.day}`;
+
+export type LearnItem = LearnTask & { key: string; day: number; label: string; topic: string };
+
+export const dayItems = (d: LearnDay): LearnItem[] =>
+  d.tasks.map((x, i) => ({ ...x, key: `${d.id ?? `l${d.day}`}-${i}`, day: d.day, label: dayLabel(d), topic: d.topic }));
+
+/** Where you are in the active plan today. Day can be ≤ 0 when the start date is in the future. */
+export function learnStatus(s: LearnState, now: Date) {
+  const track = trackOf(s);
+  const done = track.days.flatMap(dayItems).filter((x) => s.done[x.key]).length;
+  const from = startOf(s);
+  const base = { track, done, total: track.total };
+  if (!from) {
+    return { ...base, started: false, day: 0, expected: 0, today: null, rest: false, todayItems: [] as LearnItem[], overdue: [] as LearnItem[], endDate: null as Date | null };
+  }
+  const start = parseKey(from);
+  const day = daysBetween(start, now) + 1;
+  const before = track.days.filter((d) => d.day < day).flatMap(dayItems);
+  const today = track.days.find((d) => d.day === day) ?? null;
+  return {
+    ...base,
     started: true,
     day,
-    done,
-    total: LEARN_TOTAL,
-    expected,
+    expected: before.length,
     today,
-    todayItems: today ? itemsOf(today) : [],
-    overdue: before.flatMap(itemsOf).filter((x) => !s.done[x.key]),
-    endDate: addDays(start, LEARN_LENGTH - 1),
+    /** A free day inside the plan (day 7 of a roadmap week). */
+    rest: !today && day >= 1 && day < track.length,
+    todayItems: today ? dayItems(today) : [],
+    overdue: before.filter((x) => !s.done[x.key]),
+    endDate: addDays(start, track.length - 1),
   };
 }
 
-export const learnDate = (s: LearnState, day: number) => (s.start ? addDays(parseKey(s.start), day - 1) : null);
-export const dayItems = itemsOf;
+export const learnDate = (s: LearnState, day: number) => {
+  const from = startOf(s);
+  return from ? addDays(parseKey(from), day - 1) : null;
+};
 export const minsOf = (d: LearnDay) => d.tasks.reduce((n, x) => n + x.mins, 0);
 
 /** Suggested start: 12 Dec 2026 (after the CodeVita pre-qualifier), or today if that has passed. */
@@ -302,7 +342,8 @@ export const COSTS = [
   { part: "LLM calls", free: "Free tiers (Google AI Studio, Groq) or local models with Ollama", paid: "Heavy use can hit rate limits" },
   { part: "Fine-tuning", free: "Google Colab free GPU + Unsloth, LoRA/QLoRA on 1–3B models", paid: "Colab Pro only for bigger or longer runs" },
   { part: "Speech-to-text", free: "Chrome's Web Speech API (audio goes to Google) or Whisper locally / in the browser", paid: "Hosted Whisper APIs bill per minute" },
-  { part: "Vectors", free: "Local embeddings + Supabase pgvector free tier", paid: "Free projects pause when idle" },
+  { part: "Vectors", free: "Local embeddings with Chroma on your computer, or Supabase pgvector's free tier", paid: "Free Supabase projects pause when idle" },
+  { part: "Web search", free: "The ddgs package needs no key; Tavily has a free tier", paid: "Search APIs can bill past the free tier" },
   { part: "Video call", free: "Browser camera/mic + public STUN servers", paid: "A TURN server for networks STUN can't get through" },
   { part: "MCP", free: "Open-source SDKs and MCP Inspector", paid: "Claude Code needs a paid Claude plan" },
 ];

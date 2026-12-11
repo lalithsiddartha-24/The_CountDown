@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { daysBetween, dayKey, deadline } from "@/lib/dates";
 import { sprintToday } from "@/lib/dsa";
-import { learnStatus } from "@/lib/learn";
+import { dayLabel, learnStatus } from "@/lib/learn";
 import { activity, nextMilestone, pillars, round1, streak } from "@/lib/pace";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
@@ -100,10 +100,11 @@ function buildTips(data: ReturnType<typeof usePrep.getState>["data"], now: Date)
     tips.push(`${sp.overdue.length} sprint ${sp.overdue.length === 1 ? "problem is" : "problems are"} overdue. Start with LC ${sp.overdue[0].no} ${sp.overdue[0].title}.`);
   else if (sp.next) tips.push(`Next DSA problem: LC ${sp.next.no} ${sp.next.title}. Hint: ${sp.next.pattern}.`);
   const ls = learnStatus(data.learn, now);
-  if (!ls.started) tips.push("The 45-day AI plan (fine-tuning, RAG, MCP) has no start date yet. 12 Dec works well, after CodeVita. Set it on Learn.");
-  else if (ls.day < 1) tips.push(`Learning starts in ${1 - ls.day} ${1 - ls.day === 1 ? "day" : "days"}. Day 1 is a 1-hour video on how LLMs work. Easy start.`);
-  else if (ls.overdue.length > 0) tips.push(`${ls.overdue.length} learning ${ls.overdue.length === 1 ? "task" : "tasks"} to catch up. Do the oldest first; each one is under an hour.`);
-  else if (ls.today) tips.push(`Learning day ${ls.day}: ${ls.today.topic}. You've got it when you can: ${ls.today.check.charAt(0).toLowerCase()}${ls.today.check.slice(1)}`);
+  if (!ls.started) tips.push(`Your ${ls.track.name} for AI has no start date yet. Pick one on Learn.`);
+  else if (ls.day < 1) tips.push(`Learning starts in ${1 - ls.day} ${1 - ls.day === 1 ? "day" : "days"}. First up: ${ls.track.days[0].topic}.`);
+  else if (ls.overdue.length > 0) tips.push(`${ls.overdue.length} learning ${ls.overdue.length === 1 ? "task" : "tasks"} to catch up. Do the oldest first, one at a time.`);
+  else if (ls.rest) tips.push("No learning tasks today, and nothing to catch up. Rest, or read ahead.");
+  else if (ls.today) tips.push(`Learning, ${dayLabel(ls.today)}: ${ls.today.topic}. Check yourself: ${ls.today.check}`);
   if (today === 0) tips.push("Nothing logged today yet. One small item keeps the streak alive. Tick one off on Today.");
   else tips.push(`${today} ${today === 1 ? "item" : "items"} logged today. Nice. Log the next one while it's fresh.`);
 

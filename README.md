@@ -4,12 +4,14 @@ Countdown to campus placements (1 June 2027), with one page per area:
 
 - **Today**: one checklist for DSA, aptitude, CS, learning and the next project step.
 - **DSA**: a 30-day sprint over 60 LeetCode problems, ordered for TCS CodeVita.
-- **Learn**: a 45-day AI plan. Days 1–15 cover LLMs and fine-tuning (LoRA/QLoRA on free Colab),
+- **Learn**: two AI plans; the one you pick drives Today, and ticks in both are kept.
+  The *8-week roadmap* (default) starts at week 1 day 3: tool calling, embeddings, RAG, better RAG,
+  agentic RAG, MCP, RAG as an MCP server, capstone. Six days a week, each with a deliverable.
+  The *45-day plan*: days 1–15 cover LLMs and fine-tuning (LoRA/QLoRA on free Colab),
   days 16–30 RAG (embeddings, pgvector, hybrid search, evaluation), days 31–45 MCP.
-  Each day has 2–4 tasks with time estimates, a free resource and a self-check, and each block
-  ends with a mini-build. You can do it all for free; the page lists what could cost money.
+  Each day has a few tasks with time estimates and a self-check. You can do it all for free; the page lists what could cost money.
 - **Progress**: pace for every pillar, a chart and the daily log.
-- **Projects**: three resume projects, each milestone linked to the learning days it needs:
+- **Projects**: three resume projects, each milestone linked to the days of the 45-day plan it needs:
   - *AI Interview Video Coach*: practise on camera; speech-to-text, grammar fixes, confidence signals.
   - *Placement Notes Assistant*: RAG over your CS notes, with citations and an eval set.
   - *CountDown MCP Server*: lets Claude read your progress and plan your day.
@@ -37,7 +39,8 @@ npm run build   # production build
 | --- | --- |
 | `src/lib/config.ts` | Deadline, targets, CS subjects, projects and their milestones: edit these to change goals |
 | `src/lib/dsa.ts` | The DSA sprint: problems, concept order, daily plan |
-| `src/lib/learn.ts` | The 45-day learning plan, its resources, and the cost notes |
+| `src/lib/learn.ts` | The 45-day learning plan, the maths both plans share, and the cost notes |
+| `src/lib/roadmap.ts` | The 8-week roadmap: weeks, tasks, deliverables |
 | `src/lib/pace.ts` | Pace maths: expected-by-today, ahead/behind, per-week need, streak |
 | `src/lib/prompts.ts` | The six coach prompts, filled from your data |
 | `src/store/usePrep.ts` | All state and actions (bump, tick problems/tasks/milestones, undo, start fresh) and migration of older saved data |

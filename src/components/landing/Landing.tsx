@@ -23,7 +23,7 @@ import { Button } from "@/components/ui/button";
 import { PROJECT_TOTAL, TOTALS } from "@/lib/config";
 import { daysBetween, deadline } from "@/lib/dates";
 import { continueAsGuest } from "@/lib/guest";
-import { LEARN_LENGTH } from "@/lib/learn";
+import { TRACKS } from "@/lib/learn";
 import { getSupabase } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
@@ -117,8 +117,8 @@ export function Landing() {
             <Feature Icon={Code2} tint="var(--chart-1)" title="30-day DSA sprint">
               60 LeetCode problems in order, starting with Recursion, Bit Manipulation and Strings for CodeVita.
             </Feature>
-            <Feature Icon={GraduationCap} tint="var(--chart-5)" title="45-day AI plan">
-              LLM fine-tuning, then RAG, then MCP. Each day has free resources and a check that proves you got it.
+            <Feature Icon={GraduationCap} tint="var(--chart-5)" title="8-week AI roadmap">
+              Tool calling, embeddings, RAG, agents and MCP, or a 45-day plan with fine-tuning. Each day has free resources and a check that proves you got it.
             </Feature>
             <Feature Icon={FolderKanban} tint="var(--chart-4)" title="Three resume projects">
               An AI interview video coach, a notes assistant with RAG, and an MCP server, each split into milestones.
@@ -273,7 +273,7 @@ function SignInHero() {
 
 function Stats({ days }: { days: number | null }) {
   const items = [
-    { Icon: GraduationCap, tint: "var(--chart-5)", value: `${LEARN_LENGTH}`, label: "days of AI learning: fine-tuning, RAG, MCP" },
+    { Icon: GraduationCap, tint: "var(--chart-5)", value: `${TRACKS.roadmap.blocks.length}`, label: "weeks of AI learning: RAG, agents, MCP" },
     { Icon: Code2, tint: "var(--chart-1)", value: `${TOTALS.coding}`, label: "DSA problems in a 30-day sprint" },
     { Icon: FolderKanban, tint: "var(--chart-4)", value: `${PROJECT_TOTAL}`, label: "milestones across 3 AI projects" },
     { Icon: ListChecks, tint: "var(--chart-3)", value: days === null ? "–" : `${days}`, label: "days left until placements" },

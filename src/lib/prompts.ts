@@ -1,7 +1,7 @@
 import { daysBetween, deadline, longDate } from "./dates";
 import { PROJECT_INFO, PROJECTS, type ProjectName } from "./config";
 import { sprintToday } from "./dsa";
-import { learnStatus } from "./learn";
+import { dayLabel, learnStatus } from "./learn";
 import { nextMilestone, pillars, projectStep } from "./pace";
 import type { PrepData } from "./types";
 
@@ -42,8 +42,10 @@ export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
     : ls.day < 1
       ? `starts in ${1 - ls.day} days`
       : ls.today
-        ? `day ${ls.day}/45, today: ${ls.today.topic} (${ls.todayItems.filter((x) => !d.learn.done[x.key]).map((x) => x.text).join("; ") || "done"})${ls.overdue.length ? `, ${ls.overdue.length} tasks to catch up` : ""}`
-        : "all 45 days done";
+        ? `${dayLabel(ls.today)}, today: ${ls.today.topic} (${ls.todayItems.filter((x) => !d.learn.done[x.key]).map((x) => x.text).join("; ") || "done"})${ls.overdue.length ? `, ${ls.overdue.length} tasks to catch up` : ""}`
+        : ls.rest
+          ? `free day in the plan${ls.overdue.length ? `, good for ${ls.overdue.length} tasks to catch up: ${ls.overdue.slice(0, 3).map((x) => x.text).join("; ")}` : ""}`
+          : "plan finished";
 
   switch (id) {
     case "daily":
@@ -55,7 +57,7 @@ Coding: ${coding.done}/${coding.total} problems, ${sprintLine} (plan says ~${Mat
 Today's DSA from my plan: ${todayDsa.length ? todayDsa.join("; ") : "nothing pending"}
 Aptitude: ${apt.done}/${apt.total} topics or mocks (pace says ~${Math.round(apt.expected)})
 CS fundamentals: ${cs.done}/${cs.total} topics (pace says ~${Math.round(cs.expected)}), current subject: ${d.subject}
-AI learning plan (fine-tuning → RAG → MCP): ${learn.done}/${learn.total} tasks, ${learnLine}
+AI learning, ${ls.track.name} (${ls.track.path}): ${learn.done}/${learn.total} tasks, ${learnLine}
 Projects: ${proj.done}/${proj.total} milestones, current milestone: ${next ? `${next.name}, step ${next.index + 1} (${next.title})` : "all milestones done"}
 Behind on: ${behindText}
 </my_progress>
@@ -125,7 +127,7 @@ Name: ${name}
 What it is: ${PROJECT_INFO[name].pitch}
 Milestones: ${PROJECTS[name].map((t, k) => `${k + 1}. ${t}`).join(" | ")}
 Current step: ${projectStep(d, name)}
-Learning days this step builds on: ${needs ? `days ${needs[0]}–${needs[1]} of my plan (${learn.done}/${learn.total} learning tasks done)` : "none, polishing"}
+Learning days this step builds on: ${needs ? `days ${needs[0]}–${needs[1]} of my 45-day AI plan (fine-tuning, RAG, MCP)` : "none, polishing"}
 Stack: ${STACK[name]}
 Stuck on: ${I.stuck || "nothing yet"}
 </project>
