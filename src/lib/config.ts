@@ -21,46 +21,81 @@ export const COUNTERS: { id: CounterId; name: string; unit: string }[] = [
 export const SUBJECTS = ["DBMS", "OOPs", "OS", "CN"] as const;
 export type Subject = (typeof SUBJECTS)[number];
 
-/** Milestones per project, in build order. */
+/** Milestones per project, in build order. They are the GitHub repos of the 8-week roadmap. */
 export const PROJECTS = {
-  "AI Interview Video Coach": [
-    "Interview room: camera, mic and a question on screen",
-    "Live transcript with speech-to-text",
-    "Grammar fixes + a confident rewrite of each answer",
-    "Confidence signals: pace, filler words, pauses",
-    "Report card + score history in Supabase",
-    "Optional: peer mock interview over WebRTC",
+  "Tool-Calling Chatbot": [
+    "Terminal chatbot that remembers the chat",
+    "Picks between 3 or more tools",
+    "Clean repo with a README on GitHub",
   ],
-  "Placement Notes Assistant": [
-    "Upload PDFs → clean text → chunks",
-    "Embeddings into Supabase pgvector",
-    "Answers with citations to your notes",
-    "Hybrid search + reranking",
-    "Eval set: recall@5 and faithfulness",
-    "Chat UI + deploy on Vercel",
+  "Vector Search Pipeline": [
+    "Embeddings + chunking function",
+    "Files → chunks → Chroma → search results",
+    "Clean repo with a README on GitHub",
   ],
-  "CountDown MCP Server": [
-    "Server with a get_today tool over stdio",
-    "Tools, resources and prompts on your real data",
-    "Connect it to Claude and plan a day",
-    "HTTP transport + confirm-before-write",
-    "Tests, demo video and README",
+  "RAG Chatbot": [
+    "Answers from your files, with citations",
+    "Multiple PDFs + a chat UI",
+    "Clean repo with a README on GitHub",
+    "Hybrid search + re-ranking, with before/after scores",
+  ],
+  "Agentic RAG Assistant": [
+    "Agent loop that picks documents or web",
+    "Web search, sources and memory",
+    "Clean repo with a README on GitHub",
+  ],
+  "Personal MCP Server": [
+    "First server, tested and connected",
+    "Tools you would really use every week",
+    "Clean repo with a README on GitHub",
+  ],
+  "RAG as an MCP Server": [
+    "Tool design + architecture sketch",
+    "search_docs, get_chunk and list_documents working",
+    "Tested in Claude or Cursor, repo on GitHub",
+  ],
+  "Capstone": [
+    "Best parts combined into one working app",
+    "Memory, better UI and error handling",
+    "Professional README + architecture diagram",
+    "1–2 minute demo video + GitHub cleanup",
   ],
 } as const;
 
-/** One line on what each project is, and the learning days each milestone needs. */
-export const PROJECT_INFO: Record<keyof typeof PROJECTS, { pitch: string; needs: [number, number][] }> = {
-  "AI Interview Video Coach": {
-    pitch: "Practise answers on camera with an AI interviewer that fixes your grammar and scores your confidence.",
-    needs: [[1, 4], [1, 6], [4, 8], [5, 8], [13, 15], [13, 15]],
+/** What each project is, its repo name, and the roadmap days that teach each milestone. */
+export const PROJECT_INFO: Record<keyof typeof PROJECTS, { pitch: string; repo?: string; needs: string[] }> = {
+  "Tool-Calling Chatbot": {
+    pitch: "A terminal chatbot that remembers the conversation and decides which tool to use.",
+    repo: "llm-tool-calling-chatbot",
+    needs: ["Week 1 · Day 3", "Week 1 · Days 4–5", "Week 1 · Day 6"],
   },
-  "Placement Notes Assistant": {
-    pitch: "Ask questions about your DBMS, OS, CN and OOPs notes and get answers that cite the page.",
-    needs: [[16, 19], [17, 20], [21, 22], [23, 25], [26, 28], [29, 30]],
+  "Vector Search Pipeline": {
+    pitch: "Turns text and PDF files into searchable chunks, so you can search by meaning.",
+    repo: "embeddings-and-vector-search",
+    needs: ["Week 2 · Days 1–2", "Week 2 · Days 3–4", "Week 2 · Days 5–6"],
   },
-  "CountDown MCP Server": {
-    pitch: "Let Claude read your CountDown progress and plan your day through MCP.",
-    needs: [[31, 35], [36, 40], [39, 40], [41, 42], [43, 45]],
+  "RAG Chatbot": {
+    pitch: "Ask questions about your PDFs and get answers that cite the page.",
+    repo: "basic-rag-chatbot",
+    needs: ["Week 3 · Days 1–2", "Week 3 · Days 3–4", "Week 3 · Days 5–6", "Week 4 · Days 1–6"],
+  },
+  "Agentic RAG Assistant": {
+    pitch: "An agent that decides whether to search your documents or the web, then shows its sources.",
+    repo: "agentic-rag-assistant",
+    needs: ["Week 5 · Days 1–2", "Week 5 · Days 3–4", "Week 5 · Days 5–6"],
+  },
+  "Personal MCP Server": {
+    pitch: "Gives Claude or Cursor a set of tools that are useful to you.",
+    needs: ["Week 6 · Days 1–4", "Week 6 · Day 5", "Week 6 · Day 6"],
+  },
+  "RAG as an MCP Server": {
+    pitch: "Lets Claude or Cursor search your documents through your own RAG.",
+    repo: "rag-as-mcp-server",
+    needs: ["Week 7 · Days 1–2", "Week 7 · Days 3–4", "Week 7 · Days 5–6"],
+  },
+  "Capstone": {
+    pitch: "The best parts of the other six in one strong project for your resume.",
+    needs: ["Week 8 · Days 1–2", "Week 8 · Day 3", "Week 8 · Day 4", "Week 8 · Days 5–6"],
   },
 };
 

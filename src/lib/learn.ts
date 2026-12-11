@@ -80,7 +80,7 @@ export const LEARN_BLOCKS: LearnBlock[] = [
       ] },
       { day: 5, topic: "Prompting vs RAG vs fine-tuning", check: "Pick the right approach for 5 scenarios and say why.", tasks: [
         t("List when each approach fits: behaviour, knowledge, format, cost", 40),
-        t("Make a decision table for your 3 projects", 30),
+        t("Make a decision table for 3 project ideas", 30),
       ] },
       { day: 6, topic: "Local models with Ollama", check: "Get a reply from a local model through your own script.", tasks: [
         t("Install Ollama and run a 1–3B model", 30, L.ollama),
@@ -341,9 +341,7 @@ export function suggestedStart(today: string) {
 export const COSTS = [
   { part: "LLM calls", free: "Free tiers (Google AI Studio, Groq) or local models with Ollama", paid: "Heavy use can hit rate limits" },
   { part: "Fine-tuning", free: "Google Colab free GPU + Unsloth, LoRA/QLoRA on 1–3B models", paid: "Colab Pro only for bigger or longer runs" },
-  { part: "Speech-to-text", free: "Chrome's Web Speech API (audio goes to Google) or Whisper locally / in the browser", paid: "Hosted Whisper APIs bill per minute" },
   { part: "Vectors", free: "Local embeddings with Chroma on your computer, or Supabase pgvector's free tier", paid: "Free Supabase projects pause when idle" },
   { part: "Web search", free: "The ddgs package needs no key; Tavily has a free tier", paid: "Search APIs can bill past the free tier" },
-  { part: "Video call", free: "Browser camera/mic + public STUN servers", paid: "A TURN server for networks STUN can't get through" },
   { part: "MCP", free: "Open-source SDKs and MCP Inspector", paid: "Claude Code needs a paid Claude plan" },
 ];

@@ -173,7 +173,7 @@ export function ProjectsCard({ now }: { now: Date }) {
     <Card id="projects">
       <CardHeader className="border-b">
         <CardTitle>Projects</CardTitle>
-        <CardDescription>Build in order. Each milestone lists the days of the 45-day plan that teach it. Tick it when it works end to end.</CardDescription>
+        <CardDescription>Build in order. Each milestone shows the roadmap days that teach it. Tick it when it works end to end.</CardDescription>
         <CardAction className="flex items-center gap-2">
           <span className="text-sm text-muted-foreground">{p.done} / {p.total}</span>
           <StatusBadge gap={p.gap} behind={p.behind} />
@@ -184,12 +184,15 @@ export function ProjectsCard({ now }: { now: Date }) {
           const steps = data.projects[name];
           const n = steps.filter(Boolean).length;
           return (
-            <div key={name} className="flex flex-col gap-3">
+            <div key={name} className="flex flex-col gap-3 md:last:odd:col-span-2 xl:last:odd:col-span-3">
               <div className="flex items-baseline justify-between">
                 <h3 className="font-medium">{name}</h3>
                 <span className="text-xs text-muted-foreground">{n}/{steps.length}</span>
               </div>
-              <p className="text-xs text-muted-foreground">{PROJECT_INFO[name].pitch}</p>
+              <p className="text-xs text-muted-foreground">
+                {PROJECT_INFO[name].pitch}
+                {PROJECT_INFO[name].repo && <code className="mt-1 block font-mono text-[11px]">{PROJECT_INFO[name].repo}</code>}
+              </p>
               <PaceBar value={n / steps.length} color={PILLAR_COLOR.proj} />
               <ul className="flex flex-col">
                 {PROJECTS[name].map((t, i) => {
@@ -221,7 +224,7 @@ export function ProjectsCard({ now }: { now: Date }) {
                             <span className="text-muted-foreground">{i + 1}.</span> {t}
                           </span>
                           <span className="block text-xs text-muted-foreground">
-                            45-day plan: days {PROJECT_INFO[name].needs[i][0]}–{PROJECT_INFO[name].needs[i][1]}
+                            {PROJECT_INFO[name].needs[i]}
                           </span>
                         </span>
                         {isNext && (

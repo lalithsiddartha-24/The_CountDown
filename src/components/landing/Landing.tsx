@@ -20,7 +20,7 @@ import { useRouter } from "next/navigation";
 import { type FormEvent, type ReactNode, useState, useSyncExternalStore } from "react";
 import { TickArt } from "@/components/app/Mascot";
 import { Button } from "@/components/ui/button";
-import { PROJECT_TOTAL, TOTALS } from "@/lib/config";
+import { PROJECT_NAMES, TOTALS } from "@/lib/config";
 import { daysBetween, deadline } from "@/lib/dates";
 import { continueAsGuest } from "@/lib/guest";
 import { TRACKS } from "@/lib/learn";
@@ -120,8 +120,8 @@ export function Landing() {
             <Feature Icon={GraduationCap} tint="var(--chart-5)" title="8-week AI roadmap">
               Tool calling, embeddings, RAG, agents and MCP, or a 45-day plan with fine-tuning. Each day has free resources and a check that proves you got it.
             </Feature>
-            <Feature Icon={FolderKanban} tint="var(--chart-4)" title="Three resume projects">
-              An AI interview video coach, a notes assistant with RAG, and an MCP server, each split into milestones.
+            <Feature Icon={FolderKanban} tint="var(--chart-4)" title="Seven AI projects">
+              From a tool-calling chatbot to RAG, agents and MCP servers, ending in a capstone for your resume.
             </Feature>
             <Feature Icon={BarChart3} tint="var(--chart-3)" title="Pace tracking">
               See where you are against where you should be, with a streak, a chart and what to do more of this week.
@@ -275,7 +275,7 @@ function Stats({ days }: { days: number | null }) {
   const items = [
     { Icon: GraduationCap, tint: "var(--chart-5)", value: `${TRACKS.roadmap.blocks.length}`, label: "weeks of AI learning: RAG, agents, MCP" },
     { Icon: Code2, tint: "var(--chart-1)", value: `${TOTALS.coding}`, label: "DSA problems in a 30-day sprint" },
-    { Icon: FolderKanban, tint: "var(--chart-4)", value: `${PROJECT_TOTAL}`, label: "milestones across 3 AI projects" },
+    { Icon: FolderKanban, tint: "var(--chart-4)", value: `${PROJECT_NAMES.length}`, label: "AI projects for your GitHub" },
     { Icon: ListChecks, tint: "var(--chart-3)", value: days === null ? "–" : `${days}`, label: "days left until placements" },
   ];
   return (

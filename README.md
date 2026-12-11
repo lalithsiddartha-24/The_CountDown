@@ -11,10 +11,9 @@ Countdown to campus placements (1 June 2027), with one page per area:
   days 16–30 RAG (embeddings, pgvector, hybrid search, evaluation), days 31–45 MCP.
   Each day has a few tasks with time estimates and a self-check. You can do it all for free; the page lists what could cost money.
 - **Progress**: pace for every pillar, a chart and the daily log.
-- **Projects**: three resume projects, each milestone linked to the days of the 45-day plan it needs:
-  - *AI Interview Video Coach*: practise on camera; speech-to-text, grammar fixes, confidence signals.
-  - *Placement Notes Assistant*: RAG over your CS notes, with citations and an eval set.
-  - *CountDown MCP Server*: lets Claude read your progress and plan your day.
+- **Projects**: the seven projects of the 8-week roadmap, each milestone linked to the days that teach it:
+  tool-calling chatbot, vector search pipeline, RAG chatbot, agentic RAG assistant, personal MCP server,
+  RAG as an MCP server, and a capstone.
 - **Coach**: six prompts filled in from your numbers. The project prompt makes the AI teach each
   concept before writing code, explain every line, and tell you how to test each piece.
 

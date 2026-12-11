@@ -346,7 +346,7 @@ export function CostCard() {
       <CardHeader>
         <CardTitle>What this costs</CardTitle>
         <CardDescription>
-          You can do either plan and all three projects for free. Free tiers change, so check each provider&apos;s pricing page before you rely on it.
+          You can do either plan and all the projects for free. Free tiers change, so check each provider&apos;s pricing page before you rely on it.
         </CardDescription>
       </CardHeader>
       <CardContent>

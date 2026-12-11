@@ -114,7 +114,7 @@ Subject: ${d.subject}. Topic: ${I.csTopic || "(topic)"}.
 5. Then quiz me: ask the 5 questions one at a time, grade each answer out of 10, and tell me what was missing.
 6. End with a mnemonic and a 3-line revision note.
 
-Where possible, connect the topic to my projects (React, Express, Supabase/PostgreSQL), because interviewers like answers that link to real work.`;
+Where possible, connect the topic to my projects (React, Express, Supabase/PostgreSQL, and my Python RAG, agent and MCP projects), because interviewers like answers that link to real work.`;
 
     case "proj": {
       const name = I.project;
@@ -123,11 +123,11 @@ Where possible, connect the topic to my projects (React, Express, Supabase/Postg
       return `Be my project mentor and teacher. I'm a 3rd-year CS student building AI projects for my placement resume, and I want to understand every line, not just have working code.
 
 <project>
-Name: ${name}
+Name: ${name}${PROJECT_INFO[name].repo ? ` (repo: ${PROJECT_INFO[name].repo})` : ""}
 What it is: ${PROJECT_INFO[name].pitch}
 Milestones: ${PROJECTS[name].map((t, k) => `${k + 1}. ${t}`).join(" | ")}
 Current step: ${projectStep(d, name)}
-Learning days this step builds on: ${needs ? `days ${needs[0]}–${needs[1]} of my 45-day AI plan (fine-tuning, RAG, MCP)` : "none, polishing"}
+Where it fits in my 8-week AI roadmap: ${needs ?? "done, polishing"}
 Stack: ${STACK[name]}
 Stuck on: ${I.stuck || "nothing yet"}
 </project>
@@ -135,7 +135,7 @@ Stuck on: ${I.stuck || "nothing yet"}
 Rules:
 1. Teach the concept first. Before any code, explain the ideas this step needs, picked from: ${CONCEPTS[name]}, in simple words with an analogy and a small diagram I can draw. Ask me 2 quick questions to check I got it, and wait for my answers.
 2. Then build in small pieces (one file or function at a time, under ~30 lines). For each line or block: what it does, why it's needed, and what breaks without it.
-3. After each piece, tell me exactly how to test it (a command, a curl, a console.log or a browser check) and what I should see. Wait for me to confirm before the next piece.
+3. After each piece, tell me exactly how to test it (a command, a print or a browser check) and what I should see. Wait for me to confirm before the next piece.
 4. If I hit an error, help me read it and reason about the cause. Don't rewrite everything.
 5. Prefer free options: free tiers, local models with Ollama, browser APIs. Say clearly if something would cost money. Never put secret keys in the frontend.
 6. End each session with: what I learned (3 lines), the exact next step, and one interview question about today's work with a model answer.`;
@@ -150,19 +150,21 @@ For context: coding ${coding.done}/${coding.total} in my DSA sprint, aptitude ${
 }
 
 const STACK: Record<ProjectName, string> = {
-  "AI Interview Video Coach":
-    "React + Vite + Tailwind, browser getUserMedia + Web Speech API (or Whisper), Node.js + Express, an LLM via a free tier or Ollama, Supabase, deployed on Vercel",
-  "Placement Notes Assistant":
-    "React + Vite + Tailwind, Node.js + Express, pdf-parse, embeddings (nomic-embed-text via Ollama or a free API), Supabase Postgres + pgvector, deployed on Vercel",
-  "CountDown MCP Server":
-    "TypeScript, the official MCP TypeScript SDK, zod, stdio then Streamable HTTP transport, read-only access to my CountDown data, tested with MCP Inspector and Claude",
+  "Tool-Calling Chatbot": "Python, an LLM API with function calling (Groq free tier), python-dotenv, terminal",
+  "Vector Search Pipeline": "Python, sentence-transformers, Chroma, pypdf",
+  "RAG Chatbot": "Python, sentence-transformers, Chroma, pypdf, an LLM via a free tier or Ollama, Streamlit, rank_bm25 and a cross-encoder for the upgrade",
+  "Agentic RAG Assistant": "Python, my RAG code as a tool, web search (Tavily, Serper or DuckDuckGo), an LLM with function calling",
+  "Personal MCP Server": "Python, the official MCP Python SDK, MCP Inspector, Claude Desktop or Cursor",
+  "RAG as an MCP Server": "Python, the official MCP Python SDK, my Chroma index and RAG code, MCP Inspector, Claude or Cursor",
+  Capstone: "Python, the best parts of my earlier repos (tools, RAG, agent, MCP), Streamlit or similar for the UI",
 };
 
 const CONCEPTS: Record<ProjectName, string> = {
-  "AI Interview Video Coach":
-    "camera and mic access, speech-to-text, WebRTC if it comes up, prompting vs fine-tuning for grammar feedback, and how to measure confidence from pace, filler words and pauses",
-  "Placement Notes Assistant":
-    "RAG, chunking, embeddings and cosine similarity, pgvector indexes, hybrid search, reranking, citations, and retrieval evaluation",
-  "CountDown MCP Server":
-    "MCP and the problem it solves, hosts/clients/servers, JSON-RPC, tools vs resources vs prompts, transports, and keeping a server safe",
+  "Tool-Calling Chatbot": "message history and roles, system prompts, function calling, JSON schemas, and the tool loop",
+  "Vector Search Pipeline": "embeddings, cosine similarity, chunk size and overlap, vector databases, and metadata",
+  "RAG Chatbot": "the RAG flow, grounding and citations, hybrid search, re-ranking, query transformation, and recall@k",
+  "Agentic RAG Assistant": "the ReAct loop, routing, step limits, memory, tool errors, and prompt injection from web pages",
+  "Personal MCP Server": "MCP and the problem it solves, hosts/clients/servers, tools vs resources, transports, and keeping a server safe",
+  "RAG as an MCP Server": "designing tools a model can use well, tool descriptions, ids and errors, and reusing RAG behind MCP",
+  Capstone: "architecture choices, error handling, rate limits, evaluation, and explaining the design in an interview",
 };

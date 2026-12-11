@@ -232,8 +232,9 @@ export const usePrep = create<State>()(
     },
     {
       name: "placement-prep",
-      version: 4,
-      // v1 copies have no DSA sprint; v2 copies have no learning plan and the old projects; v3 copies have no roadmap.
+      version: 5,
+      // v1 copies have no DSA sprint; v2 copies have no learning plan and the old projects; v3 copies have no roadmap;
+      // v4 copies have the three projects from before the roadmap.
       migrate: (persisted) => {
         const s = persisted as { data?: PrepData };
         if (s?.data) normalize(s.data);
