@@ -1,40 +1,24 @@
 import { DEADLINE } from "./config";
 
-const pad = (n: number) => String(n).padStart(2, "0");
+export const DAY_MS = 86_400_000;
 
-/** "2026-12-05" from a local date (never toISOString, which is UTC). */
-export const dayKey = (d: Date) =>
-  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Parse "2026-12-05" as a local date. */
-export const parseKey = (k: string) => {
+/** Local calendar day as YYYY-MM-DD. */
+export const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+export const fromKey = (k: string) => {
   const [y, m, d] = k.split("-").map(Number);
   return new Date(y, m - 1, d);
 };
 
-const startOfDay = (d: Date) =>
-  new Date(d.getFullYear(), d.getMonth(), d.getDate());
+export const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 
-/** Whole days from a to b (b later → positive). */
-export const daysBetween = (a: Date, b: Date) =>
-  Math.round((startOfDay(b).getTime() - startOfDay(a).getTime()) / 864e5);
+export const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 
-export const addDays = (d: Date, n: number) => {
-  const r = new Date(d);
-  r.setDate(r.getDate() + n);
-  return r;
-};
+export const daysBetween = (a: Date, b: Date) => Math.round((startOfDay(b).getTime() - startOfDay(a).getTime()) / DAY_MS);
 
-export const deadline = () =>
-  new Date(DEADLINE.year, DEADLINE.month - 1, DEADLINE.day);
+export const daysLeft = (today: Date) => Math.max(0, daysBetween(today, DEADLINE));
 
-export const longDate = (d: Date) =>
-  d.toLocaleDateString("en-IN", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-
-export const shortDate = (d: Date) =>
-  d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+export const prettyDate = (d: Date) =>
+  d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });

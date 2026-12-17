@@ -1,231 +1,87 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-
-@custom-variant dark (&:is(.dark *));
-
-/*
- * Clean product theme: white surfaces, hairline rings, soft layered shadows,
- * pill buttons, Schibsted Grotesk throughout (bold and tight for headings).
- * --ink is the outline colour for small controls (checkboxes, swatches).
- */
-:root {
-  --background: #fbfbfb;
-  --foreground: #111111;
-  --card: #ffffff;
-  --card-foreground: #111111;
-  --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #111111;
-  --primary-foreground: #ffffff;
-  --secondary: #f3f3f2;
-  --secondary-foreground: #111111;
-  --muted: #f3f3f2;
-  --muted-foreground: #6b6b6b;
-  --accent: #f3f3f2;
-  --accent-foreground: #111111;
-  --destructive: #d43a2f;
-  --border: #ececec;
-  --input: #e2e2e2;
-  --ring: #111111;
-  --ink: #d6d6d6;
-  --ink-shadow: rgb(17 17 17 / 0.06);
-  --brand: #e5532d;
-  --brand-text: #c2410c;
-  --success: #1f8a4c;
-  --warning: #b7791f;
-  --glow: #e3edf2;
-  --shadow-card: 0 0 0 1px rgb(17 17 17 / 0.06), 0 1px 2px rgb(17 17 17 / 0.04), 0 16px 36px -22px rgb(20 30 60 / 0.22);
-  --shadow-btn: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(17 17 17 / 0.3), 0 8px 18px -8px rgb(17 17 17 / 0.55);
-  --shadow-soft: 0 0 0 1px rgb(17 17 17 / 0.07), 0 1px 2px rgb(17 17 17 / 0.05);
-  /* Pillars: coding, aptitude, CS, projects, learning. */
-  --chart-1: #e5532d;
-  --chart-2: #2f8a68;
-  --chart-3: #4a5fd6;
-  --chart-4: #d89614;
-  --chart-5: #a845a0;
-  --radius: 0.875rem;
-  --sidebar: #f7f7f6;
-  --sidebar-foreground: #111111;
-  --sidebar-primary: #111111;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #111111;
-  --sidebar-border: #ececec;
-  --sidebar-ring: #111111;
-}
-
-.dark {
-  --background: #0c0c0d;
-  --foreground: #f2f2f2;
-  --card: #151516;
-  --card-foreground: #f2f2f2;
-  --popover: #151516;
-  --popover-foreground: #f2f2f2;
-  --primary: #f2f2f2;
-  --primary-foreground: #111111;
-  --secondary: #1e1e20;
-  --secondary-foreground: #f2f2f2;
-  --muted: #1e1e20;
-  --muted-foreground: #9b9b9f;
-  --accent: #1e1e20;
-  --accent-foreground: #f2f2f2;
-  --destructive: #f26b5f;
-  --border: #252527;
-  --input: #2e2e31;
-  --ring: #f2f2f2;
-  --ink: #3a3a3d;
-  --ink-shadow: rgb(0 0 0 / 0.3);
-  --brand: #f26b45;
-  --brand-text: #fb8c5f;
-  --success: #4cc787;
-  --warning: #e8b23a;
-  --glow: #16202a;
-  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.07), 0 16px 36px -22px rgb(0 0 0 / 0.8);
-  --shadow-btn: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 18px -8px rgb(0 0 0 / 0.7);
-  --shadow-soft: 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.3);
-  --chart-1: #ff7a52;
-  --chart-2: #4fbf93;
-  --chart-3: #8b9bff;
-  --chart-4: #f0bb45;
-  --chart-5: #d47ccc;
-  --sidebar: #111112;
-  --sidebar-foreground: #f2f2f2;
-  --sidebar-primary: #f2f2f2;
-  --sidebar-primary-foreground: #111111;
-  --sidebar-accent: #1e1e20;
-  --sidebar-accent-foreground: #f2f2f2;
-  --sidebar-border: #232325;
-  --sidebar-ring: #f2f2f2;
-}
 
 @theme inline {
-  --font-sans: var(--font-schibsted);
-  --font-mono: var(--font-plex-mono);
-  --font-display: var(--font-schibsted);
-  --font-heading: var(--font-schibsted);
-  --color-brand: var(--brand);
-  --color-brand-text: var(--brand-text);
-  --color-ink: var(--ink);
-  --color-ink-shadow: var(--ink-shadow);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
+@theme {
+  --color-ink: #09090b;
+  --color-surface: #111216;
+  --animate-shimmer: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
   }
-  body {
-    @apply bg-background text-foreground;
-    /* Soft glow at the top of the page. */
-    background-image: radial-gradient(1100px 420px at 50% -120px, var(--glow), transparent 70%);
-    background-repeat: no-repeat;
+  to {
+    background-position: -200% 0;
   }
-  html {
-    scroll-padding-top: 24px;
-    scroll-behavior: smooth;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: #f4f4f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(255 255 255 / 0.16);
+}
+
+/* Minimal hairline card */
+@utility card {
+  background: rgb(255 255 255 / 0.025);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+@utility card-hover {
+  &:hover {
+    background: rgb(255 255 255 / 0.038);
+    border-color: rgb(255 255 255 / 0.12);
+  }
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03));
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.03);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #f4f4f5;
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+  &::placeholder {
+    color: rgb(255 255 255 / 0.28);
+  }
+  &:focus {
+    border-color: rgb(255 255 255 / 0.26);
+    background: rgb(255 255 255 / 0.045);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-/* Raised white surface with a hairline ring. */
-@utility brut {
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
-}
-@utility brut-sm {
-  box-shadow: var(--shadow-soft);
-}
-/* Small lift on hover, settle on press. */
-@utility brut-press {
-  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s, background-color 0.15s;
-  &:hover:not(:disabled) {
-    transform: translateY(-1px);
-  }
-  &:active:not(:disabled) {
-    transform: translateY(0) scale(0.98);
-  }
-}
-/* Headings and big numbers: same family, heavier and tighter. */
-@utility display {
-  font-family: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-}
-/* Small label above a value or section. */
-@utility eyebrow {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-
-/* Tick the mascot. */
-@keyframes tick-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-@keyframes tick-wave {
-  0%, 100% { transform: rotate(0deg); }
-  20% { transform: rotate(-18deg); }
-  40% { transform: rotate(10deg); }
-  60% { transform: rotate(-14deg); }
-  80% { transform: rotate(6deg); }
-}
-@keyframes tick-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.1); }
-}
-@keyframes tick-pop {
-  from { opacity: 0; transform: translateY(6px) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-.tick-bob { animation: tick-bob 2.8s ease-in-out infinite; }
-.tick-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: tick-wave 1.2s ease-in-out 1; }
-.tick-blink { transform-box: fill-box; transform-origin: center; animation: tick-blink 4.5s infinite; }
-.tick-pop { transform-origin: bottom right; animation: tick-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
-@media (prefers-reduced-motion: reduce) {
-  .tick-bob, .tick-wave, .tick-blink, .tick-pop { animation: none; }
 }
