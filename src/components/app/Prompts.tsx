@@ -10,6 +10,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PROJECT_NAMES, type ProjectName } from "@/lib/config";
+import { aptitudeStatus } from "@/lib/aptitude/plan";
 import { sprintToday } from "@/lib/dsa";
 import { buildPrompt, PROMPT_TABS, type PromptId } from "@/lib/prompts";
 import type { PromptInputs } from "@/lib/types";
@@ -42,6 +43,7 @@ export function Prompts({ now }: { now: Date }) {
   const [copied, setCopied] = useState<"" | "ok" | "select">("");
   const pre = useRef<HTMLPreElement>(null);
   const text = buildPrompt(tab, data, now);
+  const exercise = aptitudeStatus(data.aptitude, now).today?.items.find((x) => !data.aptitude.done[x.key]);
 
   async function copy() {
     try {
@@ -87,6 +89,13 @@ export function Prompts({ now }: { now: Date }) {
               </p>
             )}
             {tab === "dsa" && <FromSprint now={now} />}
+            {tab === "apt" && exercise && (
+              <Button variant="outline" size="sm" className="w-fit" onClick={() =>
+                setInput("aptTopic", exercise.lesson ? `${exercise.topic} · ${exercise.title}` : exercise.topic)
+              }>
+                Use today&apos;s pattern
+              </Button>
+            )}
             {tab === "cs" && (
               <p className="text-sm text-muted-foreground">
                 Subject: <span className="font-medium text-foreground">{data.subject}</span> (change it in Pillars).

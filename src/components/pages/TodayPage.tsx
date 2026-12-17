@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { aptitudeStatus, completed, sessions } from "@/lib/aptitude/plan";
 import { daysBetween, dayKey, deadline, longDate } from "@/lib/dates";
 import { perDayOn, sprintToday } from "@/lib/dsa";
 import { nextMilestone, pillars, round1, streak } from "@/lib/pace";
@@ -99,17 +100,7 @@ function Checklist({ now }: { now: Date }) {
           )}
         </Block>
 
-        <Block color={PILLAR_COLOR.apt} title="Aptitude" meta={log?.a ? `${log.a} done today` : "One topic or a timed mock"}>
-          <Counter
-            label="aptitude"
-            value={log?.a ?? 0}
-            onMinus={() => bump("apt", -1)}
-            onPlus={() => {
-              bump("apt", 1);
-              toast.success("Aptitude logged");
-            }}
-          />
-        </Block>
+        <AptitudeBlock now={now} />
 
         <Block color={PILLAR_COLOR.cs} title="CS fundamentals" meta={log?.s ? `${log.s} done today` : `One ${data.subject} topic`}>
           <Counter
@@ -149,6 +140,48 @@ function Checklist({ now }: { now: Date }) {
         </Block>
       </CardContent>
     </Card>
+  );
+}
+
+function AptitudeBlock({ now }: { now: Date }) {
+  const { aptitude, log } = usePrep((s) => s.data);
+  const bump = usePrep((s) => s.bump);
+  const st = aptitudeStatus(aptitude, now);
+  const session = sessions[st.focus - 1];
+  const remaining = session.items.filter((item) => !aptitude.done[item.key]);
+  const done = st.done === st.total;
+  const meta = done ? "Plan complete" : st.day < 1 ? `Starts in ${1 - st.day} days` : `Day ${session.day} · 60 min`;
+  return (
+    <Block color={PILLAR_COLOR.apt} title="Aptitude" meta={meta}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-44 flex-1 text-sm">
+          <p className="font-medium">{done ? "Revisit saved questions" : session.title}</p>
+          {!done && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              {completed(session.items, aptitude)}/{session.items.length} done
+              {remaining.length > 0 && ` · Next up: ${remaining[0].title}`}
+            </p>
+          )}
+        </div>
+        <Button variant="outline" render={<Link href="/aptitude" />} nativeButton={false}>
+          {aptitude.start ? "Open roadmap" : "Explore roadmap"} <ArrowRight />
+        </Button>
+      </div>
+      {st.overdue > 0 && <Link href={`/aptitude?day=${st.catchUp}`} className="text-sm text-destructive hover:underline">
+        {st.overdue} overdue · Catch up from day {st.catchUp}
+      </Link>}
+      {!aptitude.start && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs text-muted-foreground">Or log a topic or mock manually</span>
+          <Counter
+            label="aptitude"
+            value={log[dayKey(now)]?.a ?? 0}
+            onMinus={() => bump("apt", -1)}
+            onPlus={() => bump("apt", 1)}
+          />
+        </div>
+      )}
+    </Block>
   );
 }
 

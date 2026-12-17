@@ -1,7 +1,7 @@
 import type { CounterId, ProjectName, Subject } from "./config";
 
-/** What got done on one day. Keys: c coding, a aptitude, s CS, p project, l learning tasks. */
-export type DayLog = { c: number; a: number; s: number; p: number; l?: number; note: string };
+/** What got done on one day. Keys: c coding, a manual aptitude, r roadmap exercises, s CS, p project, l learning tasks. */
+export type DayLog = { c: number; a: number; r?: number; s: number; p: number; l?: number; note: string };
 
 export type PromptInputs = {
   dsaTopic: string;
@@ -35,6 +35,13 @@ export type LearnState = {
   done: Record<string, string>;
 };
 
+export type AptitudeState = {
+  /** The first tick starts the schedule today unless a date was chosen. */
+  start: string | null;
+  done: Record<string, string>;
+  saved: Record<string, boolean>;
+};
+
 export type PrepData = {
   version: 1;
   sample: boolean;
@@ -49,6 +56,7 @@ export type PrepData = {
   inputs: PromptInputs;
   log: Record<string, DayLog>;
   dsa: DsaState;
+  aptitude: AptitudeState;
   learn: LearnState;
   /** ms timestamp of the last edit; the newer copy wins when syncing devices. */
   updatedAt?: number;

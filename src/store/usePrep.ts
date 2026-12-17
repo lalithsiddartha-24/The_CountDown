@@ -13,7 +13,7 @@ import {
 import { addDays, dayKey } from "@/lib/dates";
 import { sprintById, sprintProblems } from "@/lib/dsa";
 import { type TrackId, trackOf } from "@/lib/learn";
-import type { DayLog, DsaState, LearnState, PrepData, PromptInputs } from "@/lib/types";
+import type { AptitudeState, DayLog, DsaState, LearnState, PrepData, PromptInputs } from "@/lib/types";
 
 const emptyDay = (): DayLog => ({ c: 0, a: 0, s: 0, p: 0, note: "" });
 const emptyProjects = () =>
@@ -22,10 +22,12 @@ const emptyProjects = () =>
   ) as Record<ProjectName, boolean[]>;
 
 const emptyDsa = (): DsaState => ({ sprint: 1, start: null, done: {} });
+const emptyAptitude = (): AptitudeState => ({ start: null, done: {}, saved: {} });
 const emptyLearn = (): LearnState => ({ track: "roadmap", roadStart: null, start: null, done: {} });
 
 /** Fill in fields that older saved copies (this device or the cloud) don't have. */
 export function normalize(d: PrepData): PrepData {
+  d.aptitude ??= emptyAptitude();
   if (!d.dsa) d.dsa = emptyDsa();
   d.dsa.done ??= {};
   if (!d.learn) d.learn = emptyLearn();
@@ -83,6 +85,7 @@ export function sampleData(now = new Date()): PrepData {
     today: { free: "5 PM–11 PM", breaks: "dinner 8–9 PM", special: "nothing" },
     inputs: defaultInputs,
     log,
+    aptitude: emptyAptitude(),
     dsa: { sprint: 1, start: dayKey(addDays(now, -4)), done: dsaDone },
     // Roadmap started 2 days ago, first day done.
     learn: {
@@ -125,6 +128,9 @@ type State = {
   startSprint: (day: string) => void;
   /** Tick a learning task on/off; ticking logs it for today. */
   toggleLearnTask: (key: string) => void;
+  startAptitude: (day: string) => void;
+  toggleExercise: (key: string) => void;
+  toggleSaved: (key: string) => void;
   /** Set the first day of the active learning plan ("yyyy-mm-dd"); can be in the future. */
   startLearning: (day: string) => void;
   /** Choose which learning plan to follow. Ticks and dates in both are kept. */
@@ -195,6 +201,29 @@ export const usePrep = create<State>()(
             d.counts.coding = Object.keys(d.dsa.done).length;
           }),
         startSprint: (day) => change((d) => void (d.dsa.start = day)),
+        startAptitude: (day) => change((d) => void (d.aptitude.start = day)),
+        toggleExercise: (key) =>
+          change((d) => {
+            const { aptitude } = d;
+            const previous = aptitude.done[key];
+            if (previous) {
+              delete aptitude.done[key];
+              // A correction belongs to the day the exercise was originally logged.
+              const e = d.log[previous];
+              if (e?.r) e.r--;
+            } else {
+              const date = dayKey(new Date());
+              aptitude.start ??= date;
+              aptitude.done[key] = date;
+              const e = today(d);
+              e.r = (e.r ?? 0) + 1;
+            }
+          }),
+        toggleSaved: (key) =>
+          change((d) => {
+            if (d.aptitude.saved[key]) delete d.aptitude.saved[key];
+            else d.aptitude.saved[key] = true;
+          }),
         toggleLearnTask: (key) =>
           change((d) => {
             const t = dayKey(new Date());
@@ -232,9 +261,9 @@ export const usePrep = create<State>()(
     },
     {
       name: "placement-prep",
-      version: 5,
+      version: 6,
       // v1 copies have no DSA sprint; v2 copies have no learning plan and the old projects; v3 copies have no roadmap;
-      // v4 copies have the three projects from before the roadmap.
+      // v4 copies have the previous projects. v5 copies only have the manual aptitude counter.
       migrate: (persisted) => {
         const s = persisted as { data?: PrepData };
         if (s?.data) normalize(s.data);

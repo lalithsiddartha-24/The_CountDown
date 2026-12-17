@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, Code2, FolderKanban, GraduationCap, MessageSquareText, Sun } from "lucide-react";
+import { BarChart3, Calculator, Code2, FolderKanban, GraduationCap, MessageSquareText, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from "react";
@@ -18,6 +18,7 @@ import { PaceBar } from "../app/PaceBar";
 export const NAV = [
   { href: "/", label: "Today", Icon: Sun },
   { href: "/dsa", label: "DSA", Icon: Code2 },
+  { href: "/aptitude", label: "Aptitude", Icon: Calculator },
   { href: "/learn", label: "Learn", Icon: GraduationCap },
   { href: "/progress", label: "Progress", Icon: BarChart3 },
   { href: "/projects", label: "Projects", Icon: FolderKanban },
@@ -33,6 +34,7 @@ export const useNow = () => useContext(NowContext);
  * only in the browser; the server sends a skeleton.
  */
 export function AppShell({ children }: { children: ReactNode }) {
+  const path = usePathname();
   const today = useSyncExternalStore(subscribeClock, () => dayKey(new Date()), () => null);
   const hydrated = useSyncExternalStore(subscribeHydration, () => usePrep.persist.hasHydrated(), () => false);
 
@@ -56,7 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </main>
         </div>
         <MobileTabs />
-        <Mascot now={now} />
+        {path !== "/aptitude" && <Mascot now={now} />}
       </div>
     </NowContext.Provider>
   );
@@ -84,7 +86,7 @@ function Sidebar({ now }: { now: Date }) {
   const left = Math.max(0, daysBetween(now, deadline()));
 
   return (
-    <aside className="sticky top-0 hidden h-screen flex-col gap-8 border-r bg-sidebar px-4 py-6 lg:flex">
+    <aside className="sticky top-0 hidden h-screen flex-col gap-8 overflow-y-auto border-r bg-sidebar px-4 py-6 lg:flex">
       <Brand />
       <nav className="flex flex-col gap-1" aria-label="Pages">
         {NAV.map(({ href, label, Icon }) => (
@@ -143,7 +145,7 @@ function MobileTabs() {
   return (
     <nav
       aria-label="Pages"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t bg-background/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-7 border-t bg-background/90 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       {NAV.map(({ href, label, Icon }) => (
         <Link

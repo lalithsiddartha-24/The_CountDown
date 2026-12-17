@@ -1,5 +1,4 @@
 import {
-  COUNTERS,
   PROJECT_NAMES,
   PROJECT_TOTAL,
   PROJECTS,
@@ -7,6 +6,7 @@ import {
   type ProjectName,
   TOTALS,
 } from "./config";
+import { aptitudeStatus, sessions } from "./aptitude/plan";
 import { daysBetween, deadline, parseKey } from "./dates";
 import { sprintStatus } from "./dsa";
 import { learnStatus } from "./learn";
@@ -90,6 +90,21 @@ export function pillars(d: PrepData, now: Date): Pillar[] {
     behind: st.done - st.expected < -1,
   };
 
+  // Keep old manual totals until the learner chooses the roadmap.
+  const apt = aptitudeStatus(d.aptitude, now);
+  const aptDaysLeft = Math.max(1, sessions.length - Math.max(1, apt.day) + 1);
+  const aptitude: Pillar = d.aptitude.start ? {
+    id: "apt",
+    name: "Aptitude",
+    unit: "exercises",
+    done: apt.done,
+    total: apt.total,
+    expected: apt.expected,
+    gap: apt.done - apt.expected,
+    perWeek: (apt.total - apt.done) / (aptDaysLeft / 7),
+    behind: apt.done < apt.expected,
+  } : make("apt", "Aptitude", "topics or mocks", d.counts.apt, TOTALS.apt);
+
   // Learning follows the active plan; before its first day nothing is expected.
   const ls = learnStatus(d.learn, now);
   const learnDaysLeft = ls.started ? Math.max(1, ls.track.length - Math.max(1, ls.day) + 1) : ls.track.length;
@@ -107,13 +122,14 @@ export function pillars(d: PrepData, now: Date): Pillar[] {
 
   return [
     coding,
-    ...COUNTERS.filter((c) => c.id !== "coding").map((c) => make(c.id, c.name, c.unit, d.counts[c.id], TOTALS[c.id])),
+    aptitude,
+    make("cs", "CS fundamentals", "topics", d.counts.cs, TOTALS.cs),
     learn,
     make("proj", "Projects", "milestones", milestonesDone(d), PROJECT_TOTAL),
   ];
 }
 
-export const activity = (e?: DayLog) => (e ? e.c + e.a + e.s + e.p + (e.l ?? 0) : 0);
+export const activity = (e?: DayLog) => (e ? e.c + e.a + (e.r ?? 0) + e.s + e.p + (e.l ?? 0) : 0);
 
 /** Consecutive days with logged work, ending today (or yesterday if today is empty). */
 export function streak(log: Record<string, DayLog>, now: Date, key: (d: Date) => string) {

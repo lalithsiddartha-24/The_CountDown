@@ -18,7 +18,11 @@ import { PaceBar } from "./PaceBar";
 
 const LOG_KEY = { coding: "c", apt: "a", cs: "s", learn: "l" } as const;
 /** Pillars ticked off on their own page rather than with + / −. */
-const PLAN_LINK = { coding: { href: "/dsa", label: "Checklist", note: "Sprint checklist" }, learn: { href: "/learn", label: "Plan", note: "Day-by-day plan" } } as const;
+const PLAN_LINK = {
+  coding: { href: "/dsa", label: "Checklist", note: "Sprint checklist" },
+  apt: { href: "/aptitude", label: "Roadmap", note: "Exercises" },
+  learn: { href: "/learn", label: "Plan", note: "Day-by-day plan" },
+} as const;
 type RowId = CounterId | "learn";
 
 export function PillarsSection({ now }: { now: Date }) {
@@ -27,7 +31,7 @@ export function PillarsSection({ now }: { now: Date }) {
         <CardHeader className="border-b">
           <CardTitle>Pillars</CardTitle>
           <CardDescription>
-            Coding and Learning come from their checklists. For the others, + logs one item for today and clicking a number corrects it without logging. The tick marks today&apos;s pace.
+            Open a plan to update its checklist. For manual totals, + logs one item today. Click a number to correct it. The tick marks today&apos;s pace.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
@@ -54,8 +58,10 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
   const data = usePrep((s) => s.data);
   const { bump, setSubject } = usePrep.getState();
   const p = pillars(data, now).find((x) => x.id === id)!;
-  const today = data.log[dayKey(now)]?.[LOG_KEY[id]] ?? 0;
-  const plan = id === "coding" || id === "learn" ? PLAN_LINK[id] : null;
+  const roadmap = id === "apt" && data.aptitude.start;
+  const today = data.log[dayKey(now)]?.[roadmap ? "r" : LOG_KEY[id]] ?? 0;
+  const manual = id === "cs" || (id === "apt" && !roadmap);
+  const plan = manual ? null : PLAN_LINK[id];
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem]">
@@ -68,6 +74,7 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
           {today ? `+${today} today` : "Nothing logged today"}
           {id === "cs" && ` · ${data.subject}`}
           {plan && ` · ${plan.note}`}
+          {id === "apt" && !plan && <Link href="/aptitude" className="block underline">Start roadmap</Link>}
         </div>
       </div>
 
@@ -92,7 +99,7 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
       </div>
 
       <div className="hidden text-right lg:block">
-        {id === "coding" || id === "learn" ? (
+        {!manual ? (
           <span className="text-sm font-medium">{p.done}</span>
         ) : (
           <CountInput key={p.done} id={id} value={p.done} />
@@ -110,7 +117,7 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
         <span className="mr-1 text-sm lg:hidden">
           {p.done}/{p.total}
         </span>
-        {id === "coding" || id === "learn" ? (
+        {!manual ? (
           // Ticked off item by item on its own page.
           <Button variant="outline" size="sm" render={<Link href={PLAN_LINK[id].href} />} nativeButton={false}>
             {PLAN_LINK[id].label} <ArrowRight />

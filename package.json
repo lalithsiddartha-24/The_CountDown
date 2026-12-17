@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:aptitude": "tsc --strict --target es2022 --module commonjs --skipLibCheck --outDir build tests/aptitude.test.ts && node --test build/tests/aptitude.test.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

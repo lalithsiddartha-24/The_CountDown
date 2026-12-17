@@ -1,5 +1,6 @@
 import { daysBetween, deadline, longDate } from "./dates";
 import { PROJECT_INFO, PROJECTS, type ProjectName } from "./config";
+import { aptitudeStatus } from "./aptitude/plan";
 import { sprintToday } from "./dsa";
 import { dayLabel, learnStatus } from "./learn";
 import { nextMilestone, pillars, projectStep } from "./pace";
@@ -36,6 +37,10 @@ export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
     ...sp.overdue.slice(0, 2).map((x) => `${lc(x)} [catch-up]`),
   ];
 
+  const session = aptitudeStatus(d.aptitude, now).today;
+  const aptitudeLine = d.aptitude.start && session
+    ? `Day ${session.day} · ${session.title}, 60 minutes. Remaining: ${session.items.filter((x) => !d.aptitude.done[x.key]).map((x) => x.title).join(", ") || "none"}`
+    : "";
   const ls = learnStatus(d.learn, now);
   const learnLine = !ls.started
     ? "not started yet"
@@ -55,7 +60,7 @@ Today is ${longDate(now)}. Days left: ${daysLeft}.
 <my_progress>
 Coding: ${coding.done}/${coding.total} problems, ${sprintLine} (plan says ~${Math.round(coding.expected)} by now)
 Today's DSA from my plan: ${todayDsa.length ? todayDsa.join("; ") : "nothing pending"}
-Aptitude: ${apt.done}/${apt.total} topics or mocks (pace says ~${Math.round(apt.expected)})
+Aptitude: ${apt.done}/${apt.total} ${apt.unit} (pace says ~${Math.round(apt.expected)}) ${aptitudeLine}
 CS fundamentals: ${cs.done}/${cs.total} topics (pace says ~${Math.round(cs.expected)}), current subject: ${d.subject}
 AI learning, ${ls.track.name} (${ls.track.path}): ${learn.done}/${learn.total} tasks, ${learnLine}
 Projects: ${proj.done}/${proj.total} milestones, current milestone: ${next ? `${next.name}, step ${next.index + 1} (${next.title})` : "all milestones done"}
