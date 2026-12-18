@@ -85,8 +85,8 @@ export function AptitudePage() {
               </div>
             </div>
             <div>
-              <p className="eyebrow mb-1 text-chart-2">{mixed ? "10 questions" : bookmarks ? "Revision" : topic ? "Topic practice" : session.section}</p>
-              <h2 className="display text-2xl leading-tight [overflow-wrap:anywhere]">{mixed ? "Mixed practice" : bookmarks ? "Saved questions" : topic?.name ?? session.title}</h2>
+              <p className="eyebrow mb-1 text-muted-foreground">{mixed ? "10 questions" : bookmarks ? "Revision" : topic ? "Topic practice" : session.section}</p>
+              <h2 className="display text-xl leading-tight [overflow-wrap:anywhere]">{mixed ? "Mixed practice" : bookmarks ? "Saved questions" : topic?.name ?? session.title}</h2>
               {mixed && <p className="mt-2 text-sm text-muted-foreground">A random set from the syllabus. Completed questions also count towards their original study day.</p>}
               {scheduled && (
                 <p className="mt-2 text-sm text-muted-foreground">
@@ -139,10 +139,10 @@ function PlanSummary() {
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <div className="min-w-44 flex-1">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-1">
-              <span className="inline-flex items-center gap-2 font-semibold"><Clock3 className="size-4 text-chart-2" />{sessions.length} days</span>
+              <span className="inline-flex items-center gap-2 font-semibold"><Clock3 className="size-4 text-muted-foreground" />{sessions.length} days</span>
               <span className="text-xs text-muted-foreground">{complete} complete · {st.done}/{st.total} exercises</span>
             </div>
-            <PaceBar value={st.done / st.total} color="var(--chart-2)" />
+            <PaceBar value={st.done / st.total} color="var(--primary)" />
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <div>
@@ -161,7 +161,7 @@ function PlanSummary() {
             setEditing(false);
           }}>
             <label className="flex items-center gap-2">Day 1
-              <input type="date" name="start" defaultValue={dayKey(st.start)} required min="2000-01-01" max="2099-12-31" className="rounded-lg border bg-card px-2 py-1.5 dark:scheme-dark" />
+              <input type="date" name="start" defaultValue={dayKey(st.start)} required min="2000-01-01" max="2099-12-31" className="rounded-lg border bg-card px-2 py-1.5" />
             </label>
             <Button size="sm" type="submit">Save date</Button>
             <span className="text-xs text-muted-foreground">Changing dates keeps completed work.</span>

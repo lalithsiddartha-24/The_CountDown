@@ -88,7 +88,7 @@ export function AptitudeSyllabus({ current, savedCount, navigate }: {
                     }}
                   >
                     <span>
-                      <span className={cn("block font-semibold", active && "text-chart-2")}>{name}</span>
+                      <span className={cn("block font-semibold", active && "text-primary")}>{name}</span>
                       <span className="text-xs text-muted-foreground">{range(items)} · {completed(items, state)}/{items.length} patterns</span>
                     </span>
                     <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground", open && "rotate-180")} />
@@ -100,12 +100,12 @@ export function AptitudeSyllabus({ current, savedCount, navigate }: {
                         return (
                           <li key={topic.id}>
                             <button
-                              className={cn("w-full cursor-pointer rounded-xl px-3 py-2 text-left hover:bg-muted", current === topic.id && "bg-chart-2/10")}
+                              className={cn("w-full cursor-pointer rounded-xl px-3 py-2 text-left hover:bg-muted", current === topic.id && "bg-accent ring-1 ring-inset ring-primary/35")}
                               aria-current={current === topic.id ? "step" : undefined}
                               onClick={() => select(`?topic=${topic.id}` + (hit ? `&pattern=${encodeURIComponent(hit.key)}` : ""))}
                             >
                               <span className="block">{topic.name}</span>
-                              {hit && <span className="block text-xs text-chart-2">{hit.title}</span>}
+                              {hit && <span className="block text-xs text-primary">{hit.title}</span>}
                               <span className="text-xs text-muted-foreground">{range(topic.items)} · {completed(topic.items, state)}/{topic.items.length}</span>
                             </button>
                           </li>

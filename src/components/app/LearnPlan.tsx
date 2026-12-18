@@ -12,7 +12,6 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { dayKey, longDate, parseKey, shortDate } from "@/lib/dates";
 import { COSTS, dayItems, dayLabel, type LearnBlock, type LearnDay, type LearnItem, learnDate, learnStatus, minsOf, startOf, suggestedStart, TRACK_IDS, TRACKS, type TrackId, trackOf } from "@/lib/learn";
 import { round1 } from "@/lib/pace";
-import { PILLAR_COLOR } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { PaceBar } from "./PaceBar";
@@ -54,9 +53,9 @@ export function LearnHeader({ now }: { now: Date }) {
       <Card>
         <CardContent className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="display text-4xl">
+            <p className="text-xl font-semibold">
               {road ? `${st.track.blocks.length} weeks` : `${st.track.length} days`}{" "}
-              <span className="text-brand-text">· {road ? `${st.total} tasks` : `${st.track.blocks.length} blocks`}</span>
+              <span className="text-muted-foreground">· {road ? `${st.total} tasks` : `${st.track.blocks.length} blocks`}</span>
             </p>
             <p className="mt-1 max-w-xl text-sm text-muted-foreground">
               {road
@@ -113,7 +112,7 @@ export function LearnHeader({ now }: { now: Date }) {
                   ? "On track"
                   : `${-gap} ${-gap === 1 ? "task" : "tasks"} behind`}
           </Badge>
-          <PaceBar value={st.done / st.total} pace={st.expected / st.total} color={PILLAR_COLOR.learn} />
+          <PaceBar value={st.done / st.total} pace={st.expected / st.total} color="var(--primary)" />
           <p className="mt-2 text-xs text-muted-foreground">
             {waiting
               ? "You can read ahead any time: ticking a task early counts."
@@ -129,7 +128,7 @@ function Stat({ label, value, suffix }: { label: string; value: string; suffix?:
   return (
     <div>
       <div className="eyebrow text-muted-foreground">{label}</div>
-      <div className="display mt-1 text-[1.65rem] whitespace-nowrap sm:text-4xl">
+      <div className="mt-1 font-mono text-xl font-medium tracking-tight sm:text-2xl">
         {value}
         {suffix && <span className="ml-1 text-base text-muted-foreground sm:text-xl">{suffix}</span>}
       </div>
@@ -218,7 +217,7 @@ export function TaskRow({ item, big, showDay }: { item: LearnItem; big?: boolean
         }}
         className={cn(
           "mt-0.5 grid flex-none place-items-center rounded-[6px] border border-ink shadow-xs transition-colors",
-          big ? "size-6" : "size-4.5",
+          big ? "size-6" : "size-5",
           done ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
         )}
       >
@@ -281,18 +280,18 @@ export function LearnPlanCard({ now }: { now: Date }) {
                   doneN === items.length ? "bg-success/10" : "bg-card hover:bg-muted/60",
                 )}
               >
-                <span className="eyebrow w-6 opacity-60">{String(bi + 1).padStart(2, "0")}</span>
+                <span className="w-6 font-mono text-xs text-muted-foreground">{String(bi + 1).padStart(2, "0")}</span>
                 <span className="flex-1 font-semibold">{b.name}</span>
-                <span className="eyebrow hidden opacity-70 sm:inline">
+                <span className="eyebrow hidden text-muted-foreground sm:inline">
                   {[!road && `Day ${b.days[0].day}–${b.days.at(-1)!.day}`, first && last && `${shortDate(first)} – ${shortDate(last)}`].filter(Boolean).join(" · ")}
                 </span>
-                <span className="eyebrow w-12 text-right">
+                <span className="w-12 text-right font-mono text-xs">
                   {doneN}/{items.length}
                 </span>
                 <ChevronDown className={cn("size-4 transition-transform", isOpen && "rotate-180")} />
               </button>
               {isOpen && (
-                <ul className="divide-y border-t bg-card">
+                <ul className="enter-content divide-y border-t bg-card">
                   {b.days.map((d) => {
                     const its = dayItems(d);
                     const n = its.filter((x) => learn.done[x.key]).length;
@@ -301,7 +300,7 @@ export function LearnPlanCard({ now }: { now: Date }) {
                     const late = st.started && d.day < st.day && n < its.length;
                     const shown = openDay === d.day;
                     return (
-                      <li key={d.day} className={cn(isToday && "bg-primary/10")}>
+                      <li key={d.day} className={cn(isToday && "bg-accent border-l-2 border-primary")}>
                         <button
                           type="button"
                           aria-expanded={shown}
@@ -309,10 +308,10 @@ export function LearnPlanCard({ now }: { now: Date }) {
                           className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-muted/60"
                         >
                           <span className="eyebrow w-14 flex-none text-muted-foreground">{dayLabel(d).split(" · ").at(-1)}</span>
-                          <span className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium">
-                            {d.build && <Hammer className="size-3.5 flex-none text-brand-text" aria-label="Mini-build" />}
-                            <span className="line-clamp-2 sm:truncate">{d.topic}</span>
-                            {isToday && <span className="eyebrow rounded-full bg-foreground px-2 text-background">Today</span>}
+                          <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-sm font-medium">
+                            {d.build && <Hammer className="size-3.5 flex-none text-muted-foreground" aria-label="Mini-build" />}
+                            <span className="[overflow-wrap:anywhere]">{d.topic}</span>
+                            {isToday && <span className="eyebrow font-medium text-primary">Today</span>}
                             {late && <span className="eyebrow text-destructive">Overdue</span>}
                           </span>
                           <span className="eyebrow hidden text-muted-foreground sm:inline">
@@ -323,7 +322,7 @@ export function LearnPlanCard({ now }: { now: Date }) {
                           </span>
                         </button>
                         {shown && (
-                          <div className="px-3 pb-4">
+                          <div className="enter-content px-3 pb-4">
                             <DayBody day={d} />
                           </div>
                         )}

@@ -59,14 +59,14 @@ export function LoginForm() {
   }
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-6">
+    <div className="flex w-full min-w-0 max-w-sm flex-col gap-6">
       <div className="flex items-center gap-2.5 self-center">
         <Brand href="/welcome" />
       </div>
 
       <Card>
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl">{phase === "sent" ? "Check your email" : "Sign in"}</CardTitle>
+          <CardTitle className="text-xl">{phase === "sent" ? "Check your email" : "Sign in"}</CardTitle>
           <CardDescription>
             {phase === "sent" ? (
               <>
@@ -145,7 +145,7 @@ function SetupNote() {
       <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
         <li>Create a project at supabase.com.</li>
         <li>
-          Run <code className="text-foreground">supabase/migrations/001_prep_state.sql</code> in its SQL Editor.
+          Run <code className="text-foreground [overflow-wrap:anywhere]">supabase/migrations/001_prep_state.sql</code> in its SQL Editor.
         </li>
         <li>
           Put the project URL and publishable key in <code className="text-foreground">.env.local</code>.

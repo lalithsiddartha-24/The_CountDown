@@ -46,7 +46,7 @@ Previous manual CS totals stay separate because they do not identify individual 
 ## Stack
 
 - Next.js 16 (App Router) + React 19 + TypeScript
-- Tailwind CSS v4 (theme tokens in `src/app/globals.css`, light and dark)
+- Tailwind CSS v4 (dark-only theme tokens in `src/app/globals.css`)
 - Zustand with `persist` (saves to localStorage) + one-step-at-a-time undo
 - Motion for the progress-bar animation, Lucide for icons
 

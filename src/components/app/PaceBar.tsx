@@ -17,7 +17,7 @@ export function PaceBar({
   const v = Math.min(1, Math.max(0, value)) * 100;
   const p = pace === undefined ? undefined : Math.min(1, Math.max(0, pace)) * 100;
   return (
-    <div className={cn("relative h-2 w-full rounded-full bg-muted", className)}>
+    <div className={cn("relative h-1.5 w-full rounded-full bg-border", className)}>
       <div className="h-full rounded-full transition-[width] duration-200" style={{ width: `${v}%`, background: color }} />
       {p !== undefined && (
         <div

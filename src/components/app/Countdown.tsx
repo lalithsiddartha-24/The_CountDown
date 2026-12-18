@@ -28,11 +28,11 @@ export function Countdown({ timeline }: { timeline?: { start: string; now: Date 
   return (
     <section className="countdown" aria-label="Placement countdown">
       <div>
-        <p className="mb-2 text-sm font-medium">Campus placements <span className="mx-1 text-muted-foreground">·</span> <span className="text-muted-foreground">{target}</span></p>
+        <p className="mb-3 flex flex-wrap items-center justify-between gap-1 text-sm font-medium">Campus placements <span className="text-xs text-muted-foreground">{target}</span></p>
         <div role="timer" aria-live="off" className="clock">
           {units.map((unit, i) => (
             <div key={unit}>
-              <span className="font-mono font-medium">{values ? String(values[i]).padStart(2, "0") : "––"}</span>
+              <span key={values?.[i]} className="font-mono font-medium">{values ? String(values[i]).padStart(2, "0") : "––"}</span>
               <span className="text-xs text-muted-foreground">{unit.toLowerCase()}</span>
             </div>
           ))}

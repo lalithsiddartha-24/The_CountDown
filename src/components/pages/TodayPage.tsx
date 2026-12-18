@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  ArrowUpRight, CalendarDays, Check, ChevronDown, CircleDashed, CircleCheck, CodeXml,
+  ArrowUpRight, ChartNoAxesColumn, CalendarDays, Check, ChevronDown, CircleDashed, CircleCheck, CodeXml,
   Calculator, Flame, FolderKanban, GraduationCap, Layers, Minus, NotebookPen, Plus, Undo2,
 } from "lucide-react";
 import Link from "next/link";
@@ -120,8 +120,9 @@ export function TodayPage() {
   const run = streak(data.log, now, dayKey);
   const metrics = [
     { label: "Completed", value: activity(log), icon: CircleCheck, tone: "text-success" },
-    { label: "Remaining", value: remaining, icon: CircleDashed, tone: "text-primary" },
-    { label: "Day streak", value: run, icon: Flame, tone: "text-warning" },
+    { label: "Remaining", value: remaining, icon: CircleDashed, tone: "" },
+    { label: "Day streak", value: run, icon: Flame, tone: "" },
+    { label: "Overall", value: Math.round(overall(data, now).done) + "%", icon: ChartNoAxesColumn, tone: "" },
   ];
 
   return (
@@ -134,11 +135,11 @@ export function TodayPage() {
       </header>
       <Card className="gap-0 py-0">
         <Countdown timeline={{ start: data.start, now }} />
-        <dl className="grid grid-cols-3 divide-x border-t py-4" aria-label="Daily overview">
+        <dl className="grid grid-cols-4 divide-x border-t py-4" aria-label="Daily overview">
           {metrics.map(({ label, value, icon: Icon, tone }) => (
             <div key={label} className="flex flex-col items-center justify-center gap-1 sm:flex-row sm:gap-3">
-              <dt className="flex items-center gap-1.5 text-xs text-muted-foreground sm:text-sm">
-                <Icon className={cn("size-4 max-[380px]:hidden", tone)} />{label}
+              <dt className="flex items-center gap-1.5 text-[11px] text-muted-foreground min-[375px]:text-xs md:text-sm">
+                <Icon className={cn("size-4 max-sm:hidden", tone)} />{label}
               </dt>
               <dd className="font-mono text-lg font-medium">{value}</dd>
             </div>
@@ -165,12 +166,12 @@ export function TodayPage() {
                 <li key={key} className="study-item">
                   <div className="study-row">
                     <Link href={href} className="flex min-w-0 items-center gap-3 rounded-md hover:text-primary">
-                      <span className={cn("grid size-9 shrink-0 place-items-center rounded-[10px] bg-secondary", complete && "bg-success/10 text-success", row === priority && "bg-accent text-primary")}>
+                      <span className={cn("grid size-9 shrink-0 place-items-center rounded-[10px] bg-secondary", complete && "text-success")}>
                         {complete ? <CircleCheck className="check-in size-[18px]" aria-label="Done today" /> : <Icon className="size-[18px]" />}
                       </span>
                       <span className="min-w-0">
                         <span className="block font-medium">{title}</span>
-                        <span className="mt-1 block truncate text-xs text-muted-foreground" title={detail}>{detail}</span>
+                        <span className="mt-1 block text-xs leading-relaxed [overflow-wrap:anywhere] text-muted-foreground" title={detail}>{detail}</span>
                       </span>
                     </Link>
                     <div className="row-progress" title={`${total.done} of ${total.total} completed in plan`}>
@@ -266,7 +267,7 @@ function NoteCard({ now }: { now: Date }) {
             {note || edited ? message : ""}
           </span>
         </div>
-        <Textarea id="today-note" className="min-h-40 resize-y border-border bg-background/50 p-3 leading-relaxed shadow-none"
+        <Textarea id="today-note" className="min-h-40 resize-y focus-visible:border-primary border-border bg-background/50 p-3 leading-relaxed shadow-none"
           placeholder="What do you want to remember for tomorrow?" value={note} onChange={(event) => {
             setEdited(true);
             try {

@@ -35,7 +35,7 @@ export function PillarsSection({ now }: { now: Date }) {
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
-          <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem] eyebrow gap-4 px-5 pb-2 text-muted-foreground lg:grid">
+          <div className="hidden grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem] eyebrow gap-4 px-5 pb-2 text-muted-foreground xl:grid">
             <span>Pillar</span>
             <span>Progress</span>
             <span className="text-right">Done</span>
@@ -64,7 +64,7 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
   const plan = manual ? null : PLAN_LINK[id];
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem]">
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,2fr)_6rem_7rem_6rem_7.5rem]">
       <div className="min-w-0">
         <div className="flex items-center gap-2 font-medium">
           <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[id] }} />
@@ -77,27 +77,27 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
         </div>
       </div>
 
-      <div className="col-span-2 row-start-2 flex flex-col gap-2 lg:col-span-1 lg:row-start-auto">
-        <PaceBar value={p.done / p.total} pace={p.expected / p.total} color={PILLAR_COLOR[id]} />
+      <div className="col-span-2 row-start-2 flex flex-col gap-2 xl:col-span-1 xl:row-start-auto">
+        <PaceBar value={p.done / p.total} pace={p.expected / p.total} color="var(--primary)" />
       </div>
 
-      <div className="hidden text-right lg:block">
+      <div className="hidden text-right xl:block">
         {!manual ? (
-          <span className="text-sm font-medium">{p.done}</span>
+          <span className="font-mono text-sm font-medium">{p.done}</span>
         ) : (
           <CountInput key={p.done} id={id} value={p.done} />
         )}
         <span className="text-sm text-muted-foreground"> / {p.total}</span>
       </div>
 
-      <div className="hidden lg:block">
+      <div className="hidden xl:block">
         <StatusBadge gap={p.gap} behind={p.behind} />
       </div>
 
-      <div className="hidden text-right text-sm lg:block">{round1(p.perWeek)}</div>
+      <div className="hidden text-right text-sm xl:block">{round1(p.perWeek)}</div>
 
-      <div className="row-start-1 flex items-center justify-end gap-1.5 lg:row-start-auto">
-        <span className="mr-1 text-sm lg:hidden">
+      <div className="row-start-1 flex items-center justify-end gap-1.5 xl:row-start-auto">
+        <span className="mr-1 text-sm xl:hidden">
           {p.done}/{p.total}
         </span>
         {!manual ? (
@@ -117,7 +117,7 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
         )}
       </div>
 
-      <div className="col-span-2 flex items-center justify-between text-xs text-muted-foreground lg:hidden">
+      <div className="col-span-2 flex items-center justify-between text-xs text-muted-foreground xl:hidden">
         <StatusBadge gap={p.gap} behind={p.behind} />
         <span>{round1(p.perWeek)} per week needed</span>
       </div>
@@ -167,7 +167,7 @@ export function ProjectsCard({ now }: { now: Date }) {
           <CardTitle>{p.done} of {p.total} milestones</CardTitle>
           <StatusBadge gap={p.gap} behind={p.behind} />
         </div>
-        <PaceBar value={p.done / p.total} pace={p.expected / p.total} color={PILLAR_COLOR.proj} />
+        <PaceBar value={p.done / p.total} pace={p.expected / p.total} color="var(--primary)" />
       </CardHeader>
       <CardContent className="divide-y px-0">
         {PROJECT_NAMES.map((name, index) => {
@@ -187,7 +187,7 @@ export function ProjectsCard({ now }: { now: Date }) {
                   onClick={() => setOpen(expanded ? null : name)}
                   className="flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-6"
                 >
-                  <span className={cn("grid size-7 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground", current && "bg-primary text-primary-foreground")}>
+                  <span className={cn("grid size-7 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground", current && "bg-accent ring-1 ring-primary/35 text-primary")}>
                     {n === steps.length ? <Check className="size-4 text-success" /> : index + 1}
                   </span>
                   <span className="min-w-0 flex-1 font-medium">
@@ -196,13 +196,13 @@ export function ProjectsCard({ now }: { now: Date }) {
                       <span className="mt-1 block text-xs text-brand-text">Next · {next.title}</span>
                     )}
                   </span>
-                  <span className="text-xs tabular-nums text-muted-foreground">
+                  <span className="font-mono text-xs text-muted-foreground">
                     {n}/{steps.length}<span className="sr-only"> milestones complete</span>
                   </span>
                   <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", expanded && "rotate-180")} />
                 </button>
               </h2>
-              <div id={id} hidden={!expanded} className="px-4 pb-4 sm:px-6 sm:pl-16">
+              <div id={id} hidden={!expanded} className="enter-content px-4 pb-4 sm:px-6 sm:pl-16">
                 <p className="mb-3 text-sm text-muted-foreground">
                   {info.pitch}
                   {info.repo && <code className="mt-1 block break-all font-mono text-xs">{info.repo}</code>}
@@ -225,7 +225,7 @@ export function ProjectsCard({ now }: { now: Date }) {
                             isNext && "bg-primary/5",
                           )}
                         >
-                          <span className={cn("mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-md border border-ink", on ? "bg-primary text-primary-foreground" : "bg-card")}>
+                          <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border border-ink", on ? "bg-primary text-primary-foreground" : "bg-card")}>
                             {on && <Check className="size-3" strokeWidth={3} />}
                           </span>
                           <span className="min-w-0 flex-1">

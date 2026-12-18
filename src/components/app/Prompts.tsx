@@ -70,12 +70,12 @@ export function Prompts({ now }: { now: Date }) {
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <Tabs value={tab} onValueChange={(v) => setTab(v as PromptId)}>
-          <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-2xl bg-muted p-1 group-data-horizontal/tabs:h-auto">
+          <TabsList className="h-auto w-full flex-wrap justify-start gap-1 rounded-xl bg-surface p-1 group-data-horizontal/tabs:h-auto">
             {PROMPT_TABS.map((t) => (
               <TabsTrigger
                 key={t.id}
                 value={t.id}
-                className="h-8 flex-none rounded-full px-3.5 data-active:bg-card data-active:shadow-(--shadow-soft) dark:data-active:bg-card"
+                className="h-9 flex-none rounded-lg px-3 data-active:bg-accent data-active:border-primary/35"
               >
                 {t.name}
               </TabsTrigger>
@@ -83,7 +83,7 @@ export function Prompts({ now }: { now: Date }) {
           </TabsList>
         </Tabs>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div className="flex flex-col gap-4">
             {tab === "daily" && (
               <p className="text-sm text-muted-foreground">
@@ -161,7 +161,7 @@ export function Prompts({ now }: { now: Date }) {
             </div>
             <pre
               ref={pre}
-              className="max-h-[460px] overflow-auto bg-card p-4 font-mono text-[12.5px] leading-relaxed break-words whitespace-pre-wrap"
+              className="max-h-[460px] overflow-auto bg-surface p-4 font-sans text-sm leading-6 break-words whitespace-pre-wrap"
             >
               {text}
             </pre>

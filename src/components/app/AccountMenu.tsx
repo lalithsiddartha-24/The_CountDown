@@ -1,8 +1,7 @@
 "use client";
 
-import { ChevronsUpDown, Cloud, CloudOff, Loader2, LogIn, LogOut, Monitor, Moon, RefreshCw, Sun, TriangleAlert } from "lucide-react";
+import { ChevronsUpDown, Cloud, CloudOff, Loader2, LogIn, LogOut, RefreshCw, TriangleAlert } from "lucide-react";
 import Link from "next/link";
-import { useTheme } from "next-themes";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,8 +10,6 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -40,10 +37,9 @@ export function SyncStatusLine() {
   );
 }
 
-/** Account button: avatar + email with a menu for theme and sign out, or a sign-in button. */
+/** Account button: avatar + email with a menu for sign out, or a sign-in button. */
 export function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { user, status } = useSync();
-  const { theme, setTheme } = useTheme();
 
   if (!user) {
     if (status === "loading" || status === "off") return null;
@@ -63,7 +59,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
         }
       >
         <Avatar className="size-7">
-          <AvatarFallback className="bg-primary text-xs font-bold text-primary-foreground">{email.slice(0, 1).toUpperCase()}</AvatarFallback>
+          <AvatarFallback className="bg-muted text-xs font-medium">{email.slice(0, 1).toUpperCase()}</AvatarFallback>
         </Avatar>
         {!compact && (
           <>
@@ -80,43 +76,10 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
           <DropdownMenuLabel className="truncate">{email}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuLabel className="text-xs text-muted-foreground">Theme</DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={theme ?? "system"} onValueChange={(v) => setTheme(String(v))}>
-            <DropdownMenuRadioItem value="light">
-              <Sun /> Light
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="dark">
-              <Moon /> Dark
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="system">
-              <Monitor /> System
-            </DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => void signOut()}>
           <LogOut /> Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
-}
-
-/** Light/dark switch for people who aren't signed in (signed-in users have it in the account menu). */
-export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const dark = resolvedTheme === "dark";
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={() => setTheme(dark ? "light" : "dark")}
-    >
-      <Sun className="hidden dark:block" />
-      <span className="sr-only hidden dark:block">Switch to light theme</span>
-      <Moon className="dark:hidden" />
-      <span className="sr-only dark:hidden">Switch to dark theme</span>
-    </Button>
   );
 }

@@ -6,12 +6,13 @@ import { usePathname } from "next/navigation";
 import { createContext, type ReactNode, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { RefreshCw, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Skeleton } from "@/components/ui/skeleton";
 import { dayKey, parseKey } from "@/lib/dates";
 import { retrySync, useCloudSync, useSync } from "@/lib/sync";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
-import { AccountMenu, SyncStatusLine, ThemeToggle } from "../app/AccountMenu";
+import { AccountMenu, SyncStatusLine } from "../app/AccountMenu";
 import { Mascot } from "../app/Mascot";
 import { Brand } from "../app/Brand";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -55,7 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Sidebar now={now} compact={compact} toggle={() => setCompact(!compact)} />
         <div className="min-w-0">
           <MobileTop />
-          <main key={path} className="enter-content mx-auto flex max-w-[1200px] flex-col gap-4 px-4 pt-6 pb-24 sm:px-6 lg:gap-6 lg:px-8 lg:pt-8 lg:pb-12 xl:px-12">
+          <main key={path} className="enter-content mx-auto flex max-w-[1200px] flex-col gap-4 px-4 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 lg:gap-6 lg:px-8 lg:pt-8 lg:pb-12 xl:px-12">
             <SyncAlert />
             {children}
           </main>
@@ -89,21 +90,28 @@ function Sidebar({ now, compact, toggle }: { now: Date; compact: boolean; toggle
         ].map(({ name, links }) => (
           <div key={name} className="space-y-1">
             <div className={compact ? "sr-only" : "mb-2 px-3 text-[11px] font-medium tracking-widest text-muted-foreground uppercase"}>{name}</div>
-            {links.map(({ href, label, Icon }) => (
-              <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
-                title={compact ? label : undefined} aria-label={label}
-                className={cn("side-link flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium", compact && "justify-center",
-                  isActive(href) ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
-                <Icon className="size-[18px]" strokeWidth={1.75} />{!compact && label}
-              </Link>
-            ))}
+            {links.map(({ href, label, Icon }) => {
+              const link = (
+                <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
+                  aria-label={label}
+                  className={cn("side-link flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium", compact && "justify-center",
+                    isActive(href) ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
+                  <Icon className="size-[18px]" strokeWidth={1.75} />{!compact && label}
+                </Link>
+              );
+              return compact ? (
+                <Tooltip key={href}>
+                  <TooltipTrigger render={link} />
+                  <TooltipContent side="right" sideOffset={12}>{label}</TooltipContent>
+                </Tooltip>
+              ) : link;
+            })}
           </div>
         ))}
       </nav>
       <div className="mt-auto flex flex-col gap-3">
         <div className={compact ? "flex flex-col items-center" : "flex items-center justify-between px-1"}>
           {!compact && <Mascot now={now} />}
-          {!user && <ThemeToggle />}
         </div>
         <div className="space-y-3 border-t px-1 pt-5">
           {!compact && !user && <SyncStatusLine />}
@@ -115,12 +123,10 @@ function Sidebar({ now, compact, toggle }: { now: Date; compact: boolean; toggle
 }
 
 function MobileTop() {
-  const user = useSync((s) => s.user);
   return (
-    <header className="mobile-glass sticky top-0 z-20 flex items-center justify-between border-b bg-background/80 px-4 py-2.5 backdrop-blur-xl lg:hidden">
+    <header className="mobile-glass sticky top-0 z-20 flex items-center justify-between border-b bg-background/80 px-4 py-2.5 lg:hidden">
       <Brand />
       <div className="flex items-center gap-1">
-        {!user && <ThemeToggle />}
         <AccountMenu compact />
       </div>
     </header>
@@ -134,7 +140,7 @@ function MobileTabs() {
   const MoreIcon = active?.Icon ?? Ellipsis;
   const tab = "flex min-w-0 flex-col items-center gap-1 py-3 text-[11px] font-medium text-muted-foreground";
   return (
-    <nav aria-label="Pages" className="mobile-glass fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
+    <nav aria-label="Pages" className="mobile-glass fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] lg:hidden">
       {NAV.slice(0, 4).map(({ href, label, Icon }) => (
         <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
           className={cn(tab, isActive(href) && "font-semibold text-primary")}>
@@ -191,7 +197,7 @@ export function PageTitle({
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-2">
         {eyebrow && <span className="text-xs font-medium text-muted-foreground">{eyebrow}</span>}
-        <h1 className="display text-2xl sm:text-[28px]">{title}</h1>
+        <h1 className="display text-[26px] sm:text-[28px]">{title}</h1>
         {description && <p className="max-w-2xl text-sm text-muted-foreground">{description}</p>}
       </div>
       {action}

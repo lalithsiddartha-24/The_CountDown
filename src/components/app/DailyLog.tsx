@@ -75,7 +75,7 @@ export function ActivityCard({ now }: { now: Date }) {
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <div className="grid grid-flow-col grid-rows-7 gap-[3px] overflow-x-auto pb-1 [grid-auto-columns:11px]">
+        <div className="grid grid-flow-col grid-rows-7 gap-0.5 p-0.5 [grid-auto-columns:minmax(0,11px)]">
           {Array.from({ length: total + 1 }, (_, i) => {
             const d = addDays(start, i);
             const k = dayKey(d);
@@ -110,14 +110,14 @@ export function ActivityCard({ now }: { now: Date }) {
                 const e = data.log[k];
                 return (
                   <li key={k} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
-                    <time className="w-14 text-muted-foreground">{shortDate(parseKey(k))}</time>
+                    <time className="w-14 font-mono text-xs text-muted-foreground">{shortDate(parseKey(k))}</time>
                     {items(e).map(([p, n]) => (
                       <span key={p} className="flex items-center gap-1.5">
                         <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[p] }} />
                         {n} {NAME[p]}
                       </span>
                     ))}
-                    {e.note && <span className="truncate text-muted-foreground">{e.note}</span>}
+                    {e.note && <span className="w-full text-muted-foreground [overflow-wrap:anywhere]">{e.note}</span>}
                   </li>
                 );
               })

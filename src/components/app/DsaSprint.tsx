@@ -29,8 +29,8 @@ export function SprintHeader({ now }: { now: Date }) {
         {!st.started ? (
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="display text-4xl">
-                {st.total} problems <span className="text-brand-text">in {st.sprint.days} days</span>
+              <p className="text-xl font-semibold">
+                {st.total} problems <span className="text-muted-foreground">in {st.sprint.days} days</span>
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {paceText(st.sprint)} Start today and the target date is{" "}
@@ -89,7 +89,7 @@ function Stat({ label, value, suffix }: { label: string; value: string; suffix?:
   return (
     <div>
       <div className="eyebrow text-muted-foreground">{label}</div>
-      <div className="display mt-1 text-[1.65rem] whitespace-nowrap sm:text-4xl">
+      <div className="mt-1 font-mono text-xl font-medium tracking-tight sm:text-2xl">
         {value}
         {suffix && <span className="ml-1 text-xl text-muted-foreground">{suffix}</span>}
       </div>
@@ -162,10 +162,10 @@ export function NextTarget({ now }: { now: Date }) {
         </div>
         <ul className="mt-auto flex flex-col gap-1.5 text-sm">
           <li className="flex items-center gap-2">
-            <Flag className="size-4 text-brand-text" /> Finish {st.total - st.done} more to unlock it
+            <Flag className="size-4 text-muted-foreground" /> Finish {st.total - st.done} more to unlock it
           </li>
           <li className="flex items-center gap-2">
-            <Check className="size-4 text-brand-text" /> Redo each concept&apos;s last problem a week later, without notes
+            <Check className="size-4 text-muted-foreground" /> Redo each concept&apos;s last problem a week later, without notes
           </li>
         </ul>
       </CardContent>
@@ -219,27 +219,27 @@ export function PlanCard({ now }: { now: Date }) {
                   complete ? "bg-success/10" : "bg-card hover:bg-muted/60",
                 )}
               >
-                <span className="eyebrow w-6 opacity-60">{String(gi + 1).padStart(2, "0")}</span>
+                <span className="w-6 font-mono text-xs text-muted-foreground">{String(gi + 1).padStart(2, "0")}</span>
                 <span className="flex-1 font-semibold">{g.concept}</span>
-                <span className="eyebrow hidden opacity-70 sm:inline">
+                <span className="eyebrow hidden text-muted-foreground sm:inline">
                   Day {g.days[0].day}–{g.days.at(-1)!.day}
                   {first && last && ` · ${shortDate(first)} – ${shortDate(last)}`}
                 </span>
-                <span className="eyebrow w-12 text-right">{revision ? "" : `${solved}/${items.length}`}</span>
+                <span className="w-12 text-right font-mono text-xs">{revision ? "" : `${solved}/${items.length}`}</span>
                 <ChevronDown className={cn("size-4 transition-transform", isOpen && "rotate-180")} />
               </button>
               {isOpen && (
-                <div className="divide-y border-t bg-card">
+                <div className="enter-content divide-y border-t bg-card">
                   {g.days.map((d) => {
                     const date = planDate(dsa, d.day);
                     const isToday = st.started && d.day === st.day;
                     const late = st.started && d.day < st.day && d.items.some((x) => !dsa.done[x.key]);
                     return (
-                      <div key={d.day} className={cn("px-3 py-3", isToday && "bg-primary/10")}>
+                      <div key={d.day} className={cn("px-3 py-3", isToday && "bg-accent border-l-2 border-primary")}>
                         <div className="eyebrow mb-2 flex items-center gap-2 text-muted-foreground">
                           Day {d.day}
                           {date && <span>· {shortDate(date)}</span>}
-                          {isToday && <span className="rounded-full bg-foreground px-2 text-background">Today</span>}
+                          {isToday && <span className="font-medium text-primary">Today</span>}
                           {late && <span className="text-destructive">Overdue</span>}
                         </div>
                         {d.items.length ? (
@@ -284,7 +284,7 @@ export function ProblemRow({ item, big, compact }: { item: PlanItem; big?: boole
         }}
         className={cn(
           "mt-0.5 grid flex-none place-items-center rounded-[6px] border border-ink shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-          big ? "size-6" : "size-4.5",
+          big ? "size-6" : "size-5",
           done ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
         )}
       >
@@ -297,7 +297,7 @@ export function ProblemRow({ item, big, compact }: { item: PlanItem; big?: boole
             target="_blank"
             rel="noreferrer"
             className={cn(
-              "inline-flex items-center gap-1 font-medium underline-offset-2 hover:underline",
+              "inline-flex max-w-full items-center gap-1 font-medium underline-offset-2 hover:text-primary hover:underline",
               big ? "text-base" : "text-sm",
               done && "text-muted-foreground line-through",
             )}
@@ -306,7 +306,7 @@ export function ProblemRow({ item, big, compact }: { item: PlanItem; big?: boole
             {item.title}
             <ExternalLink className="size-3 flex-none opacity-50" />
           </a>
-          <Badge variant="outline" className={item.diff === "Easy" ? "text-success" : "text-warning"}>
+          <Badge variant="outline" className="text-muted-foreground font-normal">
             {item.diff}
           </Badge>
         </div>

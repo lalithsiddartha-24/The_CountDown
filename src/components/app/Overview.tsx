@@ -26,7 +26,7 @@ export function Kpis({ now }: { now: Date }) {
 
   return (
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Kpi icon={<CalendarClock />} label="Days left" value={String(left)} hint={`${Math.floor(left / 7)} weeks to 1 June 2027`}>
+        <Kpi icon={<CalendarClock />} label="Calendar days left" value={String(left)} hint={`${Math.floor(left / 7)} weeks to 1 June 2027`}>
           <PaceBar value={1 - left / span} color="var(--foreground)" />
           <p className="mt-2 text-xs text-muted-foreground">{Math.round((1 - left / span) * 100)}% of the season used</p>
         </Kpi>
@@ -83,7 +83,7 @@ function Kpi({
         {badge && <CardAction>{badge}</CardAction>}
       </CardHeader>
       <CardContent>
-        <div className="display text-[2.5rem]">{value}</div>
+        <div className="font-mono text-2xl font-medium">{value}</div>
         <p className="mt-1 mb-3 text-xs text-muted-foreground">{hint}</p>
         {children}
       </CardContent>
@@ -137,7 +137,7 @@ export function ProgressChart({ now }: { now: Date }) {
         <CardDescription>Overall completion since {shortDate(parseKey(data.start))}, against a steady pace to 1 June.</CardDescription>
         {last && (
           <CardAction className="text-right">
-            <div className="display text-4xl text-brand-text">{last.actual}%</div>
+            <div className="font-mono text-xl font-medium">{last.actual}%</div>
             <div className="eyebrow text-muted-foreground">Today</div>
           </CardAction>
         )}
@@ -147,7 +147,7 @@ export function ProgressChart({ now }: { now: Date }) {
           <AreaChart data={rows} margin={{ left: 0, right: 8, top: 8 }}>
             <defs>
               <linearGradient id="fillActual" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--color-actual)" stopOpacity={0.25} />
+                <stop offset="0%" stopColor="var(--color-actual)" stopOpacity={0.12} />
                 <stop offset="100%" stopColor="var(--color-actual)" stopOpacity={0.02} />
               </linearGradient>
             </defs>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Bookmark, Check, ChevronDown, CircleCheck, Eye, EyeOff, RotateCcw, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, Check, ChevronDown, CircleCheck, Eye, EyeOff, RotateCcw, Zap } from "lucide-react";
 import { type Ref, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -54,6 +54,7 @@ export function AptitudePractice({ items, study, pattern }: { items: Exercise[];
           blind={blind}
           showTopic={showTopic}
           headingRef={open === item.key ? activeHeading : undefined}
+          onPrevious={i > 0 ? () => advance(items[i - 1].key) : undefined}
           onNext={i + 1 < items.length ? () => advance(items[i + 1].key) : undefined}
           revealed={revealed.includes(item.key)}
           onReveal={() => setRevealed((shown) => shown.includes(item.key)
@@ -67,7 +68,7 @@ export function AptitudePractice({ items, study, pattern }: { items: Exercise[];
   );
 }
 
-function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, onNext, revealed, onReveal }: {
+function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, onPrevious, onNext, revealed, onReveal }: {
   item: Exercise;
   index: number;
   open: boolean;
@@ -75,6 +76,7 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
   blind: boolean;
   showTopic: boolean;
   headingRef?: Ref<HTMLButtonElement>;
+  onPrevious?: () => void;
   onNext?: () => void;
   revealed: boolean;
   onReveal: () => void;
@@ -88,7 +90,7 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
   const label = blind ? `Question ${index + 1}` : item.title;
 
   return (
-    <section className={cn("rounded-2xl border", open && "border-chart-2/35")}>
+    <section className={cn("rounded-2xl border", open && "border-primary/35")}>
       <div className="flex items-center gap-1 pr-2">
         <h3 className="min-w-0 flex-1">
           <button
@@ -104,13 +106,13 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
               });
             }}
           >
-            {done ? <CircleCheck aria-label="Completed" className="size-6 shrink-0 text-chart-2" /> :
+            {done ? <CircleCheck aria-label="Completed" className="size-6 shrink-0 text-success" /> :
               <span className="grid size-6 shrink-0 place-items-center rounded-full bg-muted font-mono text-xs">{index + 1}</span>}
             <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
               {showTopic && <span className="eyebrow mb-1 block text-muted-foreground">{item.topic}</span>}
               {label}
             </span>
-            <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground", open && "rotate-180")} />
+            <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} />
           </button>
         </h3>
         <Button
@@ -119,11 +121,11 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
           aria-label={`${saved ? "Remove bookmark" : "Save for review"} · ${label}`}
           onClick={() => toggleSaved(item.key)}
         >
-          <Bookmark className={saved ? "fill-chart-2 text-chart-2" : "text-muted-foreground"} />
+          <Bookmark className={saved ? "fill-primary text-primary" : "text-muted-foreground"} />
         </Button>
       </div>
       <div hidden={!open} id={id}>
-        <div className="flex flex-col gap-4 px-4 pt-1 pb-4 leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
+        <div className="enter-content flex max-w-[76ch] flex-col gap-4 px-4 pt-2 pb-4 text-[15px] leading-7 whitespace-pre-wrap [overflow-wrap:anywhere]">
           {lesson && !blind && <WorkedExample item={item} />}
           <label className="flex flex-col gap-2">
             <span className="eyebrow text-muted-foreground">{blind ? "Solve first, then check your answer" : "Your turn"}</span>
@@ -149,6 +151,11 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
             <Button variant={done ? "secondary" : "default"} size="sm" aria-pressed={done} onClick={() => toggleExercise(item.key)}>
               {done ? <><RotateCcw /> Undo completion</> : <><Check /> Mark done</>}
             </Button>
+            {onPrevious && (
+              <Button variant="ghost" size="sm" onClick={onPrevious}>
+                <ArrowLeft /> Previous question
+              </Button>
+            )}
             {onNext && (
               <Button variant="ghost" size="sm" className="ml-auto" onClick={onNext}>
                 Next question <ArrowRight />
@@ -163,11 +170,11 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
 
 function Shortcut({ text }: { text: string }) {
   return (
-    <div className="space-y-1.5 rounded-xl bg-chart-2/[0.09] px-4 py-3">
-      <h4 className="flex items-center gap-1.5 text-xs font-semibold text-chart-2">
+    <div className="space-y-2 rounded-xl border bg-surface px-4 py-3">
+      <h4 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Zap className="size-4" /> Exam shortcut
       </h4>
-      <p>{text}</p>
+      <p className="font-mono text-[13px] leading-6">{text}</p>
     </div>
   );
 }
@@ -187,7 +194,7 @@ function WorkedExample({ item }: { item: Exercise }) {
           Traditional method
           <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
         </summary>
-        <div className="space-y-2 border-t pt-3 pb-4">
+        <div className="enter-content space-y-2 border-t pt-3 pb-4">
           <p>{lesson.method}</p>
           <p>{lesson.solution}</p>
         </div>

@@ -51,7 +51,7 @@ export function CorePage() {
             <button key={c.subject} aria-pressed={active}
               onClick={() => show((c.lessons.find((l) => !core.done[l.id]) ?? c.lessons[0]).id)}
               className={cn("course-tile rounded-2xl border bg-card p-3.5 text-left transition-colors sm:p-4",
-                active ? "border-primary/60 bg-accent/40 text-primary" : "hover:border-primary/40")}>
+                active ? "border-primary/35 bg-accent text-foreground" : "hover:border-primary/40")}>
               <span className="flex items-center justify-between text-xs text-muted-foreground">
                 <Icon className={cn("size-4", active && "text-primary")} /> {count}/{c.lessons.length}
               </span>
@@ -79,17 +79,17 @@ export function CorePage() {
             </label>
             <article key={current.id} className="enter-content flex flex-col gap-5 text-[15px] leading-relaxed">
               <div>
-                <span className="rounded-md bg-accent px-2 py-1 text-xs font-semibold text-primary">{current.pattern}</span>
-                <h2 className="display mt-4 text-2xl leading-[1.22] sm:text-[27px]">{current.question}</h2>
+                <span className="text-xs font-medium text-muted-foreground">{current.pattern}</span>
+                <h2 className="mt-2 text-lg font-semibold leading-snug sm:text-xl">{current.question}</h2>
               </div>
-              <p>{current.answer}</p>
-              <div className="rounded-2xl bg-muted/70 p-4 [overflow-wrap:anywhere]">
+              <p className="max-w-[70ch] leading-7">{current.answer}</p>
+              <div className="rounded-xl border bg-surface p-4 [overflow-wrap:anywhere]">
                 <h3 className="mb-1.5 text-xs font-semibold text-muted-foreground">Example</h3>
                 <p>{current.example}</p>
               </div>
               <details className="group border-y py-4">
                 <summary className="flex list-none items-center justify-between gap-2 font-medium">
-                  <span><span className="mb-1 block text-xs text-primary">Follow-up · Try answering aloud</span>{current.followUp}</span>
+                  <span><span className="mb-1 block text-xs text-muted-foreground">Follow-up · Try answering aloud</span>{current.followUp}</span>
                   <ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
                 <p className="enter-content mt-3 text-muted-foreground">{current.check}</p>

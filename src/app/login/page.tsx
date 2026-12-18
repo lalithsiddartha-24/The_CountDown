@@ -5,7 +5,7 @@ export const metadata = { title: "Sign in · Placement Prep" };
 
 export default function LoginPage() {
   return (
-    <main className="grid min-h-screen place-items-center px-4 py-12">
+    <main className="grid min-h-screen grid-cols-1 place-items-center px-4 py-12">
       <Suspense>
         <LoginForm />
       </Suspense>
