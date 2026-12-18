@@ -38,3 +38,14 @@ export const longDate = (d: Date) =>
 
 export const shortDate = (d: Date) =>
   d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+
+/** Full 24-hour periods remaining until local midnight on placement day. */
+export function countdownParts(now: number) {
+  const remaining = Math.max(0, Math.ceil((deadline().getTime() - now) / 1000));
+  return [
+    Math.floor(remaining / 86400),
+    Math.floor(remaining / 3600) % 24,
+    Math.floor(remaining / 60) % 60,
+    remaining % 60,
+  ];
+}

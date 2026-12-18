@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { aptitudeStatus, exercises, patterns, sections, sessions, studyDay, topics } from "../src/lib/aptitude/plan";
 import { PROJECT_NAMES, PROJECTS, SUBJECTS } from "../src/lib/config";
 import { coreStatus, courses, lessons } from "../src/lib/core";
-import { addDays, dayKey, parseKey } from "../src/lib/dates";
+import { addDays, countdownParts, dayKey, deadline, parseKey } from "../src/lib/dates";
 import { activity, pillars, streak } from "../src/lib/pace";
 import { history, items, thisWeek } from "../src/lib/stats";
 import type { AptitudeState, CoreState, PrepData } from "../src/lib/types";
@@ -177,4 +177,14 @@ test("each lesson, review and mock has a distinct exam shortcut", () => {
       assert.equal(item.shortcut, original?.shortcut, item.key);
     }
   }
+});
+
+test("placement clock rolls over full days, hours and minutes and stops at zero", () => {
+  const end = deadline().getTime();
+  assert.deepEqual(countdownParts(end - 164 * 86400000 - 3661000), [164, 1, 1, 1]);
+  assert.deepEqual(countdownParts(end - 86400000), [1, 0, 0, 0]);
+  assert.deepEqual(countdownParts(end - 86399000), [0, 23, 59, 59]);
+  assert.deepEqual(countdownParts(end - 1), [0, 0, 0, 1]);
+  assert.deepEqual(countdownParts(end), [0, 0, 0, 0]);
+  assert.deepEqual(countdownParts(end + 1000), [0, 0, 0, 0]);
 });

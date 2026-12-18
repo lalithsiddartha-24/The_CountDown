@@ -1,9 +1,9 @@
 "use client";
 
-import { ChartNoAxesColumn, Calculator, CodeXml, FolderKanban, GraduationCap, Sparkles, CalendarDays, Layers, Ellipsis } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, ChartNoAxesColumn, Calculator, CodeXml, FolderKanban, GraduationCap, Sparkles, CalendarDays, Layers, Ellipsis } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createContext, type ReactNode, useContext, useEffect, useSyncExternalStore } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useState, useSyncExternalStore } from "react";
 import { RefreshCw, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { AccountMenu, SyncStatusLine, ThemeToggle } from "../app/AccountMenu";
 import { Mascot } from "../app/Mascot";
-import { Brand } from "../app/Summit";
+import { Brand } from "../app/Brand";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export const NAV = [
@@ -36,6 +36,7 @@ export const useNow = () => useContext(NowContext);
  * only in the browser; the server sends a skeleton.
  */
 export function AppShell({ children }: { children: ReactNode }) {
+  const [compact, setCompact] = useState(false);
   const path = usePathname();
   const today = useSyncExternalStore(subscribeClock, () => dayKey(new Date()), () => null);
   const hydrated = useSyncExternalStore(subscribeHydration, () => usePrep.persist.hasHydrated(), () => false);
@@ -50,11 +51,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <NowContext.Provider value={now}>
-      <div className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
-        <Sidebar now={now} />
+      <div className={cn("min-h-screen lg:grid transition-[grid-template-columns] duration-200", compact ? "lg:grid-cols-[72px_minmax(0,1fr)]" : "lg:grid-cols-[232px_minmax(0,1fr)]")}>
+        <Sidebar now={now} compact={compact} toggle={() => setCompact(!compact)} />
         <div className="min-w-0">
           <MobileTop />
-          <main key={path} className="enter-content mx-auto flex max-w-[1152px] flex-col gap-5 px-4 pt-5 pb-28 sm:px-7 lg:gap-6 lg:px-10 lg:pt-9 lg:pb-16 xl:px-14">
+          <main key={path} className="enter-content mx-auto flex max-w-[1200px] flex-col gap-4 px-4 pt-6 pb-24 sm:px-6 lg:gap-6 lg:px-8 lg:pt-8 lg:pb-12 xl:px-12">
             <SyncAlert />
             {children}
           </main>
@@ -70,37 +71,43 @@ function useActive() {
   return (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 }
 
-function Sidebar({ now }: { now: Date }) {
+function Sidebar({ now, compact, toggle }: { now: Date; compact: boolean; toggle: () => void }) {
   const isActive = useActive();
   const user = useSync((s) => s.user);
   return (
-    <aside className="workspace-sidebar sticky top-0 hidden h-screen flex-col overflow-y-auto border-r bg-sidebar px-4 py-7 lg:flex">
-      <div className="px-2"><Brand /></div>
-      <nav className="mt-10 mb-8 space-y-8" aria-label="Pages">
+    <aside className="workspace-sidebar whitespace-nowrap sticky top-0 hidden h-screen flex-col overflow-y-auto border-r bg-sidebar px-3 py-6 lg:flex">
+      <div className={cn("flex items-center", compact ? "justify-center" : "justify-between pl-1")}>
+        {!compact && <Brand />}
+        <Button size="icon-sm" variant="ghost" className="text-muted-foreground" aria-label={compact ? "Expand sidebar" : "Collapse sidebar"} onClick={toggle}>
+          {compact ? <PanelLeftOpen /> : <PanelLeftClose />}
+        </Button>
+      </div>
+      <nav className="mt-8 mb-8 space-y-8" aria-label="Pages">
         {[
           { name: "Workspace", links: [NAV[0], NAV[6], NAV[7]] },
           { name: "Study plans", links: NAV.slice(1, 6) },
         ].map(({ name, links }) => (
           <div key={name} className="space-y-1">
-            <div className="mb-2 px-3 text-[10px] font-bold tracking-[.14em] text-muted-foreground uppercase">{name}</div>
+            <div className={compact ? "sr-only" : "mb-2 px-3 text-[11px] font-medium tracking-widest text-muted-foreground uppercase"}>{name}</div>
             {links.map(({ href, label, Icon }) => (
               <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
-                className={cn("flex items-center gap-3 rounded-[11px] px-3 py-3 text-[14px] font-medium",
-                  isActive(href) ? "bg-accent font-semibold text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
-                <Icon className="size-[18px]" strokeWidth={1.85} />{label}
+                title={compact ? label : undefined} aria-label={label}
+                className={cn("side-link flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium", compact && "justify-center",
+                  isActive(href) ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
+                <Icon className="size-[18px]" strokeWidth={1.75} />{!compact && label}
               </Link>
             ))}
           </div>
         ))}
       </nav>
       <div className="mt-auto flex flex-col gap-3">
-        <div className="flex items-center justify-between px-1">
-          <Mascot now={now} />
+        <div className={compact ? "flex flex-col items-center" : "flex items-center justify-between px-1"}>
+          {!compact && <Mascot now={now} />}
           {!user && <ThemeToggle />}
         </div>
         <div className="space-y-3 border-t px-1 pt-5">
-          {!user && <SyncStatusLine />}
-          <AccountMenu />
+          {!compact && !user && <SyncStatusLine />}
+          <AccountMenu compact={compact} />
         </div>
       </div>
     </aside>
@@ -135,7 +142,7 @@ function MobileTabs() {
         </Link>
       ))}
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="More pages" className={cn(tab, active && "text-primary")}>
+        <DropdownMenuTrigger aria-label="More pages" aria-current={active ? "page" : undefined} className={cn(tab, active && "text-primary")}>
           <MoreIcon className="size-5" />{active?.label ?? "More"}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" side="top" className="mr-2 w-48 rounded-2xl p-2">
@@ -184,7 +191,7 @@ export function PageTitle({
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex min-w-0 flex-col gap-2">
         {eyebrow && <span className="text-xs font-medium text-muted-foreground">{eyebrow}</span>}
-        <h1 className="display text-[1.8rem] sm:text-[2.15rem]">{title}</h1>
+        <h1 className="display text-2xl sm:text-[28px]">{title}</h1>
         {description && <p className="max-w-2xl text-sm text-muted-foreground">{description}</p>}
       </div>
       {action}
@@ -207,7 +214,7 @@ function LoadingShell() {
     <div className="min-h-screen lg:grid lg:grid-cols-[232px_minmax(0,1fr)]" aria-busy="true">
       <aside className="hidden border-r bg-sidebar lg:block" />
       <main className="mx-auto flex w-full max-w-[1080px] flex-col gap-4 px-4 py-10 lg:px-10">
-        <Skeleton className="h-12 w-72" />
+        <Skeleton className="h-12 w-full max-w-72" />
         <Skeleton className="h-80" />
       </main>
     </div>

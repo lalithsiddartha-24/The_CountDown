@@ -101,6 +101,7 @@ export function AptitudeSyllabus({ current, savedCount, navigate }: {
                           <li key={topic.id}>
                             <button
                               className={cn("w-full cursor-pointer rounded-xl px-3 py-2 text-left hover:bg-muted", current === topic.id && "bg-chart-2/10")}
+                              aria-current={current === topic.id ? "step" : undefined}
                               onClick={() => select(`?topic=${topic.id}` + (hit ? `&pattern=${encodeURIComponent(hit.key)}` : ""))}
                             >
                               <span className="block">{topic.name}</span>

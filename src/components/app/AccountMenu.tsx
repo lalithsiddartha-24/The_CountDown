@@ -48,8 +48,8 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
   if (!user) {
     if (status === "loading" || status === "off") return null;
     return (
-      <Button variant="outline" className={cn("justify-start", !compact && "w-full")} render={<Link href="/login" />} nativeButton={false}>
-        <LogIn /> {compact ? "Sign in" : "Sign in to sync"}
+      <Button variant="outline" className={cn("justify-start", compact ? "px-2" : "w-full")} render={<Link href="/login" />} nativeButton={false}>
+        <LogIn /> {compact ? <span className="sr-only">Sign in</span> : "Sign in to sync"}
       </Button>
     );
   }
@@ -59,7 +59,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" className={cn("h-auto justify-start gap-2 px-2 py-1.5", !compact && "w-full")} />
+          <Button variant="ghost" aria-label={compact ? "Account settings" : undefined} className={cn("h-auto justify-start gap-2 px-2 py-1.5", !compact && "w-full")} />
         }
       >
         <Avatar className="size-7">

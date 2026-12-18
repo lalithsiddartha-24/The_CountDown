@@ -16,7 +16,7 @@ export function Mascot({ now }: { now: Date }) {
   return (
     <div className="relative">
       {index >= 0 && (
-        <div role="status" className="enter-content absolute bottom-11 left-0 w-48 rounded-xl border bg-card py-3 pr-7 pl-3 text-sm shadow-md">
+        <div role="status" className="enter-content absolute whitespace-normal bottom-11 left-0 w-48 rounded-xl border bg-card py-3 pr-7 pl-3 text-sm shadow-md">
           {tips[index % tips.length]}
           <button aria-label="Close tip" onClick={() => setIndex(-1)} className="absolute top-2 right-1 p-1"><X className="size-4" /></button>
         </div>
