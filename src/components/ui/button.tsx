@@ -7,7 +7,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "brut-press bg-primary text-primary-foreground shadow-(--shadow-btn) hover:bg-primary/90",
+        default: "brut-press bg-brand text-white shadow-(--shadow-btn) hover:bg-brand/90",
         outline:
           "brut-press bg-card shadow-(--shadow-soft) hover:bg-muted/60 aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:

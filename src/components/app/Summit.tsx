@@ -31,6 +31,14 @@ function ridge(points: number[][], seed: number, roughness: number) {
   return line.join("") + "V225H0Z";
 }
 
+// Group the star field by brightness to keep the SVG small.
+const stars = [60, 32, 12].map((count, group) =>
+  Array.from({ length: count }, (_, i) => {
+    const n = i + group * 71;
+    return `M${245 + n * 137 % 755} ${3 + n * n * 37 % 113}h.01`;
+  }).join(""),
+);
+
 const ranges = [
   ridge([[0,184],[280,132],[330,145],[450,91],[522,125],[620,83],[668,113],[820,100],[931,59],[980,90],[1000,78]], 15, 18),
   ridge([[0,210],[345,161],[405,135],[455,144],[552,101],[601,135],[740,82],[813,109],[892,93],[937,122],[1000,87]], 45, 16),
@@ -58,43 +66,49 @@ export function Summit() {
             <stop offset=".72" stopColor="var(--mist)" />
           </linearGradient>
           <linearGradient id="summit-fog" x2="0" y2="1">
-            <stop stopColor="#476ace" />
-            <stop offset="1" stopColor="#94bafa" />
+            <stop stopColor="#476ace" className="dark:[stop-color:#253c74]" />
+            <stop offset="1" stopColor="#94bafa" className="dark:[stop-color:#4661a0]" />
           </linearGradient>
           <linearGradient id="summit-shadow" x2=".4" y2="1">
-            <stop stopColor="#4b72d3" />
-            <stop offset="1" stopColor="#b2d4ff" />
+            <stop stopColor="#4b72d3" className="dark:[stop-color:#5075bd]" />
+            <stop offset="1" stopColor="#b2d4ff" className="dark:[stop-color:#263a6b]" />
           </linearGradient>
         </defs>
-        <rect width="1000" height="220" fill="url(#summit-sky)" />
-        <circle cx="855" cy="66" r="40" fill="var(--sun)" />
-        <g fill="#fff" opacity=".46">
+        <rect className="dark:hidden" width="1000" height="220" fill="url(#summit-sky)" />
+        <circle className="dark:hidden" cx="855" cy="66" r="40" fill="var(--sun)" />
+        <g className="hidden dark:block">
+          {stars.map((d, i) => (
+            <path key={i} d={d} stroke="white" strokeLinecap="round" strokeWidth={1 + i * .42} opacity={.36 + i * .14} />
+          ))}
+          <path d="M585 55l51-27M410 86l25-13" stroke="white" strokeOpacity=".32" />
+        </g>
+        <g fill="#fff" opacity=".46" className="dark:opacity-10">
           <path d="M310 74q19-3 32-1 14-12 33-3 23-5 39 3l49 1Z M816 85l40-3q28-13 42-2 20-3 43 5Z M542 55l30-3q13-9 32 0l37 3Z"/>
         </g>
-        <g className="dark:brightness-[.6]">
-          <path d={ranges[0]} fill="#c6dafa"/>
-          <path d={ranges[1]} fill="#a7c6f6"/>
+        <g>
+          <path d={ranges[0]} fill="#c6dafa" className="dark:fill-[#797cb1]"/>
+          <path d={ranges[1]} fill="#a7c6f6" className="dark:fill-[#565f9c]"/>
           <path d={ranges[2]} fill="url(#summit-shadow)"/>
           <path d="M745 45 737 76 723 89 707 119 717 112 683 158 765 189 865 176 821 136 790 105 777 88 758 70Z" fill="url(#summit-fog)"/>
-          <path d="M610 154 654 119 677 112 728 73 703 111 674 130 677 121 633 152Z M731 146 755 95 770 118 790 133 750 112Z" fill="#c0dcff" opacity=".65"/>
-          <path d="M632 129 655 111 691 78 722 69 745 45 772 70 787 73 815 98 793 88 780 89 767 76 768 88 754 74 745 52 739 76 730 81 726 94 718 98 724 78 705 93 699 90 668 117 678 99Z" fill="#f6faff"/>
-          <path d="m745 45 27 25 15 3 28 25-22-10-13 1-13-13 1 12-14-14Z" fill="#d1e2ff"/>
-          <path d={ranges[3]} fill="#6188dc" />
-          <path d={ranges[4]} fill="#3a63bd" />
-          <g fill="#2d53a5">
+          <path d="M610 154 654 119 677 112 728 73 703 111 674 130 677 121 633 152Z M731 146 755 95 770 118 790 133 750 112Z" fill="#c0dcff" className="dark:fill-[#799be1]" opacity=".65"/>
+          <path d="M632 129 655 111 691 78 722 69 745 45 772 70 787 73 815 98 793 88 780 89 767 76 768 88 754 74 745 52 739 76 730 81 726 94 718 98 724 78 705 93 699 90 668 117 678 99Z" fill="#f6faff" className="dark:fill-[#d9e9ff]"/>
+          <path d="m745 45 27 25 15 3 28 25-22-10-13 1-13-13 1 12-14-14Z" fill="#d1e2ff" className="dark:fill-[#a4bff4]"/>
+          <path d={ranges[3]} fill="#6188dc" className="dark:fill-[#283964]" />
+          <path d={ranges[4]} fill="#3a63bd" className="dark:fill-[#172949]" />
+          <g fill="#2d53a5" className="dark:fill-[#12203a]">
             <Forest x={700} y={218} count={77} size={17} />
             <path d="M690 215 810 193 909 174 1000 148V220H660Z"/>
           </g>
-          <g fill="#1d3d87">
+          <g fill="#1d3d87" className="dark:fill-[#0b162a]">
             <Forest x={812} y={224} count={49} size={33} />
             <path d="M780 225Q893 211 1000 175V225Z"/>
           </g>
         </g>
-        <g stroke="currentColor" strokeLinecap="round" fill="none" strokeWidth="1.4" opacity=".6">
+        <g className="dark:hidden" stroke="currentColor" strokeLinecap="round" fill="none" strokeWidth="1.4" opacity=".6">
           <path d="M483 62q6-1 9 4 2-6 9-7 M508 48q4 0 6 3 2-5 7-5 M520 71q4-1 6 3 2-5 7-5"/>
         </g>
-        <path d="M745 46V19" stroke="#334780" strokeWidth="1.65"/>
-        <path d="M746 19c10-5 14 5 24 1l-5 6 4 5c-10 4-16-6-23-1Z" fill="#ff7449"/>
+        <path d="M745 46V19" stroke="#334780" className="dark:stroke-neutral-300" strokeWidth="1.65"/>
+        <path d="M746 19c10-5 14 5 24 1l-5 6 4 5c-10 4-16-6-23-1Z" fill="#ff7449" className="dark:fill-orange-300"/>
       </svg>
     </div>
   );

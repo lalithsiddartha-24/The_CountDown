@@ -37,12 +37,12 @@ export function TodayPage() {
           <CalendarDays className="hidden size-4 sm:block" />{longDate(now)}
         </time>
       </header>
-      <section className="relative flex min-h-40 flex-col justify-center overflow-hidden rounded-[22px] p-6 sm:min-h-48 sm:px-9">
+      <section className="countdown relative flex min-h-40 flex-col justify-center overflow-hidden rounded-[22px] p-6 max-[380px]:px-4 sm:min-h-48 sm:px-9">
         <Summit />
         <div className="relative">
           <p className="text-[10px] font-bold tracking-[.16em] text-brand-text uppercase sm:text-[11px]">Placement countdown</p>
-          <p className="display mt-2 text-[2.65rem] sm:text-[3.65rem]">{left} <span className="text-[.65em] tracking-tight">days left</span></p>
-          <p className="mt-2 text-[13px] font-medium text-foreground/70 sm:text-sm">Campus placements · 1 June 2027</p>
+          <p className="display mt-2 text-[2.65rem] max-[380px]:text-4xl sm:text-[3.65rem]">{left} <span className="text-[.65em] tracking-tight">days left</span></p>
+          <p className="mt-2 text-[13px] font-medium text-foreground/70 dark:text-foreground/85 max-[380px]:text-xs sm:text-sm">Campus placements · 1 June 2027</p>
         </div>
       </section>
       <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(264px,32%)] lg:gap-6">
@@ -150,7 +150,7 @@ function Checklist({ now }: { now: Date }) {
           <div className="flex items-center gap-2">
             <Link href={href} className="group flex min-w-0 flex-1 items-center gap-3 py-[17px] sm:gap-4">
               <span style={{ color: PILLAR_COLOR[key], background: `color-mix(in srgb, ${PILLAR_COLOR[key]} 10%, transparent)` }}
-                className="grid size-10 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105 sm:size-11">
+                className="grid size-10 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105 dark:shadow-[inset_0_0_0_1px_#ffffff0d] sm:size-11">
                 <Icon className="size-5" />
               </span>
               <span className="min-w-0 flex-1">
@@ -186,7 +186,7 @@ function Week({ now }: { now: Date }) {
       <CardContent>
         <div className="flex items-center justify-between gap-2">
           <h2 className="display text-lg">This week</h2>
-          <span className="flex items-center gap-1 text-xs font-semibold"><Flame className="size-4 fill-orange-100 text-orange-500" />{run} day streak</span>
+          <span className="flex items-center gap-1 text-xs font-semibold"><Flame className="size-4 fill-orange-100 text-orange-500 dark:fill-orange-300/20 dark:text-orange-300" />{run} day streak</span>
         </div>
         <div className="my-5 flex justify-between gap-1">
           {Array.from({ length: 7 }, (_, i) => {
@@ -195,7 +195,7 @@ function Week({ now }: { now: Date }) {
             const logged = activity(data.log[dayKey(date)]);
             return <div key={i} className="flex flex-col items-center gap-2" title={`${longDate(date)} · ${logged} logged`}>
               <span className="text-[11px] text-muted-foreground">{"MTWTFSS"[i]}</span>
-              <span className={cn("grid size-7 place-items-center rounded-full text-xs font-medium", logged ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground", today && "ring-1 ring-primary ring-offset-2 ring-offset-card")}>
+              <span className={cn("grid size-7 place-items-center rounded-full text-xs font-medium", logged ? "bg-brand text-white" : "bg-muted text-muted-foreground", today && "ring-1 ring-primary ring-offset-2 ring-offset-card")}>
                 {logged ? <Check className="size-3.5" /> : date.getDate()}
               </span>
             </div>;

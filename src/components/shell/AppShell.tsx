@@ -74,7 +74,7 @@ function Sidebar({ now }: { now: Date }) {
   const isActive = useActive();
   const user = useSync((s) => s.user);
   return (
-    <aside className="sticky top-0 hidden h-screen flex-col overflow-y-auto border-r bg-sidebar px-4 py-7 lg:flex">
+    <aside className="workspace-sidebar sticky top-0 hidden h-screen flex-col overflow-y-auto border-r bg-sidebar px-4 py-7 lg:flex">
       <div className="px-2"><Brand /></div>
       <nav className="mt-10 mb-8 space-y-8" aria-label="Pages">
         {[
@@ -110,7 +110,7 @@ function Sidebar({ now }: { now: Date }) {
 function MobileTop() {
   const user = useSync((s) => s.user);
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between border-b bg-background/80 px-4 py-2.5 backdrop-blur-xl lg:hidden">
+    <header className="mobile-glass sticky top-0 z-20 flex items-center justify-between border-b bg-background/80 px-4 py-2.5 backdrop-blur-xl lg:hidden">
       <Brand />
       <div className="flex items-center gap-1">
         {!user && <ThemeToggle />}
@@ -127,7 +127,7 @@ function MobileTabs() {
   const MoreIcon = active?.Icon ?? Ellipsis;
   const tab = "flex min-w-0 flex-col items-center gap-1 py-3 text-[11px] font-medium text-muted-foreground";
   return (
-    <nav aria-label="Pages" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
+    <nav aria-label="Pages" className="mobile-glass fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
       {NAV.slice(0, 4).map(({ href, label, Icon }) => (
         <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
           className={cn(tab, isActive(href) && "font-semibold text-primary")}>

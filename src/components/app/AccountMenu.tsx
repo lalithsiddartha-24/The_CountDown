@@ -111,10 +111,12 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={() => setTheme(dark ? "light" : "dark")}
     >
-      {dark ? <Sun /> : <Moon />}
+      <Sun className="hidden dark:block" />
+      <span className="sr-only hidden dark:block">Switch to light theme</span>
+      <Moon className="dark:hidden" />
+      <span className="sr-only dark:hidden">Switch to dark theme</span>
     </Button>
   );
 }

@@ -52,36 +52,102 @@
   --sky-fade: #e8f1ff;
 }
 
+/* Keep the blue brand distinct from the quieter slate reading surfaces.
+   Filled controls use cobalt. Links need a lighter blue against dark glass. */
 .dark {
   color-scheme: dark;
-  --background: #0d1320;
-  --foreground: #edf3ff;
-  --card: #151e30;
-  --primary: #88aaff;
-  --primary-foreground: #101c36;
-  --secondary: #222f48;
-  --secondary-foreground: #dce9ff;
-  --muted: #202b40;
-  --muted-foreground: #a1afc7;
-  --accent: #22345b;
-  --destructive: #ff928c;
-  --border: #27334b;
-  --input: #36435e;
-  --ink: #687892;
-  --brand-text: #9ab6ff;
-  --success: #56d6a7;
-  --warning: #ffbf62;
-  --chart-1: #89aaff;
-  --chart-2: #5bdab5;
-  --chart-3: #b79bff;
-  --chart-4: #ffb063;
-  --chart-5: #ef94c2;
-  --sky: #192849;
-  --mist: #465d93;
-  --sun: #f9f2cf;
-  --sky-fade: #1a2b4d;
+  --background: #0c0f15;
+  --foreground: #f2f5fb;
+  --card: #191d26;
+  --popover: #202532;
+  --sidebar: #11141c;
+  --primary: #95b9ff;
+  --primary-foreground: #0d1a32;
+  --brand: #486bea;
+  --brand-text: #a2c2ff;
+  --secondary: #2b3240;
+  --secondary-foreground: #e4ebfb;
+  --muted: #252b36;
+  --muted-foreground: #acb5c7;
+  --accent: #203255;
+  --destructive: #ff998f;
+  --border: rgb(195 210 239 / 13%);
+  --input: #455063;
+  --ink: #7e8ba1;
+  --ring: #80adff;
+  --success: #65dbaf;
+  --warning: #ffc079;
+  --chart-1: #82adff;
+  --chart-2: #65d9b4;
+  --chart-3: #b9a0ff;
+  --chart-4: #ffb675;
+  --chart-5: #f39eca;
+  --sky: #111d3c;
+  --mist: #697dbf;
+  --sun: #fff5da;
+  --sky-fade: #16233f;
+  --shadow-btn: inset 0 1px #ffffff38, 0 3px 14px -4px #275fff80;
+  --shadow-card: 0 0 0 1px var(--border), inset 0 1px 0 #ffffff0a, 0 12px 36px -14px #03050970;
 }
 
+/* Light grazes the edges of the glass. The solid palette above is the fallback. */
+.dark body {
+  background-image: radial-gradient(ellipse 70% 34rem at 70% -10rem, #203257, transparent);
+}
+.dark [data-slot="card"], .dark aside nav a[aria-current], .dark .course-tile {
+  background-image: linear-gradient(125deg, #d4e1ff0b, transparent 44%, #ffffff02);
+}
+.dark aside nav a[aria-current] {
+  background-image: linear-gradient(105deg, #487eff24, transparent);
+  box-shadow: inset 0 0 0 1px #7cafff2e;
+}
+.dark .countdown { box-shadow: var(--shadow-card); }
+.dark .countdown::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px #ffffff14;
+  pointer-events: none;
+}
+@supports (backdrop-filter: blur(1px)) {
+  @media not (prefers-reduced-transparency: reduce) {
+    .dark [data-slot="card"], .dark .course-tile:not([aria-pressed="true"]) {
+      background-color: color-mix(in srgb, var(--card) 84%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .dark .workspace-sidebar {
+      background: linear-gradient(155deg, #ffffff09, transparent 32%), color-mix(in srgb, var(--sidebar) 84%, transparent);
+      backdrop-filter: blur(24px);
+    }
+    .dark .mobile-glass {
+      background-color: color-mix(in srgb, var(--sidebar) 86%, transparent);
+      backdrop-filter: blur(22px);
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .dark .mobile-glass { background: var(--sidebar); backdrop-filter: none; }
+}
+
+/* A round moon sits behind the responsive, horizontally stretched ridgelines. */
+.dark .summit {
+  background:
+    radial-gradient(ellipse 35% 86% at 89% 76%, #faad9fbd, transparent 72%),
+    linear-gradient(var(--sky), #344f92 33%, var(--mist) 64%, #b6a6dd 84%);
+}
+.dark .summit::before {
+  content: "";
+  position: absolute;
+  top: 28%;
+  right: 14.5%;
+  transform: translate(50%, -50%);
+  height: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 20px #fff0bc55, 0 0 64px #ffdeb169;
+}
 .summit::after {
   content: "";
   position: absolute;
@@ -90,7 +156,20 @@
 }
 @media (max-width: 680px) {
   .summit::after { background: linear-gradient(90deg, var(--sky-fade) 4%, color-mix(in srgb,var(--sky-fade) 90%,transparent) 31%, transparent 75%); }
+  .dark .summit::before { right: 9%; height: 21%; }
   .summit svg { right: -64px; min-width: 580px; }
+  /* Keep the summit near the last quarter, with room for the date on small phones. */
+  .dark .summit svg {
+    min-width: 540px;
+    right: clamp(-64px, 24% - 138px, 0px);
+  }
+  .dark .countdown .summit::after {
+    background: linear-gradient(90deg,
+      var(--sky-fade) 8%,
+      color-mix(in srgb, var(--sky-fade) 93%, transparent) min(50%, 11rem),
+      color-mix(in srgb, var(--sky-fade) 52%, transparent) min(69%, 14rem),
+      transparent 80%);
+  }
 }
 
 @theme inline {
@@ -214,5 +293,12 @@
 }
 .welcome .summit {
   mask-image: linear-gradient(transparent, black 23%);
+}
+.dark .welcome {
+  background: radial-gradient(ellipse 65% 75% at 50% 100%, #334e93a1, transparent),
+              linear-gradient(var(--background), var(--sky) 92%);
+}
+.dark .welcome .summit {
+  mask-image: linear-gradient(transparent, black 15%);
 }
 .welcome .summit::after { display: none; }

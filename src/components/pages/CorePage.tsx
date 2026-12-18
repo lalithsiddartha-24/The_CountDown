@@ -50,7 +50,7 @@ export function CorePage() {
           return (
             <button key={c.subject} aria-pressed={active}
               onClick={() => show((c.lessons.find((l) => !core.done[l.id]) ?? c.lessons[0]).id)}
-              className={cn("rounded-2xl border bg-card p-3.5 text-left transition-colors sm:p-4",
+              className={cn("course-tile rounded-2xl border bg-card p-3.5 text-left transition-colors sm:p-4",
                 active ? "border-primary/60 bg-accent/40 text-primary" : "hover:border-primary/40")}>
               <span className="flex items-center justify-between text-xs text-muted-foreground">
                 <Icon className={cn("size-4", active && "text-primary")} /> {count}/{c.lessons.length}
