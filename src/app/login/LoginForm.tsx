@@ -4,6 +4,7 @@ import { ArrowLeft, Loader2, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
+import { Brand } from "@/components/app/Summit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -60,8 +61,7 @@ export function LoginForm() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-6">
       <div className="flex items-center gap-2.5 self-center">
-        <span className="display grid size-9 place-items-center rounded-xl bg-primary text-xl text-primary-foreground shadow-(--shadow-btn)">P</span>
-        <span className="display text-xl tracking-[-0.02em]">Placement Prep</span>
+        <Brand href="/welcome" />
       </div>
 
       <Card>

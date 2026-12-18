@@ -10,15 +10,7 @@ export function LearnPage() {
   const track = usePrep((s) => trackOf(s.data.learn));
   return (
     <>
-      <PageTitle
-        eyebrow={`Learning · ${track.name}`}
-        title={
-          <>
-            {track.id === "roadmap" ? "Tools, RAG, agents," : "Fine-tuning, RAG,"} <span className="text-brand-text">MCP.</span>
-          </>
-        }
-        description="A few tasks a day, with free resources and a check to prove you got it."
-      />
+      <PageTitle title="AI learning" description={track.name} />
       <TrackPicker />
       {/* Keyed so the open week and day reset when you switch plans. */}
       <LearnHeader key={`h-${track.id}`} now={now} />

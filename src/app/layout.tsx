@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("antialiased", sans.variable, mono.variable)}>
+    <html data-scroll-behavior="smooth" lang="en" suppressHydrationWarning className={cn("antialiased", sans.variable, mono.variable)}>
       <body className="min-h-screen font-sans">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TooltipProvider>{children}</TooltipProvider>

@@ -1,7 +1,7 @@
 "use client";
 
-import { Bookmark, Check, ChevronDown, CircleCheck, Eye, EyeOff, RotateCcw } from "lucide-react";
-import { useId, useState } from "react";
+import { ArrowRight, Bookmark, Check, ChevronDown, CircleCheck, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { type Ref, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { completed, type Exercise } from "@/lib/aptitude/plan";
@@ -13,6 +13,16 @@ export function AptitudePractice({ items, study, pattern }: { items: Exercise[];
   const [revealed, setRevealed] = useState<string[]>([]);
   const [blind, setBlind] = useState(!study);
   const [open, setOpen] = useState(() => (items.find((x) => x.key === pattern) ?? items.find((x) => !aptitude.done[x.key]) ?? items[0])?.key);
+  const activeHeading = useRef<HTMLButtonElement>(null);
+  const showTopic = !blind && items.some((item) => item.topic !== items[0].topic);
+
+  function advance(key: string) {
+    setOpen(key);
+    requestAnimationFrame(() => {
+      activeHeading.current?.focus({ preventScroll: true });
+      activeHeading.current?.scrollIntoView({ block: "start" });
+    });
+  }
 
   if (!items.length) {
     return (
@@ -42,6 +52,9 @@ export function AptitudePractice({ items, study, pattern }: { items: Exercise[];
           item={item}
           index={i}
           blind={blind}
+          showTopic={showTopic}
+          headingRef={open === item.key ? activeHeading : undefined}
+          onNext={i + 1 < items.length ? () => advance(items[i + 1].key) : undefined}
           revealed={revealed.includes(item.key)}
           onReveal={() => setRevealed((shown) => shown.includes(item.key)
             ? shown.filter((key) => key !== item.key)
@@ -54,12 +67,15 @@ export function AptitudePractice({ items, study, pattern }: { items: Exercise[];
   );
 }
 
-function ExerciseRow({ item, index, open, onOpen, blind, revealed, onReveal }: {
+function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, onNext, revealed, onReveal }: {
   item: Exercise;
   index: number;
   open: boolean;
   onOpen: () => void;
   blind: boolean;
+  showTopic: boolean;
+  headingRef?: Ref<HTMLButtonElement>;
+  onNext?: () => void;
   revealed: boolean;
   onReveal: () => void;
 }) {
@@ -76,7 +92,8 @@ function ExerciseRow({ item, index, open, onOpen, blind, revealed, onReveal }: {
       <div className="flex items-center gap-1 pr-2">
         <h3 className="min-w-0 flex-1">
           <button
-            className="flex w-full cursor-pointer items-center gap-3 rounded-xl p-3 text-left font-semibold hover:bg-muted/60"
+            ref={headingRef}
+            className="flex w-full scroll-mt-16 cursor-pointer items-center gap-3 rounded-xl p-3 text-left font-semibold hover:bg-muted/60 lg:scroll-mt-4"
             aria-expanded={open}
             aria-controls={id}
             onClick={(event) => {
@@ -89,7 +106,10 @@ function ExerciseRow({ item, index, open, onOpen, blind, revealed, onReveal }: {
           >
             {done ? <CircleCheck aria-label="Completed" className="size-6 shrink-0 text-chart-2" /> :
               <span className="grid size-6 shrink-0 place-items-center rounded-full bg-muted font-mono text-xs">{index + 1}</span>}
-            <span className="flex-1">{label}</span>
+            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+              {showTopic && <span className="eyebrow mb-1 block text-muted-foreground">{item.topic}</span>}
+              {label}
+            </span>
             <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground", open && "rotate-180")} />
           </button>
         </h3>
@@ -138,6 +158,11 @@ function ExerciseRow({ item, index, open, onOpen, blind, revealed, onReveal }: {
             <Button variant={done ? "secondary" : "default"} size="sm" aria-pressed={done} onClick={() => toggleExercise(item.key)}>
               {done ? <><RotateCcw /> Undo completion</> : <><Check /> Mark done</>}
             </Button>
+            {onNext && (
+              <Button variant="ghost" size="sm" className="ml-auto" onClick={onNext}>
+                Next question <ArrowRight />
+              </Button>
+            )}
           </div>
         </div>
       </div>

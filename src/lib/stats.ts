@@ -42,7 +42,7 @@ export function history(d: PrepData, now: Date) {
     rows.push({ date: dayKey(day), actual: round(pct * 100), pace: round((i / span) * 100) });
     const e = d.log[dayKey(day)];
     if (e) for (const p of ps) {
-      const field = p.id === "apt" && d.aptitude.start ? "r" : LOG_FIELD[p.id];
+      const field = p.id === "apt" && d.aptitude.start ? "r" : p.id === "cs" && d.core.start ? "theory" : LOG_FIELD[p.id];
       after[p.id] += e[field] ?? 0;
     }
   }
@@ -58,6 +58,6 @@ export function thisWeek(d: PrepData, now: Date) {
 }
 
 export const items = (e?: DayLog) =>
-  e ? [e.c && ["coding", e.c], (e.a || e.r) && ["apt", e.a + (e.r ?? 0)], e.s && ["cs", e.s], e.l && ["learn", e.l], e.p && ["proj", e.p]].filter(Boolean) as [keyof typeof PILLAR_COLOR, number][] : [];
+  e ? [e.c && ["coding", e.c], (e.a || e.r) && ["apt", e.a + (e.r ?? 0)], (e.s || e.theory) && ["cs", e.s + (e.theory ?? 0)], e.l && ["learn", e.l], e.p && ["proj", e.p]].filter(Boolean) as [keyof typeof PILLAR_COLOR, number][] : [];
 
 const round = (n: number) => Math.round(n * 10) / 10;

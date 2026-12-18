@@ -4,99 +4,93 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Clean product theme: white surfaces, hairline rings, soft layered shadows,
- * pill buttons, Schibsted Grotesk throughout (bold and tight for headings).
- * --ink is the outline colour for small controls (checkboxes, swatches).
- */
+/* Cool paper, ink and a single blue action colour. */
 :root {
-  --background: #fbfbfb;
-  --foreground: #111111;
-  --card: #ffffff;
-  --card-foreground: #111111;
-  --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #111111;
-  --primary-foreground: #ffffff;
-  --secondary: #f3f3f2;
-  --secondary-foreground: #111111;
-  --muted: #f3f3f2;
-  --muted-foreground: #6b6b6b;
-  --accent: #f3f3f2;
-  --accent-foreground: #111111;
-  --destructive: #d43a2f;
-  --border: #ececec;
-  --input: #e2e2e2;
-  --ring: #111111;
-  --ink: #d6d6d6;
-  --ink-shadow: rgb(17 17 17 / 0.06);
-  --brand: #e5532d;
-  --brand-text: #c2410c;
-  --success: #1f8a4c;
-  --warning: #b7791f;
-  --glow: #e3edf2;
-  --shadow-card: 0 0 0 1px rgb(17 17 17 / 0.06), 0 1px 2px rgb(17 17 17 / 0.04), 0 16px 36px -22px rgb(20 30 60 / 0.22);
-  --shadow-btn: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(17 17 17 / 0.3), 0 8px 18px -8px rgb(17 17 17 / 0.55);
-  --shadow-soft: 0 0 0 1px rgb(17 17 17 / 0.07), 0 1px 2px rgb(17 17 17 / 0.05);
-  /* Pillars: coding, aptitude, CS, projects, learning. */
-  --chart-1: #e5532d;
-  --chart-2: #2f8a68;
-  --chart-3: #4a5fd6;
-  --chart-4: #d89614;
-  --chart-5: #a845a0;
-  --radius: 0.875rem;
-  --sidebar: #f7f7f6;
-  --sidebar-foreground: #111111;
-  --sidebar-primary: #111111;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #111111;
-  --sidebar-border: #ececec;
-  --sidebar-ring: #111111;
+  --background: #f7f9fc;
+  --foreground: #172139;
+  --card: #fff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #315ce8;
+  --primary-foreground: #fff;
+  --secondary: #eef2fb;
+  --secondary-foreground: #2d4271;
+  --muted: #f1f4f9;
+  --muted-foreground: #63718b;
+  --accent: #edf2ff;
+  --accent-foreground: var(--primary);
+  --destructive: #bd3d35;
+  --border: #e5eaf2;
+  --input: #dfe5ee;
+  --ring: #6486f8;
+  --ink: #bdc8da;
+  --brand: var(--primary);
+  --brand-text: #2d57dc;
+  --success: #15805c;
+  --warning: #ac6509;
+  --shadow-card: 0 0 0 1px var(--border), 0 4px 12px -5px #2033640d;
+  --shadow-btn: 0 2px 4px #1a49b71c;
+  --shadow-soft: 0 0 0 1px var(--input);
+  --chart-1: #3b65e9;
+  --chart-2: #138061;
+  --chart-3: #8250cf;
+  --chart-4: #ba6816;
+  --chart-5: #ac477e;
+  --radius: .75rem;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --sky: #dbe9ff;
+  --mist: #f3f8ff;
+  --sun: #ffcf91;
+  --sky-fade: #e8f1ff;
 }
 
 .dark {
-  --background: #0c0c0d;
-  --foreground: #f2f2f2;
-  --card: #151516;
-  --card-foreground: #f2f2f2;
-  --popover: #151516;
-  --popover-foreground: #f2f2f2;
-  --primary: #f2f2f2;
-  --primary-foreground: #111111;
-  --secondary: #1e1e20;
-  --secondary-foreground: #f2f2f2;
-  --muted: #1e1e20;
-  --muted-foreground: #9b9b9f;
-  --accent: #1e1e20;
-  --accent-foreground: #f2f2f2;
-  --destructive: #f26b5f;
-  --border: #252527;
-  --input: #2e2e31;
-  --ring: #f2f2f2;
-  --ink: #3a3a3d;
-  --ink-shadow: rgb(0 0 0 / 0.3);
-  --brand: #f26b45;
-  --brand-text: #fb8c5f;
-  --success: #4cc787;
-  --warning: #e8b23a;
-  --glow: #16202a;
-  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.07), 0 16px 36px -22px rgb(0 0 0 / 0.8);
-  --shadow-btn: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 18px -8px rgb(0 0 0 / 0.7);
-  --shadow-soft: 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(0 0 0 / 0.3);
-  --chart-1: #ff7a52;
-  --chart-2: #4fbf93;
-  --chart-3: #8b9bff;
-  --chart-4: #f0bb45;
-  --chart-5: #d47ccc;
-  --sidebar: #111112;
-  --sidebar-foreground: #f2f2f2;
-  --sidebar-primary: #f2f2f2;
-  --sidebar-primary-foreground: #111111;
-  --sidebar-accent: #1e1e20;
-  --sidebar-accent-foreground: #f2f2f2;
-  --sidebar-border: #232325;
-  --sidebar-ring: #f2f2f2;
+  color-scheme: dark;
+  --background: #0d1320;
+  --foreground: #edf3ff;
+  --card: #151e30;
+  --primary: #88aaff;
+  --primary-foreground: #101c36;
+  --secondary: #222f48;
+  --secondary-foreground: #dce9ff;
+  --muted: #202b40;
+  --muted-foreground: #a1afc7;
+  --accent: #22345b;
+  --destructive: #ff928c;
+  --border: #27334b;
+  --input: #36435e;
+  --ink: #687892;
+  --brand-text: #9ab6ff;
+  --success: #56d6a7;
+  --warning: #ffbf62;
+  --chart-1: #89aaff;
+  --chart-2: #5bdab5;
+  --chart-3: #b79bff;
+  --chart-4: #ffb063;
+  --chart-5: #ef94c2;
+  --sky: #192849;
+  --mist: #465d93;
+  --sun: #f9f2cf;
+  --sky-fade: #1a2b4d;
+}
+
+.summit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--sky-fade) 6%, color-mix(in srgb,var(--sky-fade) 94%,transparent) 22%, transparent 64%);
+}
+@media (max-width: 680px) {
+  .summit::after { background: linear-gradient(90deg, var(--sky-fade) 4%, color-mix(in srgb,var(--sky-fade) 90%,transparent) 31%, transparent 75%); }
+  .summit svg { right: -64px; min-width: 580px; }
 }
 
 @theme inline {
@@ -154,10 +148,12 @@
   }
   body {
     @apply bg-background text-foreground;
-    /* Soft glow at the top of the page. */
-    background-image: radial-gradient(1100px 420px at 50% -120px, var(--glow), transparent 70%);
-    background-repeat: no-repeat;
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
   }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  button, a { transition: background-color 150ms, color 150ms, box-shadow 150ms; }
   html {
     scroll-padding-top: 24px;
     scroll-behavior: smooth;
@@ -165,8 +161,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -192,7 +191,7 @@
 @utility display {
   font-family: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   line-height: 1.05;
 }
 /* Small label above a value or section. */
@@ -202,30 +201,18 @@
   letter-spacing: 0.01em;
 }
 
-/* Tick the mascot. */
-@keyframes tick-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-@keyframes tick-wave {
-  0%, 100% { transform: rotate(0deg); }
-  20% { transform: rotate(-18deg); }
-  40% { transform: rotate(10deg); }
-  60% { transform: rotate(-14deg); }
-  80% { transform: rotate(6deg); }
-}
-@keyframes tick-blink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.1); }
-}
-@keyframes tick-pop {
-  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+@keyframes enter-content {
+  from { opacity: .25; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
-.tick-bob { animation: tick-bob 2.8s ease-in-out infinite; }
-.tick-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: tick-wave 1.2s ease-in-out 1; }
-.tick-blink { transform-box: fill-box; transform-origin: center; animation: tick-blink 4.5s infinite; }
-.tick-pop { transform-origin: bottom right; animation: tick-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
-@media (prefers-reduced-motion: reduce) {
-  .tick-bob, .tick-wave, .tick-blink, .tick-pop { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .enter-content { animation: enter-content .22s ease-out; }
 }
+
+.welcome {
+  background: linear-gradient(to bottom, var(--card) 0%, var(--sky-fade) 65%, var(--sky));
+}
+.welcome .summit {
+  mask-image: linear-gradient(transparent, black 23%);
+}
+.welcome .summit::after { display: none; }

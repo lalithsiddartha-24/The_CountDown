@@ -46,7 +46,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { theme, setTheme } = useTheme();
 
   if (!user) {
-    if (status === "loading") return null;
+    if (status === "loading" || status === "off") return null;
     return (
       <Button variant="outline" className={cn("justify-start", !compact && "w-full")} render={<Link href="/login" />} nativeButton={false}>
         <LogIn /> {compact ? "Sign in" : "Sign in to sync"}

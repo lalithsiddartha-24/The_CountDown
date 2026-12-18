@@ -10,6 +10,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PROJECT_NAMES, type ProjectName } from "@/lib/config";
+import { coreStatus } from "@/lib/core";
 import { aptitudeStatus } from "@/lib/aptitude/plan";
 import { sprintToday } from "@/lib/dsa";
 import { buildPrompt, PROMPT_TABS, type PromptId } from "@/lib/prompts";
@@ -43,6 +44,7 @@ export function Prompts({ now }: { now: Date }) {
   const [copied, setCopied] = useState<"" | "ok" | "select">("");
   const pre = useRef<HTMLPreElement>(null);
   const text = buildPrompt(tab, data, now);
+  const core = coreStatus(data.core);
   const exercise = aptitudeStatus(data.aptitude, now).today?.items.find((x) => !data.aptitude.done[x.key]);
 
   async function copy() {
@@ -98,7 +100,8 @@ export function Prompts({ now }: { now: Date }) {
             )}
             {tab === "cs" && (
               <p className="text-sm text-muted-foreground">
-                Subject: <span className="font-medium text-foreground">{data.subject}</span> (change it in Pillars).
+                {core.subject} · {core.next?.title ?? "Review"}
+                {core.next && <Button size="sm" variant="outline" className="mt-2 block" onClick={() => setInput("csTopic", core.next?.title ?? "")}>Use current lesson</Button>}
               </p>
             )}
             {INPUTS[tab].map((f) => (

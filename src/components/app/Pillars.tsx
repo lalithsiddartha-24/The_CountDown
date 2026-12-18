@@ -1,14 +1,13 @@
 "use client";
 
-import { ArrowRight, Check, Minus, Plus } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { COUNTERS, type CounterId, PROJECT_INFO, PROJECT_NAMES, PROJECTS, SUBJECTS, type Subject, TOTALS } from "@/lib/config";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { COUNTERS, type CounterId, type ProjectName, PROJECT_INFO, PROJECT_NAMES, PROJECTS, TOTALS } from "@/lib/config";
 import { dayKey } from "@/lib/dates";
 import { nextMilestone, pillars, round1 } from "@/lib/pace";
 import { PILLAR_COLOR } from "@/lib/stats";
@@ -20,6 +19,7 @@ const LOG_KEY = { coding: "c", apt: "a", cs: "s", learn: "l" } as const;
 /** Pillars ticked off on their own page rather than with + / −. */
 const PLAN_LINK = {
   coding: { href: "/dsa", label: "Checklist", note: "Sprint checklist" },
+  cs: { href: "/core", label: "Study", note: "Lessons" },
   apt: { href: "/aptitude", label: "Roadmap", note: "Exercises" },
   learn: { href: "/learn", label: "Plan", note: "Day-by-day plan" },
 } as const;
@@ -56,11 +56,11 @@ export function PillarsSection({ now }: { now: Date }) {
 
 function CounterRow({ id, now }: { id: RowId; now: Date }) {
   const data = usePrep((s) => s.data);
-  const { bump, setSubject } = usePrep.getState();
+  const { bump } = usePrep.getState();
   const p = pillars(data, now).find((x) => x.id === id)!;
   const roadmap = id === "apt" && data.aptitude.start;
-  const today = data.log[dayKey(now)]?.[roadmap ? "r" : LOG_KEY[id]] ?? 0;
-  const manual = id === "cs" || (id === "apt" && !roadmap);
+  const today = data.log[dayKey(now)]?.[roadmap ? "r" : id === "cs" && data.core.start ? "theory" : LOG_KEY[id]] ?? 0;
+  const manual = id === "apt" && !roadmap;
   const plan = manual ? null : PLAN_LINK[id];
 
   return (
@@ -72,7 +72,6 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
         </div>
         <div className="mt-0.5 text-xs text-muted-foreground">
           {today ? `+${today} today` : "Nothing logged today"}
-          {id === "cs" && ` · ${data.subject}`}
           {plan && ` · ${plan.note}`}
           {id === "apt" && !plan && <Link href="/aptitude" className="block underline">Start roadmap</Link>}
         </div>
@@ -80,22 +79,6 @@ function CounterRow({ id, now }: { id: RowId; now: Date }) {
 
       <div className="col-span-2 row-start-2 flex flex-col gap-2 lg:col-span-1 lg:row-start-auto">
         <PaceBar value={p.done / p.total} pace={p.expected / p.total} color={PILLAR_COLOR[id]} />
-        {id === "cs" && (
-          <ToggleGroup
-            value={[data.subject]}
-            onValueChange={(v) => v[0] && setSubject(v[0] as Subject)}
-            variant="outline"
-            size="sm"
-            spacing={0}
-            aria-label="Current CS subject"
-          >
-            {SUBJECTS.map((s) => (
-              <ToggleGroupItem key={s} value={s} className="px-3 text-xs">
-                {s}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        )}
       </div>
 
       <div className="hidden text-right lg:block">
@@ -175,75 +158,89 @@ export function ProjectsCard({ now }: { now: Date }) {
   const toggle = usePrep((s) => s.toggleMilestone);
   const next = nextMilestone(data);
   const p = pillars(data, now).find((x) => x.id === "proj")!;
+  const [open, setOpen] = useState<ProjectName | null>(next?.name ?? null);
 
   return (
-    <Card id="projects">
-      <CardHeader className="border-b">
-        <CardTitle>Projects</CardTitle>
-        <CardDescription>Build in order. Each milestone shows the roadmap days that teach it. Tick it when it works end to end.</CardDescription>
-        <CardAction className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">{p.done} / {p.total}</span>
+    <Card id="projects" className="gap-0 pb-0">
+      <CardHeader className="gap-3 border-b">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <CardTitle>{p.done} of {p.total} milestones</CardTitle>
           <StatusBadge gap={p.gap} behind={p.behind} />
-        </CardAction>
+        </div>
+        <PaceBar value={p.done / p.total} pace={p.expected / p.total} color={PILLAR_COLOR.proj} />
       </CardHeader>
-      <CardContent className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {PROJECT_NAMES.map((name) => {
+      <CardContent className="divide-y px-0">
+        {PROJECT_NAMES.map((name, index) => {
           const steps = data.projects[name];
           const n = steps.filter(Boolean).length;
+          const expanded = name === open;
+          const current = next?.name === name;
+          const info = PROJECT_INFO[name];
+          const id = `project-${index}`;
           return (
-            <div key={name} className="flex flex-col gap-3 md:last:odd:col-span-2 xl:last:odd:col-span-3">
-              <div className="flex items-baseline justify-between">
-                <h3 className="font-medium">{name}</h3>
-                <span className="text-xs text-muted-foreground">{n}/{steps.length}</span>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                {PROJECT_INFO[name].pitch}
-                {PROJECT_INFO[name].repo && <code className="mt-1 block font-mono text-[11px]">{PROJECT_INFO[name].repo}</code>}
-              </p>
-              <PaceBar value={n / steps.length} color={PILLAR_COLOR.proj} />
-              <ul className="flex flex-col">
-                {PROJECTS[name].map((t, i) => {
-                  const on = steps[i];
-                  const isNext = next?.name === name && next.index === i;
-                  return (
-                    <li key={t}>
-                      <button
-                        aria-pressed={on}
-                        onClick={() => {
-                          toggle(name, i);
-                          if (!on) toast.success("Milestone completed", { description: `${name}, step ${i + 1}: ${t}` });
-                        }}
-                        className={cn(
-                          "flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-sm transition-colors hover:bg-muted",
-                          isNext && "bg-muted/60",
-                        )}
-                      >
-                        <span
+            <div key={name}>
+              <h2>
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={id}
+                  onClick={() => setOpen(expanded ? null : name)}
+                  className="flex w-full items-center gap-3 px-4 py-4 text-left transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-6"
+                >
+                  <span className={cn("grid size-7 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium text-muted-foreground", current && "bg-primary text-primary-foreground")}>
+                    {n === steps.length ? <Check className="size-4 text-success" /> : index + 1}
+                  </span>
+                  <span className="min-w-0 flex-1 font-medium">
+                    {name}
+                    {current && !expanded && (
+                      <span className="mt-1 block text-xs text-brand-text">Next · {next.title}</span>
+                    )}
+                  </span>
+                  <span className="text-xs tabular-nums text-muted-foreground">
+                    {n}/{steps.length}<span className="sr-only"> milestones complete</span>
+                  </span>
+                  <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", expanded && "rotate-180")} />
+                </button>
+              </h2>
+              <div id={id} hidden={!expanded} className="px-4 pb-4 sm:px-6 sm:pl-16">
+                <p className="mb-3 text-sm text-muted-foreground">
+                  {info.pitch}
+                  {info.repo && <code className="mt-1 block break-all font-mono text-xs">{info.repo}</code>}
+                </p>
+                <ul className="space-y-1">
+                  {PROJECTS[name].map((t, i) => {
+                    const on = steps[i];
+                    const isNext = current && next.index === i;
+                    return (
+                      <li key={t}>
+                        <button
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() => {
+                            toggle(name, i);
+                            if (!on) toast.success("Milestone completed", { description: `${name}, step ${i + 1}: ${t}` });
+                          }}
                           className={cn(
-                            "grid size-4.5 flex-none place-items-center rounded-[6px] border border-ink shadow-xs",
-                            on ? "bg-primary text-primary-foreground" : "bg-card",
+                            "flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring",
+                            isNext && "bg-primary/5",
                           )}
                         >
-                          {on && <Check className="size-3" strokeWidth={3} />}
-                        </span>
-                        <span className="flex-1">
-                          <span className={cn(on && "text-muted-foreground line-through")}>
-                            <span className="text-muted-foreground">{i + 1}.</span> {t}
+                          <span className={cn("mt-0.5 grid size-4.5 shrink-0 place-items-center rounded-md border border-ink", on ? "bg-primary text-primary-foreground" : "bg-card")}>
+                            {on && <Check className="size-3" strokeWidth={3} />}
                           </span>
-                          <span className="block text-xs text-muted-foreground">
-                            {PROJECT_INFO[name].needs[i]}
+                          <span className="min-w-0 flex-1">
+                            <span className={cn(on && "text-muted-foreground line-through")}>{t}</span>
+                            <span className="mt-0.5 block text-xs text-muted-foreground">
+                              {isNext && <span className="font-semibold text-brand-text">Next · </span>}
+                              {info.needs[i]}
+                            </span>
                           </span>
-                        </span>
-                        {isNext && (
-                          <Badge variant="secondary" className="text-[10px]">
-                            Next
-                          </Badge>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </div>
           );
         })}

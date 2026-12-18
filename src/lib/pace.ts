@@ -7,6 +7,7 @@ import {
   TOTALS,
 } from "./config";
 import { aptitudeStatus, sessions } from "./aptitude/plan";
+import { coreStatus } from "./core";
 import { daysBetween, deadline, parseKey } from "./dates";
 import { sprintStatus } from "./dsa";
 import { learnStatus } from "./learn";
@@ -120,16 +121,20 @@ export function pillars(d: PrepData, now: Date): Pillar[] {
     behind: ls.done - ls.expected < -2,
   };
 
+  const core = coreStatus(d.core);
+  const cs = d.core.start
+    ? make("cs", "Core CS", "lessons", core.completed, core.total)
+    : make("cs", "Core CS", "topics", d.counts.cs, TOTALS.cs);
   return [
     coding,
     aptitude,
-    make("cs", "CS fundamentals", "topics", d.counts.cs, TOTALS.cs),
+    cs,
     learn,
     make("proj", "Projects", "milestones", milestonesDone(d), PROJECT_TOTAL),
   ];
 }
 
-export const activity = (e?: DayLog) => (e ? e.c + e.a + (e.r ?? 0) + e.s + e.p + (e.l ?? 0) : 0);
+export const activity = (e?: DayLog) => (e ? e.c + e.a + (e.r ?? 0) + e.s + (e.theory ?? 0) + e.p + (e.l ?? 0) : 0);
 
 /** Consecutive days with logged work, ending today (or yesterday if today is empty). */
 export function streak(log: Record<string, DayLog>, now: Date, key: (d: Date) => string) {

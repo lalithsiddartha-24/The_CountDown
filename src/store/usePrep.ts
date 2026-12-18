@@ -7,7 +7,6 @@ import {
   PROJECT_NAMES,
   PROJECTS,
   type ProjectName,
-  type Subject,
   TOTALS,
 } from "@/lib/config";
 import { addDays, dayKey } from "@/lib/dates";
@@ -27,6 +26,7 @@ const emptyLearn = (): LearnState => ({ track: "roadmap", roadStart: null, start
 
 /** Fill in fields that older saved copies (this device or the cloud) don't have. */
 export function normalize(d: PrepData): PrepData {
+  d.core ??= { start: null, done: {} };
   d.aptitude ??= emptyAptitude();
   if (!d.dsa) d.dsa = emptyDsa();
   d.dsa.done ??= {};
@@ -49,7 +49,7 @@ const defaultInputs: PromptInputs = {
   dsaProblem: "LC 3 Longest Substring Without Repeating Characters",
   aptTopic: "Time & Work",
   aptLevel: "have done basics",
-  csTopic: "Normalization",
+  csTopic: "",
   project: PROJECT_NAMES[0],
   stuck: "",
 };
@@ -79,7 +79,7 @@ export function sampleData(now = new Date()): PrepData {
     sample: true,
     start: dayKey(addDays(now, -20)),
     counts: { coding: 12, apt: 2, cs: 7 },
-    subject: "DBMS",
+    core: { start: null, done: {} },
     projects,
     leftOff: { problem: "LC 238 Product of Array Except Self", topic: "DBMS: 2NF vs 3NF" },
     today: { free: "5 PM–11 PM", breaks: "dinner 8–9 PM", special: "nothing" },
@@ -135,7 +135,7 @@ type State = {
   startLearning: (day: string) => void;
   /** Choose which learning plan to follow. Ticks and dates in both are kept. */
   setTrack: (track: TrackId) => void;
-  setSubject: (s: Subject) => void;
+  toggleTheory: (id: string) => void;
   setField: <K extends "leftOff" | "today">(group: K, key: keyof PrepData[K], value: string) => void;
   setNote: (note: string) => void;
   setInput: <K extends keyof PromptInputs>(key: K, value: PromptInputs[K]) => void;
@@ -243,7 +243,21 @@ export const usePrep = create<State>()(
             else d.learn.start = day;
           }),
         setTrack: (track) => change((d) => void (d.learn.track = track)),
-        setSubject: (s) => change((d) => void (d.subject = s)),
+        toggleTheory: (id) =>
+          change((d) => {
+            const previous = d.core.done[id];
+            if (previous) {
+              delete d.core.done[id];
+              const entry = d.log[previous];
+              if (entry?.theory) entry.theory--;
+            } else {
+              const date = dayKey(new Date());
+              d.core.start ??= date;
+              d.core.done[id] = date;
+              const entry = today(d);
+              entry.theory = (entry.theory ?? 0) + 1;
+            }
+          }),
         setField: (group, key, value) =>
           change((d) => {
             (d[group] as Record<string, string>)[key as string] = value;
@@ -261,7 +275,8 @@ export const usePrep = create<State>()(
     },
     {
       name: "placement-prep",
-      version: 6,
+      version: 7,
+      // v6 tracked CS manually and has no per-lesson completion data.
       // v1 copies have no DSA sprint; v2 copies have no learning plan and the old projects; v3 copies have no roadmap;
       // v4 copies have the previous projects. v5 copies only have the manual aptitude counter.
       migrate: (persisted) => {

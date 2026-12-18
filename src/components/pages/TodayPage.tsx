@@ -1,47 +1,68 @@
 "use client";
 
-import { ArrowRight, Check, Minus, Play, Plus, Undo2 } from "lucide-react";
+import {
+  ArrowUpRight, CalendarDays, Check, ChevronDown, ChevronRight, CircleCheck, CodeXml,
+  Calculator, Flame, FolderKanban, GraduationCap, Layers, Minus, NotebookPen, Plus, Undo2,
+} from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { toast } from "sonner";
+import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { aptitudeStatus, completed, sessions } from "@/lib/aptitude/plan";
-import { daysBetween, dayKey, deadline, longDate } from "@/lib/dates";
-import { perDayOn, sprintToday } from "@/lib/dsa";
-import { nextMilestone, pillars, round1, streak } from "@/lib/pace";
+import { aptitudeStatus, sessions } from "@/lib/aptitude/plan";
+import { coreStatus } from "@/lib/core";
+import { addDays, daysBetween, dayKey, deadline, longDate } from "@/lib/dates";
+import { sprintToday } from "@/lib/dsa";
+import { activity, nextMilestone, streak } from "@/lib/pace";
 import { overall, PILLAR_COLOR } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 import { usePrep } from "@/store/usePrep";
 import { ProblemRow } from "../app/DsaSprint";
-import { dayLabel } from "@/lib/learn";
 import { TaskRow, useLearnToday } from "../app/LearnPlan";
-import { PageTitle, useNow } from "../shell/AppShell";
+import { PaceBar } from "../app/PaceBar";
+import { Summit } from "../app/Summit";
+import { useNow } from "../shell/AppShell";
 
-/** Home: just what to do today, as one checklist. */
 export function TodayPage() {
   const now = useNow();
   const left = Math.max(0, daysBetween(now, deadline()));
-  const h = new Date().getHours();
-  const greeting = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
-
+  const sample = usePrep((s) => s.data.sample);
+  const canUndo = usePrep((s) => s.history.length > 0);
+  const { startFresh, undo } = usePrep.getState();
   return (
     <>
-      <PageTitle
-        eyebrow={longDate(now)}
-        title={
-          <>
-            {greeting}. <span className="text-brand-text">{left} days to go.</span>
-          </>
-        }
-        action={<UndoButton />}
-      />
-      <SampleNotice />
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <Checklist now={now} />
-        <div className="flex flex-col gap-6">
-          <PaceCard now={now} />
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="display text-3xl sm:text-[2.15rem]">Today</h1>
+        <time className="flex items-center gap-2 text-xs font-medium text-muted-foreground sm:text-sm" dateTime={dayKey(now)}>
+          <CalendarDays className="hidden size-4 sm:block" />{longDate(now)}
+        </time>
+      </header>
+      <section className="relative flex min-h-40 flex-col justify-center overflow-hidden rounded-[22px] p-6 sm:min-h-48 sm:px-9">
+        <Summit />
+        <div className="relative">
+          <p className="text-[10px] font-bold tracking-[.16em] text-brand-text uppercase sm:text-[11px]">Placement countdown</p>
+          <p className="display mt-2 text-[2.65rem] sm:text-[3.65rem]">{left} <span className="text-[.65em] tracking-tight">days left</span></p>
+          <p className="mt-2 text-[13px] font-medium text-foreground/70 sm:text-sm">Campus placements · 1 June 2027</p>
+        </div>
+      </section>
+      <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(264px,32%)] lg:gap-6">
+        <Card className="gap-2 py-0">
+          <div className="flex items-center justify-between gap-3 px-5 pt-5 sm:px-6">
+            <h2 className="display text-xl">Study plan</h2>
+            <Button variant="ghost" size="sm" disabled={!canUndo} onClick={undo} className="text-muted-foreground">
+              <Undo2 /> Undo
+            </Button>
+          </div>
+          <Checklist now={now} />
+          {sample && (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t bg-muted/50 px-5 py-3 text-xs text-muted-foreground sm:px-6">
+              Previewing sample data
+              <button className="font-semibold text-primary hover:underline" onClick={startFresh}>Start with my own numbers</button>
+            </div>
+          )}
+        </Card>
+        <div className="grid min-w-0 gap-5 lg:gap-6">
+          <Week now={now} />
           <NoteCard now={now} />
         </div>
       </div>
@@ -53,244 +74,138 @@ function Checklist({ now }: { now: Date }) {
   const data = usePrep((s) => s.data);
   const { bump, toggleMilestone, startSprint } = usePrep.getState();
   const { st, today, overdue } = sprintToday(data.dsa, now);
+  const apt = aptitudeStatus(data.aptitude, now);
+  const session = sessions[apt.focus - 1];
+  const core = coreStatus(data.core);
+  const learn = useLearnToday(now);
   const log = data.log[dayKey(now)];
   const next = nextMilestone(data);
-  const dsaLeft = today.filter((x) => !data.dsa.done[x.key]).length;
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-2xl">Today&apos;s checklist</CardTitle>
-        <CardDescription>Five things. Tick them off as you go.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col divide-y">
-        <Block
-          color={PILLAR_COLOR.coding}
-          title="DSA"
-          meta={
-            st.started && today.length
-              ? `Day ${st.day} · ${today[0].concept} · ${dsaLeft ? `${dsaLeft} left` : "done"}`
-              : st.started
-                ? "Revision day"
-                : "Sprint not started"
-          }
-        >
-          {!st.started ? (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-muted-foreground">
-                60 problems in 30 days. Day 1 is {perDayOn(st.sprint, 1)} problems.
-              </p>
-              <Button onClick={() => startSprint(dayKey(now))}>
-                <Play /> Start the sprint
-              </Button>
+  const pending = today.filter((x) => !data.dsa.done[x.key]);
+  const waiting = session.items.filter((x) => !data.aptitude.done[x.key]);
+  const [open, setOpen] = useState("");
+  const rows: {
+    key: keyof typeof PILLAR_COLOR; href: string; icon: typeof Layers; title: string; detail: string;
+    complete: boolean; content?: ReactNode;
+  }[] = [
+    {
+      key: "coding", href: "/dsa", icon: CodeXml, title: "DSA sprint",
+      detail: !st.started ? "Start with recursion · 30 days" : today.length ? `Day ${st.day} · ${today[0].concept} · ${pending.length} left` : "Revision day",
+      complete: st.finished || (today.length > 0 && !pending.length),
+      content: !st.started ? <Button size="sm" onClick={() => startSprint(dayKey(now))}>Start the sprint</Button> : (
+        <>
+          {today.length ? <ul className="space-y-3">{today.map((item) => <ProblemRow key={item.key} item={item} />)}</ul> :
+            <p>Revisit a problem you found challenging.</p>}
+          {overdue.length > 0 && <Link href="/dsa" className="text-primary">{overdue.length} earlier problems to revisit</Link>}
+        </>
+      ),
+    },
+    {
+      key: "apt", href: "/aptitude", icon: Calculator, title: "Aptitude",
+      detail: apt.day < 1 ? `Starts in ${1 - apt.day} days` : `Day ${session.day} · ${session.title}`,
+      complete: !waiting.length,
+      content: (
+        <>
+          <p>{session.items.length - waiting.length}/{session.items.length} done{waiting.length > 0 && ` · Next up: ${waiting[0].title}`}</p>
+          {apt.catchUp && <Link className="text-primary" href={`/aptitude?day=${apt.catchUp}`}>{apt.overdue} overdue · Catch up from day {apt.catchUp}</Link>}
+          {!data.aptitude.start && (
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              Manual log
+              <Button variant="outline" size="icon-xs" aria-label="Remove one aptitude" disabled={!log?.a} onClick={() => bump("apt", -1)}><Minus /></Button>
+              {log?.a ?? 0}
+              <Button variant="outline" size="icon-xs" aria-label="Log one aptitude" onClick={() => bump("apt", 1)}><Plus /></Button>
             </div>
-          ) : today.length ? (
-            <ul className="flex flex-col gap-3">
-              {today.map((x) => (
-                <ProblemRow key={x.key} item={x} />
-              ))}
-            </ul>
-          ) : (
-            <p className="text-sm text-muted-foreground">No new problems. Redo one Medium from last week without notes.</p>
           )}
-          {overdue.length > 0 && (
-            <Link href="/dsa" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-destructive hover:underline">
-              {overdue.length} overdue from earlier days <ArrowRight className="size-4" />
+        </>
+      ),
+    },
+    {
+      key: "cs", href: "/core", icon: Layers, title: "Core CS",
+      detail: core.next ? `${core.subject} · ${core.next.title}` : "All lessons complete",
+      complete: Boolean(log?.theory) || !core.next,
+    },
+    {
+      key: "learn", href: "/learn", icon: GraduationCap, title: "AI learning",
+      detail: learn.st.today?.topic ?? (!learn.st.started ? "Choose your start date" : learn.startsIn ? `Starts in ${learn.startsIn} days` : learn.st.rest ? "Rest day" : "Review your learning plan"),
+      complete: Boolean(learn.st.today && !learn.left),
+      content: learn.st.today && (
+        <>
+          <ul className="space-y-3">{learn.st.todayItems.map((item) => <TaskRow key={item.key} item={item} />)}</ul>
+          {learn.st.overdue.length > 0 && <Link href="/learn" className="text-primary">{learn.st.overdue.length} earlier tasks to revisit</Link>}
+        </>
+      ),
+    },
+    {
+      key: "proj", href: "/projects", icon: FolderKanban, title: "Projects",
+      detail: next ? `${next.name} · Step ${next.index + 1}` : "All milestones complete",
+      complete: Boolean(log?.p) || !next,
+      content: next && <button className="flex items-start gap-2 text-left" onClick={() => toggleMilestone(next.name, next.index)}>
+        <span className="mt-0.5 size-4 shrink-0 rounded border border-ink" />{next.title}
+      </button>,
+    },
+  ];
+  return (
+    <ul className="divide-y px-5 pb-2 sm:px-6">
+      {rows.map(({ key, href, icon: Icon, title, detail, complete, content }) => (
+        <li key={key}>
+          <div className="flex items-center gap-2">
+            <Link href={href} className="group flex min-w-0 flex-1 items-center gap-3 py-[17px] sm:gap-4">
+              <span style={{ color: PILLAR_COLOR[key], background: `color-mix(in srgb, ${PILLAR_COLOR[key]} 10%, transparent)` }}
+                className="grid size-10 shrink-0 place-items-center rounded-xl transition-transform group-hover:scale-105 sm:size-11">
+                <Icon className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 text-[15px] font-semibold group-hover:text-primary">{title}
+                  {complete && <CircleCheck aria-label="Done today" className="size-4 text-success" />}
+                </span>
+                <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{detail}</span>
+              </span>
+              {!content && <ChevronRight className="mx-2 size-4 shrink-0 text-muted-foreground" />}
             </Link>
-          )}
-        </Block>
-
-        <AptitudeBlock now={now} />
-
-        <Block color={PILLAR_COLOR.cs} title="CS fundamentals" meta={log?.s ? `${log.s} done today` : `One ${data.subject} topic`}>
-          <Counter
-            label="CS topic"
-            value={log?.s ?? 0}
-            onMinus={() => bump("cs", -1)}
-            onPlus={() => {
-              bump("cs", 1);
-              toast.success(`${data.subject} topic logged`);
-            }}
-          />
-        </Block>
-
-        <LearnBlock now={now} />
-
-        <Block color={PILLAR_COLOR.proj} title="Project" meta={next ? `${next.name} · step ${next.index + 1}` : "All milestones done"}>
-          {next ? (
-            <button
-              type="button"
-              onClick={() => {
-                toggleMilestone(next.name, next.index);
-                toast.success("Milestone completed", { description: next.title });
-              }}
-              className="flex w-full items-center gap-3 text-left text-sm hover:underline"
-            >
-              <span className="grid size-5 flex-none place-items-center rounded-[6px] border border-ink bg-card shadow-xs" />
-              <span>
-                {next.title}
-                <span className="block text-xs text-muted-foreground">Tick when it works end to end.</span>
-              </span>
-            </button>
-          ) : (
-            <p className="flex items-center gap-2 text-sm">
-              <Check className="size-4" /> Polish and write READMEs.
-            </p>
-          )}
-        </Block>
-      </CardContent>
-    </Card>
+            {content && <Button variant="ghost" size="icon-sm" aria-expanded={open === key} aria-label={`Quick actions for ${title}`}
+              onClick={() => setOpen(open === key ? "" : key)}>
+              <ChevronDown className={cn("text-muted-foreground transition-transform", open === key && "rotate-180")} />
+            </Button>}
+          </div>
+          {open === key && content && <div className="enter-content flex flex-col items-start gap-3 pb-5 text-sm sm:pl-[60px]">
+            {content}
+            <Link className="inline-flex items-center gap-1 font-medium text-primary hover:underline" href={href}>Open {title}<ArrowUpRight className="size-4" /></Link>
+          </div>}
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function AptitudeBlock({ now }: { now: Date }) {
-  const { aptitude, log } = usePrep((s) => s.data);
-  const bump = usePrep((s) => s.bump);
-  const st = aptitudeStatus(aptitude, now);
-  const session = sessions[st.focus - 1];
-  const remaining = session.items.filter((item) => !aptitude.done[item.key]);
-  const done = st.done === st.total;
-  const meta = done ? "Plan complete" : st.day < 1 ? `Starts in ${1 - st.day} days` : `Day ${session.day} · 60 min`;
-  return (
-    <Block color={PILLAR_COLOR.apt} title="Aptitude" meta={meta}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-44 flex-1 text-sm">
-          <p className="font-medium">{done ? "Revisit saved questions" : session.title}</p>
-          {!done && (
-            <p className="mt-1 text-xs text-muted-foreground">
-              {completed(session.items, aptitude)}/{session.items.length} done
-              {remaining.length > 0 && ` · Next up: ${remaining[0].title}`}
-            </p>
-          )}
-        </div>
-        <Button variant="outline" render={<Link href="/aptitude" />} nativeButton={false}>
-          {aptitude.start ? "Open roadmap" : "Explore roadmap"} <ArrowRight />
-        </Button>
-      </div>
-      {st.overdue > 0 && <Link href={`/aptitude?day=${st.catchUp}`} className="text-sm text-destructive hover:underline">
-        {st.overdue} overdue · Catch up from day {st.catchUp}
-      </Link>}
-      {!aptitude.start && (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs text-muted-foreground">Or log a topic or mock manually</span>
-          <Counter
-            label="aptitude"
-            value={log[dayKey(now)]?.a ?? 0}
-            onMinus={() => bump("apt", -1)}
-            onPlus={() => bump("apt", 1)}
-          />
-        </div>
-      )}
-    </Block>
-  );
-}
-
-function LearnBlock({ now }: { now: Date }) {
-  const { st, left, startsIn } = useLearnToday(now);
-  const d = st.today;
-  return (
-    <Block
-      color={PILLAR_COLOR.learn}
-      title="Learning"
-      meta={
-        d ? `${dayLabel(d)} · ${d.topic} · ${left ? `${left} left` : "done"}` : !st.started ? "Not started" : startsIn ? `Starts in ${startsIn} ${startsIn === 1 ? "day" : "days"}` : st.rest ? "Free day" : "Plan complete"
-      }
-    >
-      {d ? (
-        <ul className="flex flex-col gap-3">
-          {st.todayItems.map((x) => (
-            <TaskRow key={x.key} item={x} />
-          ))}
-        </ul>
-      ) : (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground">
-            {!st.started
-              ? `${st.track.name}: ${st.track.path}. Pick a start date.`
-              : startsIn
-                ? `First up: ${st.track.days[0].topic}. You can start early on the Learn page.`
-                : st.rest
-                  ? "No new tasks today. Rest, or catch up."
-                  : "Plan finished. Revisit anything that didn't click."}
-          </p>
-          <Button variant="outline" render={<Link href="/learn" />} nativeButton={false}>
-            Open plan <ArrowRight />
-          </Button>
-        </div>
-      )}
-      {st.overdue.length > 0 && (
-        <Link href="/learn" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-destructive hover:underline">
-          {st.overdue.length} learning {st.overdue.length === 1 ? "task" : "tasks"} to catch up <ArrowRight className="size-4" />
-        </Link>
-      )}
-    </Block>
-  );
-}
-
-function Block({ color, title, meta, children }: { color: string; title: string; meta: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3 py-5 first:pt-0 last:pb-0">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 className="flex items-center gap-2 font-semibold">
-          <span className="size-2.5 rounded-full" style={{ background: color }} />
-          {title}
-        </h2>
-        <span className="eyebrow truncate text-muted-foreground">{meta}</span>
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function Counter({ label, value, onMinus, onPlus }: { label: string; value: number; onMinus: () => void; onPlus: () => void }) {
-  return (
-    <div className="flex items-center gap-3">
-      <Button variant="outline" size="icon" aria-label={`Remove one ${label}`} onClick={onMinus} disabled={value === 0}>
-        <Minus />
-      </Button>
-      <span className="display w-8 text-center text-2xl">{value}</span>
-      <Button size="icon" aria-label={`Log one ${label}`} onClick={onPlus}>
-        <Plus />
-      </Button>
-      <span className="text-sm text-muted-foreground">today</span>
-    </div>
-  );
-}
-
-function PaceCard({ now }: { now: Date }) {
+function Week({ now }: { now: Date }) {
   const data = usePrep((s) => s.data);
-  const s = streak(data.log, now, dayKey);
-  const o = overall(data, now);
-  const ps = pillars(data, now);
-
+  const run = streak(data.log, now, dayKey);
+  const done = overall(data, now).done;
+  const monday = addDays(now, -((now.getDay() + 6) % 7));
   return (
-    <Card size="sm">
-      <CardContent className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <div className="eyebrow text-muted-foreground">Streak</div>
-            <div className="display text-4xl">{s}d</div>
-          </div>
-          <div>
-            <div className="eyebrow text-muted-foreground">Overall</div>
-            <div className="display text-4xl">{round1(o.done)}%</div>
-          </div>
+    <Card className="gap-5">
+      <CardContent>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="display text-lg">This week</h2>
+          <span className="flex items-center gap-1 text-xs font-semibold"><Flame className="size-4 fill-orange-100 text-orange-500" />{run} day streak</span>
         </div>
-        <ul className="flex flex-col gap-1.5 text-sm">
-          {ps.map((p) => (
-            <li key={p.id} className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-2">
-                <span className="size-2.5 rounded-full" style={{ background: PILLAR_COLOR[p.id] }} />
-                {p.name}
+        <div className="my-5 flex justify-between gap-1">
+          {Array.from({ length: 7 }, (_, i) => {
+            const date = addDays(monday, i);
+            const today = dayKey(date) === dayKey(now);
+            const logged = activity(data.log[dayKey(date)]);
+            return <div key={i} className="flex flex-col items-center gap-2" title={`${longDate(date)} · ${logged} logged`}>
+              <span className="text-[11px] text-muted-foreground">{"MTWTFSS"[i]}</span>
+              <span className={cn("grid size-7 place-items-center rounded-full text-xs font-medium", logged ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground", today && "ring-1 ring-primary ring-offset-2 ring-offset-card")}>
+                {logged ? <Check className="size-3.5" /> : date.getDate()}
               </span>
-              <span className={cn("", p.behind ? "text-destructive" : "text-muted-foreground")}>
-                {p.behind ? `${round1(-p.gap)} behind` : "on pace"}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <Link href="/progress" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">
-          See progress <ArrowRight className="size-4" />
+            </div>;
+          })}
+        </div>
+        <Link href="/progress" className="group block border-t pt-4">
+          <span className="mb-3 flex items-center justify-between text-[13px] font-medium group-hover:text-primary">
+            Overall progress <span className="inline-flex items-center gap-1">{Math.round(done)}% <ArrowUpRight className="size-3.5" /></span>
+          </span>
+          <PaceBar value={done / 100} color="var(--primary)" className="h-1.5" />
         </Link>
       </CardContent>
     </Card>
@@ -301,45 +216,14 @@ function NoteCard({ now }: { now: Date }) {
   const note = usePrep((s) => s.data.log[dayKey(now)]?.note ?? "");
   const setNote = usePrep((s) => s.setNote);
   return (
-    <Card size="sm">
-      <CardContent className="grid gap-2">
-        <label htmlFor="today-note" className="eyebrow text-muted-foreground">
-          Note for tonight
+    <Card>
+      <CardContent className="grid gap-3">
+        <label htmlFor="today-note" className="display flex items-center gap-2 text-lg">
+          <NotebookPen className="size-[17px] text-muted-foreground" /> Daily note
         </label>
-        <Textarea
-          id="today-note"
-          className="min-h-24"
-          placeholder="What clicked, what to revise tomorrow"
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-        />
+        <Textarea id="today-note" className="min-h-32 resize-none border-transparent bg-muted/60 p-3.5 leading-relaxed shadow-none"
+          placeholder="What do you want to remember for tomorrow?" value={note} onChange={(e) => setNote(e.target.value)} />
       </CardContent>
     </Card>
   );
 }
-
-function UndoButton() {
-  const canUndo = usePrep((s) => s.history.length > 0);
-  const undo = usePrep((s) => s.undo);
-  return (
-    <Button variant="outline" onClick={undo} disabled={!canUndo}>
-      <Undo2 /> Undo
-    </Button>
-  );
-}
-
-function SampleNotice() {
-  const sample = usePrep((s) => s.data.sample);
-  const startFresh = usePrep((s) => s.startFresh);
-  if (!sample) return null;
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-card px-4 py-3 text-sm shadow-(--shadow-soft)">
-      <span>
-        <span className="font-medium">You&apos;re looking at sample data.</span>{" "}
-        <span className="text-muted-foreground">Start fresh when you&apos;re ready to track your own.</span>
-      </span>
-      <Button onClick={startFresh}>Start with my own numbers</Button>
-    </div>
-  );
-}
-

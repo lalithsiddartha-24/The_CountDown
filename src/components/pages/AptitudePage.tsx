@@ -40,9 +40,8 @@ export function AptitudePage() {
   return (
     <>
       <PageTitle
-        eyebrow="Placement preparation · 1 hour a day"
-        title={<>Aptitude <span className="text-chart-2">roadmap</span></>}
-        description={`${topics.length} topics · ${patterns.length} patterns · ${sessions.filter((s) => s.kind === "review").length} weekly reviews · 1 placement mock`}
+        title="Aptitude"
+        description={`${topics.length} topics · ${patterns.length} patterns · ${sessions.filter((s) => s.kind === "review").length} reviews · 1 mock`}
       />
       <PlanSummary />
       <div ref={panel} className="grid scroll-mt-16 items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(265px,31%)] lg:scroll-mt-4 xl:gap-6">
@@ -87,13 +86,13 @@ export function AptitudePage() {
             </div>
             <div>
               <p className="eyebrow mb-1 text-chart-2">{mixed ? "10 questions" : bookmarks ? "Revision" : topic ? "Topic practice" : session.section}</p>
-              <h2 className="display text-2xl sm:text-3xl">{mixed ? "Mixed practice" : bookmarks ? "Saved questions" : topic?.name ?? session.title}</h2>
+              <h2 className="display text-2xl leading-tight [overflow-wrap:anywhere]">{mixed ? "Mixed practice" : bookmarks ? "Saved questions" : topic?.name ?? session.title}</h2>
               {mixed && <p className="mt-2 text-sm text-muted-foreground">A random set from the syllabus. Completed questions also count towards their original study day.</p>}
               {scheduled && (
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {session.kind === "study" ? "20 min for examples · 30 min to solve · 10 min to review mistakes"
-                    : session.kind === "review" ? "Revisit 8 worked examples without hints. Spend 40 min solving and 20 min checking your reasoning."
-                      : "14 new questions across all sections. Allow 42 min to solve and 18 min to check. Bookmark any mistakes."}
+                  {session.kind === "study" ? `${items.length} patterns · Try ${Math.ceil(items.length / 2)} now and ${Math.floor(items.length / 2)} later. Allow extra time for new topics.`
+                    : session.kind === "review" ? `${items.length} questions from the last seven study days. Solve without hints, then check your reasoning.`
+                      : `${items.length} questions · 42 min to solve and 18 min to review.`}
                 </p>
               )}
               {topic && !bookmarks && (
@@ -168,7 +167,7 @@ function PlanSummary() {
             <span className="text-xs text-muted-foreground">Changing dates keeps completed work.</span>
           </form>
         )}
-        {!aptitude.start && <p className="text-xs text-muted-foreground">Start today or mark your first exercise to switch from manual totals to roadmap progress. Previous logs stay in Activity.</p>}
+        {!aptitude.start && counts.apt > 0 && !sample && <p className="text-xs text-muted-foreground">Starting the plan switches tracking to exercises. Your earlier totals stay in Progress.</p>}
         {aptitude.start && counts.apt > 0 && <p className="text-xs text-muted-foreground">Earlier manual total · {counts.apt} {counts.apt === 1 ? "topic or mock" : "topics or mocks"} tracked separately.</p>}
         {sample && <p className="text-xs text-muted-foreground">Using sample data. <Link className="underline" href="/">Start fresh on Today</Link> before recording personal progress.</p>}
         {st.overdue > 0 && <Link href={`/aptitude?day=${st.catchUp}`} className="text-sm text-destructive hover:underline">{st.overdue} overdue · Catch up from day {st.catchUp}</Link>}

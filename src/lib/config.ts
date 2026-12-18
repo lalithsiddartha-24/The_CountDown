@@ -18,7 +18,7 @@ export const COUNTERS: { id: CounterId; name: string; unit: string }[] = [
   { id: "cs", name: "CS fundamentals", unit: "topics" },
 ];
 
-export const SUBJECTS = ["DBMS", "OOPs", "OS", "CN"] as const;
+export const SUBJECTS = ["DBMS", "OS", "System Design", "CN"] as const;
 export type Subject = (typeof SUBJECTS)[number];
 
 /** Milestones per project, in build order. They are the GitHub repos of the 8-week roadmap. */

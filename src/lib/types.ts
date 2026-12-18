@@ -1,7 +1,7 @@
-import type { CounterId, ProjectName, Subject } from "./config";
+import type { CounterId, ProjectName } from "./config";
 
-/** What got done on one day. Keys: c coding, a manual aptitude, r roadmap exercises, s CS, p project, l learning tasks. */
-export type DayLog = { c: number; a: number; r?: number; s: number; p: number; l?: number; note: string };
+/** What got done on one day. Keys: c coding, a manual aptitude, r roadmap exercises, s manual CS, theory CS lessons, p project, l learning tasks. */
+export type DayLog = { c: number; a: number; r?: number; s: number; theory?: number; p: number; l?: number; note: string };
 
 export type PromptInputs = {
   dsaTopic: string;
@@ -42,13 +42,19 @@ export type AptitudeState = {
   saved: Record<string, boolean>;
 };
 
+export type CoreState = {
+  /** Set on the first completed theory lesson. Earlier manual counts stay separate. */
+  start: string | null;
+  done: Record<string, string>;
+};
+
 export type PrepData = {
   version: 1;
   sample: boolean;
   /** Day the plan started ("yyyy-mm-dd"); pace is measured from here. */
   start: string;
   counts: Record<CounterId, number>;
-  subject: Subject;
+  core: CoreState;
   /** Done flags per project milestone. */
   projects: Record<ProjectName, boolean[]>;
   leftOff: { problem: string; topic: string };

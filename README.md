@@ -4,7 +4,8 @@ Countdown to campus placements (1 June 2027), with one page per area:
 
 - **Today**: one checklist for DSA, aptitude, CS, learning and the next project step.
 - **DSA**: a 30-day sprint over 60 LeetCode problems, ordered for TCS CodeVita.
-- **Aptitude**: a 131-day placement roadmap at one hour a day. Search the syllabus, work through examples, try each question without hints and bookmark tricky problems. See [Aptitude practice](#aptitude-practice).
+- **Aptitude**: a 49-day placement roadmap with 436 patterns and 594 tracked exercises. Search the syllabus, work through examples, try each question without hints and bookmark tricky problems. See [Aptitude practice](#aptitude-practice).
+- **Core CS** follows DBMS → OS → System Design → CN. Each subject has 15 interview lessons. See [Core CS](#core-cs).
 - **Learn**: two AI plans; the one you pick drives Today, and ticks in both are kept.
   The *8-week roadmap* (default) starts at week 1 day 3: tool calling, embeddings, RAG, better RAG,
   agentic RAG, MCP, RAG as an MCP server, capstone. Six days a week, each with a deliverable.
@@ -31,10 +32,16 @@ npm run test:aptitude   # check the syllabus, schedule and progress calculations
 
 Open **Aptitude** and select **Start today**, or choose a date. Completing your first question also starts the plan. Day 1 uses your local date. You can move the start date without losing progress. If you see sample data, choose **Start with my own numbers** on Today before beginning.
 
-- Study 2–4 patterns a day. Allow 20 minutes for worked examples, 30 for solving and 10 to check mistakes. Each pattern includes a method, an example, a practice question and an explained answer. Use **Show answer** to compare your work and **Mark done** to log it. Typed working is temporary.
-- Every seventh day revisits eight worked examples without the steps. Finish with a 14-question mock covering all seven sections. The suggested times are a guide for a first pass.
+- Cover 9–12 patterns per study day. Try two 30-minute rounds and allow extra time for unfamiliar topics. Each pattern includes a method, an example, a practice question and an explained answer. Use **Show answer** to compare your work and **Mark done** to log it. Typed working is temporary.
+- Every eighth day revisits 18–26 examples from the previous seven study days. That gives you 42 study days and six reviews. Finish with a 14-question mock covering all seven sections. The suggested times are a guide for a first pass.
 - Use **Browse topics** on mobile or the **Syllabus** panel on desktop to practise any topic. **Mix 10 questions** draws from the full bank. Bookmarks, dates and completions use the same saved state as other plans.
 - Once started, Aptitude pace follows scheduled exercises. Earlier manual totals stay separate and the daily activity log keeps past entries. The LeetCode sprint has its own checklist.
+
+## Core CS
+
+Open **Core CS** to resume the first unfinished lesson. Practise explaining, comparing, tracing, diagnosing and designing. Read the example, answer the follow-up aloud and expand it to check your reasoning. **Mark learned** advances to the next unfinished lesson. Browse any subject to revise and use **Mark incomplete** to bring a lesson back into the queue. OOP stays in Aptitude.
+
+Previous manual CS totals stay separate because they do not identify individual lessons. Completing your first lesson switches the progress calculation to the 60-lesson syllabus. Earlier activity stays in your daily log.
 
 ## Stack
 
@@ -50,6 +57,7 @@ Open **Aptitude** and select **Start today**, or choose a date. Completing your 
 | `src/lib/config.ts` | Deadline, targets, CS subjects, projects and their milestones: edit these to change goals |
 | `src/lib/dsa.ts` | The DSA sprint: problems, concept order, daily plan |
 | `src/lib/aptitude/` | Seven syllabus sections, exercise bank, daily plan, review sessions and mock |
+| `src/lib/core.ts` | Interview lessons, examples, follow-up answers and subject sequence |
 | `src/lib/learn.ts` | The 45-day learning plan, the maths both plans share, and the cost notes |
 | `src/lib/roadmap.ts` | The 8-week roadmap: weeks, tasks, deliverables |
 | `src/lib/pace.ts` | Pace maths: expected-by-today, ahead/behind, per-week need, streak |

@@ -1,5 +1,6 @@
 import { daysBetween, deadline, longDate } from "./dates";
 import { PROJECT_INFO, PROJECTS, type ProjectName } from "./config";
+import { coreStatus } from "./core";
 import { aptitudeStatus } from "./aptitude/plan";
 import { sprintToday } from "./dsa";
 import { dayLabel, learnStatus } from "./learn";
@@ -27,6 +28,7 @@ export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
   const next = nextMilestone(d);
   const daysLeft = daysBetween(now, deadline());
   const I = d.inputs;
+  const core = coreStatus(d.core);
   const sp = sprintToday(d.dsa, now);
   const lc = (x: { no: number; title: string; pattern: string }) => `LC ${x.no} ${x.title} (${x.pattern})`;
   const sprintLine = sp.st.started
@@ -39,7 +41,7 @@ export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
 
   const session = aptitudeStatus(d.aptitude, now).today;
   const aptitudeLine = d.aptitude.start && session
-    ? `Day ${session.day} · ${session.title}, 60 minutes. Remaining: ${session.items.filter((x) => !d.aptitude.done[x.key]).map((x) => x.title).join(", ") || "none"}`
+    ? `Day ${session.day} · ${session.title}, Remaining: ${session.items.filter((x) => !d.aptitude.done[x.key]).map((x) => x.title).join(", ") || "none"}`
     : "";
   const ls = learnStatus(d.learn, now);
   const learnLine = !ls.started
@@ -61,7 +63,7 @@ Today is ${longDate(now)}. Days left: ${daysLeft}.
 Coding: ${coding.done}/${coding.total} problems, ${sprintLine} (plan says ~${Math.round(coding.expected)} by now)
 Today's DSA from my plan: ${todayDsa.length ? todayDsa.join("; ") : "nothing pending"}
 Aptitude: ${apt.done}/${apt.total} ${apt.unit} (pace says ~${Math.round(apt.expected)}) ${aptitudeLine}
-CS fundamentals: ${cs.done}/${cs.total} topics (pace says ~${Math.round(cs.expected)}), current subject: ${d.subject}
+CS fundamentals: ${cs.done}/${cs.total} ${cs.unit} (pace says ~${Math.round(cs.expected)}), next lesson: ${core.next?.question ?? "review completed subjects"}
 AI learning, ${ls.track.name} (${ls.track.path}): ${learn.done}/${learn.total} tasks, ${learnLine}
 Projects: ${proj.done}/${proj.total} milestones, current milestone: ${next ? `${next.name}, step ${next.index + 1} (${next.title})` : "all milestones done"}
 Behind on: ${behindText}
@@ -110,7 +112,7 @@ My level: ${I.aptLevel}.
 
     case "cs":
       return `Be my CS fundamentals interviewer and teacher for placement interviews.
-Subject: ${d.subject}. Topic: ${I.csTopic || "(topic)"}.
+Subject: ${core.subject}. Topic: ${I.csTopic || core.next?.title || "revision"}.
 
 1. Explain the topic simply with a real-world analogy.
 2. Give a diagram I can draw quickly on paper.
@@ -150,7 +152,7 @@ Rules:
       return `Run a 30-minute mock placement round: 2 DSA questions (medium), 5 aptitude questions (timed),
 3 CS fundamentals questions, and 1 question about my project ${I.project} (${projectStep(d, I.project)}).
 Score each part and tell me which pillar to focus on this week.
-For context: coding ${coding.done}/${coding.total} in my DSA sprint, aptitude ${apt.done}/${apt.total}, CS ${cs.done}/${cs.total} (on ${d.subject}), learning ${learn.done}/${learn.total}, projects ${proj.done}/${proj.total}, ${daysLeft} days left. Behind on: ${behind.length ? behind.join(", ") : "nothing"}.`;
+For context: coding ${coding.done}/${coding.total} in my DSA sprint, aptitude ${apt.done}/${apt.total}, CS ${cs.done}/${cs.total} (on ${core.subject}), learning ${learn.done}/${learn.total}, projects ${proj.done}/${proj.total}, ${daysLeft} days left. Behind on: ${behind.length ? behind.join(", ") : "nothing"}.`;
   }
 }
 
