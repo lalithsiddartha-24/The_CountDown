@@ -12,6 +12,7 @@ export const programming: Topic[] = [
         "A byte is signed with 8 bits. Its range is −128 through 127, so 128 needs a wider type.",
         "Java • Can a short hold −32,768 and +32,768?",
         "Only −32,768 fits. A signed 16-bit short stops at +32,767.",
+        "For signed n-bit two’s complement compare against 2ⁿ⁻¹. Positive values must be strictly smaller. At 8 bits, 128 misses by one.",
       ],
       [
         "Overflow and narrowing",
@@ -20,6 +21,7 @@ export const programming: Topic[] = [
         "Keep 8 bits. The remainder of 260 divided by 256 is 4.",
         "Java • What are (byte) 255 and (byte) 130?",
         "−1 and −126. Subtract 256 from each because the high bit is set.",
+        "For low-byte conversion strip multiples of 256. 260 − 256 leaves 4.",
       ],
       [
         "Promotion before assignment",
@@ -28,6 +30,7 @@ export const programming: Topic[] = [
         "Both operands are int. Division gives 3, which widens to 3.0.",
         "Java • Will long p = 50000 * 50000 hold 2,500,000,000? Fix it if needed.",
         "No. The int product overflows before assignment. Use 50000L * 50000 to multiply as long.",
+        "Cover the assignment target until division is done. Two integer operands discard the fraction before 3 becomes 3.0.",
       ],
       [
         "Characters and numeric codes",
@@ -36,6 +39,7 @@ export const programming: Topic[] = [
         "The code for '7' is 55 and '0' is 48. Subtraction yields 7, while addition yields int 56.",
         "Java • What is (char) ('A' + 3)?",
         "D. Add three to the code for A, then cast the result back to char.",
+        "Digit shortcut: subtract '0' to decode. Adding 1 instead advances the code to that of '8', which is 56.",
       ],
       [
         "Floating-point equality",
@@ -44,6 +48,7 @@ export const programming: Topic[] = [
         "False. Rounded binary doubles sum to 0.30000000000000004, just above the double for 0.3.",
         "Java • Is 0.25 + 0.5 == 0.75 true? Why?",
         "True. All three fractions are exact multiples of one quarter and fit in double precision.",
+        "Look for a factor 5 in a reduced fraction’s denominator. Tenths cannot terminate in binary, so check rounding before trusting equality. This sum rounds above 0.3.",
       ],
     ],
   },
@@ -58,6 +63,7 @@ export const programming: Topic[] = [
         "12 / 3 gives 4. Multiply by 2 to get 8. Then 20 − 8 + 1 gives 13.",
         "Java • Evaluate (20 - 8) / 5 * 4.",
         "8. Integer division gives 12 / 5 = 2 before multiplication.",
+        "Box the multiplicative chain and go left to right. Replace 12 / 3 × 2 by 8, leaving 21 − 8 = 13.",
       ],
       [
         "Signed quotient and remainder",
@@ -66,6 +72,7 @@ export const programming: Topic[] = [
         "The quotient is −3. The remainder is −17 − (−3 × 5) = −2.",
         "Java • What is 17 % -5?",
         "2. The quotient is −3, so the remainder is 17 − 15.",
+        "For truncation toward zero take the unsigned remainder first, then restore the dividend’s sign. 17 mod 5 is 2, giving −2.",
       ],
       [
         "Prefix and postfix updates",
@@ -74,6 +81,7 @@ export const programming: Topic[] = [
         "The left term gives 3 and moves x to 4. The right moves x to 5 and gives 5. Now y = 8 and x = 5.",
         "Java • x starts at 5. Find y and x after y = --x - x--.",
         "y = 0 and x = 3. Both terms yield 4, with the second decrement applied afterward.",
+        "With Java’s left-to-right rule, use the original and final values for this postfix-then-prefix pair. 3 + 5 = 8.",
       ],
       [
         "Short-circuit evaluation",
@@ -82,6 +90,7 @@ export const programming: Topic[] = [
         "False. The first test fails, so division by zero never runs.",
         "Java • x is 2. What is x after evaluating x > 0 || ++x > 5?",
         "2. The first comparison is true, so the increment is skipped.",
+        "Cross out the right operand of && after a false guard, or of || after a true guard. Here the risky division disappears.",
       ],
       [
         "Bit masks and shifts",
@@ -90,6 +99,7 @@ export const programming: Topic[] = [
         "10 is 1010 in binary. XOR with 0010 switches off bit 1, giving 1000 or 8.",
         "Java • Set bit 2 of 9, then clear bit 0. What remains?",
         "12. 1001 OR 0100 gives 1101. Clearing the last bit gives 1100.",
+        "XOR toggles just the masked bits. The 2 bit is already set in 10, so subtract 2 to get 8.",
       ],
     ],
   },
@@ -104,6 +114,7 @@ export const programming: Topic[] = [
         "Pass. The first test already succeeds, so Merit is unreachable.",
         "Pseudocode • If score ≥ 50 print Pass. Independently, if score ≥ 80 print Merit. What prints for 80?",
         "Pass then Merit. Both comparisons succeed independently.",
+        "Stop scanning an else-if chain at the first true condition. Pass already covers the Merit range.",
       ],
       [
         "Inclusive bounds and negation",
@@ -112,6 +123,7 @@ export const programming: Topic[] = [
         "age < 18 || age >= 60. Ages 17 and 60 are outside the accepted range.",
         "Java • Which values among 0, 1, 10 and 11 pass !(x <= 0 || x > 10)?",
         "1 and 10. The condition simplifies to x > 0 && x <= 10.",
+        "Flip both comparisons and swap AND for OR. Test the two cutoffs: 18 stays in, 60 falls out.",
       ],
       [
         "Dangling else",
@@ -120,6 +132,7 @@ export const programming: Topic[] = [
         "2. The outer test succeeds and the else belongs to the inner test.",
         "Java • What prints if a is false and b is true?\nif (a) if (b) print(1); else print(2);",
         "Nothing. The outer test skips the entire inner if/else.",
+        "Ignore indentation. Draw a line from else to the nearest unmatched if within the block. The inner false branch prints 2.",
       ],
       [
         "Switch fall-through",
@@ -128,6 +141,7 @@ export const programming: Topic[] = [
         "AB. Execution falls through from case 1 to case 2, then breaks.",
         "Java • Cases 1 and 2 print X and Y without breaks, followed by default printing Z. What prints for 2?",
         "YZ. The matching case runs and execution falls through to default.",
+        "Start your pencil at the matched label and ignore subsequent labels until a break or return. Read off AB.",
       ],
       [
         "Nested conditional expressions",
@@ -136,6 +150,7 @@ export const programming: Topic[] = [
         "The first test is false. The second test is true, so the result is 0.",
         "Java • With x = 4 and y = 9, evaluate x > y ? x : y > 8 ? 8 : y.",
         "8. The outer test fails and the nested test succeeds.",
+        "Turn chained ternaries into a list of tests. Skip the first false choice, take the next true arm, 0.",
       ],
     ],
   },
@@ -150,6 +165,7 @@ export const programming: Topic[] = [
         "The indices are 2, 5, 8, 11. Four passes run before i reaches 14.",
         "Pseudocode • Count passes starting at 15, decreasing by 4 while i ≥ 3.",
         "Four. The values are 15, 11, 7 and 3.",
+        "For a positive stride, count = floor((last allowed index − start)/stride) + 1 when nonempty. The fourth hit is 11 and the fifth would be 14.",
       ],
       [
         "Nested and triangular loops",
@@ -158,6 +174,7 @@ export const programming: Topic[] = [
         "1 + 2 + 3 + 4 = 10. The row lengths form a triangle.",
         "Pseudocode • For i from 1 through 5, print one dot per integer j from i through 5. How many dots?",
         "15. Sum 5 + 4 + 3 + 2 + 1.",
+        "Rows of lengths 1 through n give n(n + 1)/2. Four rows give 4 × 5 / 2 = 10.",
       ],
       [
         "Break and continue",
@@ -166,6 +183,7 @@ export const programming: Topic[] = [
         "1 + 3 + 5 = 9. The break prevents 7 from being reached.",
         "Pseudocode • For each of 3 rows, visit columns 1 through 5, breaking the inner loop before printing column 3. How many cells print?",
         "6. Each row prints two cells and the next row still runs.",
+        "Apply the break cutoff first. The first three odd numbers remain, and their sum is 3² = 9.",
       ],
       [
         "Pre-test and post-test loops",
@@ -174,6 +192,7 @@ export const programming: Topic[] = [
         "The body runs once, taking x to 6. Then the condition fails.",
         "Java • i starts at 0. Why does while (i != 5) { i += 2; } never stop?",
         "Every value stays even, including after int overflow. The loop cannot reach 5.",
+        "Look for a test below the body. A do-while guarantees the first update even when the initial test would fail. Stop at 6.",
       ],
       [
         "Digit extraction",
@@ -182,6 +201,7 @@ export const programming: Topic[] = [
         "The digits arrive as 4, 0 and 3. The accumulator becomes 4, 40 and finally 403.",
         "Pseudocode • Reverse the decimal digits of 1200 using integer arithmetic. What integer results?",
         "21. The first two zeros leave the accumulator at zero, then 2 and 1 produce 21.",
+        "When each step appends n % 10 then drops that digit, read the number backwards. Keep the middle zero in 403.",
       ],
     ],
   },
@@ -196,6 +216,7 @@ export const programming: Topic[] = [
         "a = 3 and b = 7. Only the change through y reaches its caller.",
         "C++ • With n = 4, f(int x, int& y) doubles x then adds x to y. What does f(n, n) leave in n?",
         "12. The copy becomes 8 and the reference adds it to the original 4.",
+        "Mark only parameters that alias caller storage. Ignore the assignment to the copy when reporting a and b. Only b moves to 7.",
       ],
       [
         "Scope and shadowing",
@@ -204,6 +225,7 @@ export const programming: Topic[] = [
         "x gives the local 3 and ::x explicitly selects the global 9.",
         "C++ • Given int x = 2; { int x = 7; ++x; } what is x after the block?",
         "2. The inner x reached 8 and then went out of scope.",
+        "Label unqualified names with the nearest declaration and :: with the global one. Read the pair directly as 3, 9.",
       ],
       [
         "Persistent local state",
@@ -212,6 +234,7 @@ export const programming: Topic[] = [
         "1, 2, 3. All calls increment the same stored n.",
         "C++ • A function has static int x = 2; x *= 2; return x; What does its third call return?",
         "16. The first two calls return 4 and 8.",
+        "Circle static once. For a counter initialised to zero and incremented before reporting, call number k returns k.",
       ],
       [
         "Composed calls and early return",
@@ -220,6 +243,7 @@ export const programming: Topic[] = [
         "The inner call returns 0. The outer call takes the other path and returns 2.",
         "Pseudocode • g(x) returns x / 2 for even x and 3x + 1 otherwise. Find g(g(5)).",
         "8. The first call gives 16 and the second halves it.",
+        "Treat each return as a stop sign. Substitute the inner 0 into the outer call and skip everything after its return of 2.",
       ],
       [
         "Callbacks as arguments",
@@ -228,6 +252,7 @@ export const programming: Topic[] = [
         "Square 3 to get 9, then square 9 to get 81.",
         "Pseudocode • A routine applies f(x) = 2x + 1 three times starting at 1. What is the result?",
         "15. The successive values are 3, 7 and 15.",
+        "Squaring twice raises the input to the fourth power. 3⁴ = 81.",
       ],
     ],
   },
@@ -242,6 +267,7 @@ export const programming: Topic[] = [
         "The calls use 6, 4, 2, 0. Unwinding gives 6 × 4 × 2 × 1 = 48.",
         "Pseudocode • f(0) returns 1. Otherwise f(n) returns n × f(n − 2). Does f(5) terminate? How can it handle every positive integer?",
         "No. The calls pass 5, 3, 1, −1 and continue. Return 1 for both 0 and 1.",
+        "A product stepping down by two is a double factorial. For 6 use 2³ × 3! = 48.",
       ],
       [
         "Print order and unwinding",
@@ -250,6 +276,7 @@ export const programming: Topic[] = [
         "Descent prints 3 2 1. Returning prints 1 2 3. The combined output is 3 2 1 1 2 3.",
         "Pseudocode • Stop at 0. Otherwise call f(floor(n / 2)), then print n % 2. What does f(13) print?",
         "1101. The nonzero calls are 13, 6, 3, 1. Their remainders print in reverse order.",
+        "Prints bracketing one recursive call mirror each other. Write 321 then its reverse 123, keeping both ones.",
       ],
       [
         "Branching call counts",
@@ -258,6 +285,7 @@ export const programming: Topic[] = [
         "fib(2) takes 3 calls and fib(1) takes 1. Add the root for 5 calls.",
         "Pseudocode • fib(0) and fib(1) stop. Each other call evaluates fib(n − 1) and fib(n − 2) without caching. How many calls including the root does fib(4) take?",
         "9. The root plus the fib(3) subtree of 5 and fib(2) subtree of 3.",
+        "For naive Fibonacci every non-leaf has two children. Total calls = twice the leaves minus one. Three base calls give 5.",
       ],
       [
         "Tail calls and accumulators",
@@ -266,6 +294,7 @@ export const programming: Topic[] = [
         "The pairs become (2, 3), (1, 5), (0, 6). It returns 6 with no pending addition.",
         "Pseudocode • Given sum(0) = 0, is return n + sum(n − 1) a tail call? Rewrite it with an accumulator for n ≥ 0.",
         "No. Addition remains pending. Start a at 0, return a at zero and otherwise return sum(n − 1, a + n).",
+        "When the accumulator adds the descending counter, jump straight to initial accumulator + n(n + 1)/2. Here 0 + 6 = 6.",
       ],
       [
         "Backtracking choices",
@@ -274,6 +303,7 @@ export const programming: Topic[] = [
         "Prefix 0 allows 00 and 01. Prefix 1 permits only 10. The order is 00, 01, 10.",
         "Pseudocode • Generate length-3 binary strings without consecutive ones, trying 0 then 1 at each position. List the valid strings in traversal order.",
         "000, 001, 010, 100, 101. After a 1, the next position can only be 0.",
+        "Write two-bit strings in binary order for zero-first search, crossing out 11. Keep 00, 01, 10.",
       ],
     ],
   },
@@ -288,6 +318,7 @@ export const programming: Topic[] = [
         "p points at x. The update writes 4 + 3 = 7 into x.",
         "C • x = 2 and y = 9. Pointer p initially points to x. After p = &y; *p = x + 1; what are x and y?",
         "x = 2 and y = 3. Reassigning p changes where the next write goes.",
+        "Substitute the target name for *p after p = &x. The update is just x += 3, giving 7.",
       ],
       [
         "Array offsets and bounds",
@@ -296,6 +327,7 @@ export const programming: Topic[] = [
         "p starts at index 1. Two further elements lead to index 3, which stores 16.",
         "C • int a[5] starts at byte address 1000 and each int uses 4 bytes. Find a + 3. Can you read *(a + 5)?",
         "1012. Advance by 3 × 4 bytes. Index 5 is one past the last element, so reading it is undefined.",
+        "Add offsets in elements, with no byte conversion. Index 1 + 2 = 3 selects 16.",
       ],
       [
         "Increment pointer or pointee",
@@ -304,6 +336,7 @@ export const programming: Topic[] = [
         "x gets the old first value 3. The pointer advances to the element holding 7.",
         "C • p points to the first element of {3, 7}. After int y = (*p)++; what are y and *p?",
         "y = 3 and *p = 4. The first element changes while p stays put.",
+        "Parenthesise *p++ as *(p++). Read 3 from the old address and move the arrow to 7.",
       ],
       [
         "Double indirection",
@@ -312,6 +345,7 @@ export const programming: Topic[] = [
         "*pp denotes p, then **pp denotes x. The assignment sets x to 8.",
         "C • x = 2, y = 5, p = &x and pp = &p. Trace *pp = &y; **pp += 1;",
         "x stays 2 and y becomes 6. The first statement redirects p to y.",
+        "Cancel one star per address link. Two links from pp end at x, so write 8 there.",
       ],
       [
         "Pointer constness",
@@ -320,6 +354,7 @@ export const programming: Topic[] = [
         "Rebinding p is allowed. Writing through *p violates its read-only access.",
         "C • For int *const p = &x with mutable x, which of p = &y and *p = 7 is legal?",
         "Only *p = 7. Here p itself is constant.",
+        "Read const relative to the star. On the left it protects the pointee through p, on the right it locks p itself.",
       ],
     ],
   },
@@ -334,6 +369,7 @@ export const programming: Topic[] = [
         "No. The local’s lifetime ends when the call returns. Return the value or write into caller-owned storage.",
         "C • A function returns the address of a static local counter. Can the next call change the value seen through the old pointer?",
         "Yes. Both calls share one object that lasts for the program.",
+        "Ask who owns the storage after return. A pointer to an automatic local loses its target as the function exits.",
       ],
       [
         "Allocation size and initialization",
@@ -342,6 +378,7 @@ export const programming: Topic[] = [
         "24 bytes. There is no guarantee of zeros. Initialize the elements before reading.",
         "C • Given an 8-byte long, what does a successful calloc(5, sizeof(long)) provide?",
         "40 bytes, enough for five long values initialized to zero.",
+        "Multiply count by element size for the byte total, 24. Check for calloc or explicit writes before assuming zeros.",
       ],
       [
         "Leaks, aliases and double free",
@@ -350,6 +387,7 @@ export const programming: Topic[] = [
         "No. The block is already released. A second free has undefined behavior.",
         "C • p is the only reference to an allocated block. What happens if p is overwritten with another successful malloc result?",
         "The original block leaks. Its address is lost before release.",
+        "Cross out the allocation and all arrows to it at the first free. A different pointer name cannot make the second free valid.",
       ],
       [
         "Resizing safely",
@@ -358,6 +396,7 @@ export const programming: Topic[] = [
         "If realloc fails, it returns NULL and overwrites the sole pointer to the still-allocated block.",
         "C • A block of four initialized ints grows to eight via successful realloc. Which values are preserved?",
         "The first four. The added region must be initialized before its values can be relied on.",
+        "Mentally replace realloc with NULL for a failed positive-size request. If the original address disappears, assign to a temporary first.",
       ],
       [
         "Array size and pointer decay",
@@ -366,6 +405,7 @@ export const programming: Topic[] = [
         "24 bytes. Dividing by sizeof(a[0]) gives six elements.",
         "C • On a machine with 8-byte pointers, what is sizeof(a) inside void f(int a[6])? How should f learn the count?",
         "8 bytes. The parameter is a pointer, so pass the element count separately.",
+        "At an actual array declaration, cancel element size from sizeof(array)/sizeof(array[0]). The count is 6. A pointer parameter fails this test.",
       ],
     ],
   },
@@ -380,6 +420,7 @@ export const programming: Topic[] = [
         "An empty string. The integer read left the end of the first line unread.",
         "Java • A count is alone on line one and a full name on line two. After nextInt(), how do you read the full name?",
         "Consume the rest of line one with nextLine(), then call nextLine() again for the name, including spaces.",
+        "Put a cursor immediately after the final digit. If the next character is the newline, the first line read has length zero.",
       ],
       [
         "Format specifiers and width",
@@ -388,6 +429,7 @@ export const programming: Topic[] = [
         "0023. The value takes two places and the zero flag fills two more.",
         "C • What does printf(\"%.2f\", 3.5) print? Which scanf format reads into a double pointer?",
         "3.50. Use %lf for scanf with double*, because %f there expects float*.",
+        "Padding count = max(0, width − printed length). Width 4 minus two digits gives two leading zeros.",
       ],
       [
         "End of file and invalid input",
@@ -396,6 +438,7 @@ export const programming: Topic[] = [
         "Two, summing to 16. Conversion fails at x and returns 0.",
         "C • scanf(\"%d%d\", &a, &b) receives only “5” then end of file. What is returned and which value was assigned?",
         "1. Only a was assigned, so the program must not treat the pair as complete.",
+        "Stop at the first token that cannot satisfy the conversion. Count only the two successful reads before x.",
       ],
       [
         "Bounded string reads",
@@ -404,6 +447,7 @@ export const programming: Topic[] = [
         "%9s allows nine characters plus the terminating null byte.",
         "C • What does fgets(buf, 5, stdin) store for input “abcdef” followed by a newline?",
         "abcd and a null byte. The characters ef and the newline remain unread.",
+        "Reserve one byte for the terminator before choosing a narrow %s width. A ten-byte array gives %9s.",
       ],
       [
         "File modes and cleanup",
@@ -412,6 +456,7 @@ export const programming: Topic[] = [
         "ABCD. Append mode places each write at the end.",
         "C • If a file originally contains ABC, what remains after opening with w, writing D and closing successfully?",
         "D. Opening in write mode truncates the existing contents.",
+        "Check the mode letter first. In append mode draw the new D after the existing ABC regardless of a preceding seek.",
       ],
     ],
   },
@@ -429,6 +474,7 @@ export const oop: Topic[] = [
         "Store the copy ID and loan status. lend() checks availability and updates the status. giveBack() clears it.",
         "Java design • Several students can enrol in one course. Which class should enforce the course capacity and why?",
         "Course should own the roster and capacity. Its enrol method can check duplicates and available places together.",
+        "Underline what must change together. A copy’s identity and loan status belong together, with lend and giveBack controlling transitions.",
       ],
       [
         "Static and instance fields",
@@ -437,6 +483,7 @@ export const oop: Topic[] = [
         "The shared count starts at 0, then becomes 1 and 2. The two objects retain IDs 1 and 2.",
         "Java • A class has static int s and int n. Two fresh instances each increment both fields once. What are s and both n values?",
         "s = 2 and each n = 1. Both calls share only s.",
+        "Draw one shared column for static count and one ID cell per object. The two snapshots stay 1 and 2.",
       ],
       [
         "Instance context",
@@ -445,6 +492,7 @@ export const oop: Topic[] = [
         "No. There is no current Circle in a static method. Make area() an instance method or supply a Circle parameter.",
         "Java • Can a non-static method read its class’s static field total without constructing another object?",
         "Yes. The field belongs to the class and is accessible from instance code.",
+        "Try prefixing the field with this. If the method is static there is no this, so supply an instance.",
       ],
       [
         "Initialization defaults",
@@ -453,6 +501,7 @@ export const oop: Topic[] = [
         "0, false and null. References start as null until assigned.",
         "Java • In a method, int score; is immediately followed by a print of score. Does it print 0?",
         "No. The local has no definite assignment, so compilation fails.",
+        "For Java fields memorise numeric zero, boolean false, reference null. Do not apply this to uninitialised local variables.",
       ],
       [
         "Field shadowing and this",
@@ -461,6 +510,7 @@ export const oop: Topic[] = [
         "Nothing. Both names resolve to the parameter. Use this.n = n to store 7.",
         "Java • A field x equals 4. After calling void add(int x) { this.x += x; } with 3, what is the field?",
         "7. The receiver contributes 4 and the parameter contributes 3.",
+        "Rename the parameter mentally. If n = n becomes arg = arg, the field was untouched. Qualify the left side with this.",
       ],
     ],
   },
@@ -475,6 +525,7 @@ export const oop: Topic[] = [
         "8. Both variables name the same Box.",
         "Java • a holds a Box with value 4. Assign b = a, then b = new Box() and b.value = 9. What is a.value and how many Boxes exist?",
         "4 and two Boxes. Rebinding b left a pointing at the original.",
+        "Count new expressions rather than variable names. One Box means the write of 8 is visible through both aliases.",
       ],
       [
         "Identity and logical equality",
@@ -483,6 +534,7 @@ export const oop: Topic[] = [
         "== gives false because the instances differ. String.equals gives true because the characters match.",
         "Java • Two distinct Point objects store identical coordinates but inherit Object.equals. Does p.equals(q) return true?",
         "False. Object.equals uses identity. Override equals and a consistent hashCode for coordinate-based equality.",
+        "Ask two separate questions for Java strings. Same instance? No. Same text? Yes. That gives false then true.",
       ],
       [
         "Passing object references",
@@ -491,6 +543,7 @@ export const oop: Topic[] = [
         "b.value is 2. The mutation reached the shared object before p was reassigned.",
         "Java • A method swaps its two Box parameters using a temporary reference. Are the caller’s variables swapped?",
         "No. The method swaps copies of the references, leaving the original variables unchanged.",
+        "Draw a divider at the reassignment of p. Only earlier mutations through the original reference reach b, leaving 2.",
       ],
       [
         "Shallow and deep copies",
@@ -499,6 +552,7 @@ export const oop: Topic[] = [
         "Both teams see the extra roster entry because they reference the same list.",
         "Java • A new list is made with new ArrayList<>(old) where each item is a mutable Person. Does changing a Person through the new list affect old?",
         "Yes. The container was copied but its elements are shared. Copy each Person for independent edits.",
+        "Trace a nested reference instead of the outer object. One roster list means both teams see the addition.",
       ],
       [
         "Reachability and garbage collection",
@@ -507,6 +561,7 @@ export const oop: Topic[] = [
         "No. The live reference b still reaches the Box.",
         "Java • Two nodes point to each other. All references from outside the pair are removed. How many nodes are eligible for collection?",
         "Both. Their cycle is unreachable from any live root, though collection time is unspecified.",
+        "Try to draw a single path from a live variable to the object. The path from b alone rules out collection.",
       ],
     ],
   },
@@ -521,6 +576,7 @@ export const oop: Topic[] = [
         "No. The declared constructor prevents an implicit no-argument one. Supply a name or declare User().",
         "Java • An ordinary class declares void Item() but no constructor. Is new Item() valid if its superclass is Object?",
         "Yes. void Item() is a method, so the default constructor is still generated.",
+        "Scan for any explicit Java constructor. Finding one means User() must be declared if callers need it.",
       ],
       [
         "Overloaded constructors",
@@ -529,6 +585,7 @@ export const oop: Topic[] = [
         "Box(int) is an exact match and is preferred to widening 3 to double.",
         "Java • Box offers Box(long) and Box(Integer). Which receives new Box(3)?",
         "Box(long). Primitive widening is available before the compiler considers boxing.",
+        "Check exact parameter types before widening. An unadorned 3 matches int immediately.",
       ],
       [
         "Constructor delegation",
@@ -537,6 +594,7 @@ export const oop: Topic[] = [
         "4A. The delegated constructor prints first and control returns to the no-arg constructor.",
         "Java • A no-arg constructor calls this(1) and the int constructor calls this(). Is the cycle allowed?",
         "No. Recursive constructor invocation is a compile-time error.",
+        "Substitute the target constructor’s output at the this(...) call. Insert 4 before A.",
       ],
       [
         "Superclass construction order",
@@ -545,6 +603,7 @@ export const oop: Topic[] = [
         "BFC. Base construction finishes before Child initializes its fields and runs its body.",
         "Java • Base supplies only Base(int). Child extends Base and declares Child() {}. Will it compile?",
         "No. The implicit super() cannot find a no-arg constructor. Call super with an int.",
+        "Use the order parent, child fields, child body for this Java hierarchy. Read the initials BFC.",
       ],
       [
         "Copy construction and assignment",
@@ -553,6 +612,7 @@ export const oop: Topic[] = [
         "The copy constructor initializes b from a. The equals sign here is part of a declaration.",
         "C++ • If T a and T b already exist, which operation does b = a use? What risk arises for an owning raw pointer copied memberwise?",
         "Copy assignment. Two owners may delete the same resource. Use value members or implement safe ownership semantics.",
+        "Look immediately left of the new variable’s name. A type declaration makes this initialisation, even with an equals sign.",
       ],
     ],
   },
@@ -567,6 +627,7 @@ export const oop: Topic[] = [
         "Store an Engine. The car delegates propulsion to its engine and cannot substitute for an engine.",
         "Java design • All notification channels promise send(message). How should EmailChannel and its SMTP client relate to that contract?",
         "EmailChannel implements the notification contract and contains an SMTP client to perform delivery.",
+        "Try the substitution sentence “a car is an engine”. Its failure points to a stored Engine component.",
       ],
       [
         "Hierarchy shapes",
@@ -575,6 +636,7 @@ export const oop: Topic[] = [
         "A and B. Both lie on C’s ancestor path. D belongs to a different branch.",
         "Java • Can Report extend both Document and RecordBase? Can it implement Printable and Exportable?",
         "Two direct superclasses are illegal. It can implement both interfaces if their contracts are compatible.",
+        "Walk upward from C only. Mark B and A and stop before exploring any sibling branch.",
       ],
       [
         "Inherited access",
@@ -583,6 +645,7 @@ export const oop: Topic[] = [
         "No. Child can call getBalance(), which runs with Parent’s access to its own state.",
         "Java • A parent has a package-private method and a protected method. Which may its subclass in another package call through this?",
         "The protected one. Package-private access does not extend to another package.",
+        "Check where the private name is written. A parent getter can read it, a direct child access cannot.",
       ],
       [
         "Upcasts and downcasts",
@@ -591,6 +654,7 @@ export const oop: Topic[] = [
         "The cast compiles against Animal but throws ClassCastException because the actual object is a Dog.",
         "Java • Animal a holds a Dog. Can a call bark() if only Dog declares it? Give a safe way.",
         "The Animal reference lacks bark(). In Java 17 use if (a instanceof Dog d) d.bark();",
+        "Inspect the object after new. A Dog cannot pass a cast to an unrelated sibling type even through an Animal variable.",
       ],
       [
         "Diamond and method conflicts",
@@ -599,6 +663,7 @@ export const oop: Topic[] = [
         "Override greet() to resolve the conflict. The override can call one interface’s default via InterfaceName.super.greet().",
         "C++ • B and C each publicly inherit A, and D inherits both. How many A subobjects exist without virtual inheritance? How can they share one?",
         "Two. Make both B and C inherit A virtually so D contains one shared A.",
+        "Count unrelated surviving defaults with the same signature. Two require an explicit override to choose one.",
       ],
     ],
   },
@@ -613,6 +678,7 @@ export const oop: Topic[] = [
         "show(Object). The compiler sees the argument as Object.",
         "Java • There are two overloads, f(String) and f(Integer). Does f(null) select either?",
         "No. Both accept null and neither type is more specific than the other, so the call is ambiguous.",
+        "Hide runtime values when picking overloads. The declared argument type Object selects show(Object).",
       ],
       [
         "Runtime overriding",
@@ -621,6 +687,7 @@ export const oop: Topic[] = [
         "B. The receiver was created as a B, so its override runs.",
         "Java • B overrides A’s speak() to print B. C extends B without overriding it. What prints?\nA y = new C(); y.speak();",
         "B. The search starts at C and finds the nearest implementation in B.",
+        "For an overridden instance method jump to the receiver’s actual class. new B means B’s implementation wins.",
       ],
       [
         "Field and static method hiding",
@@ -629,6 +696,7 @@ export const oop: Topic[] = [
         "1. The expression selects Parent’s field from the declared type of p.",
         "Java • Parent and Child each have static tag() returning P and C respectively. What does p.tag() return for Parent p = new Child()?",
         "P. Static calls use the compile-time type. Writing Parent.tag() makes that explicit.",
+        "If there are no method parentheses, check the declared type first. Parent selects the field containing 1.",
       ],
       [
         "Valid override signatures",
@@ -637,6 +705,7 @@ export const oop: Topic[] = [
         "Yes. Dog is a covariant return type and visibility is preserved.",
         "Java • Can protected void save() throws Exception override public void save() throws IOException?",
         "No. Access is narrower and the checked exception is broader. Keep public access and declare IOException, a subtype or no checked exception.",
+        "Check the return type in the narrowing direction. Dog can stand in for Animal, and access is unchanged.",
       ],
       [
         "Virtual dispatch and slicing",
@@ -645,6 +714,7 @@ export const oop: Topic[] = [
         "2. The reference preserves the derived object, so virtual dispatch selects Derived::id.",
         "C++ • A copyable Base has a virtual id() returning 1 and Derived overrides it to return 2. Given Derived d, what is b.id() after Base b = d?",
         "1. The new object contains only the Base portion after slicing.",
+        "Look for & before tracing virtual calls. A base reference preserves the derived object and gives 2. A base value could slice it.",
       ],
     ],
   },
@@ -659,6 +729,7 @@ export const oop: Topic[] = [
         "Reject nonpositive amounts and amounts above the balance. Subtract only after both checks succeed.",
         "Java design • A seat counter is in the range 0 to capacity. How should book(k) guard a field called booked?",
         "Accept only k > 0 and k ≤ capacity − booked, then add k. This also avoids overflow in the check.",
+        "Write the entire legal interval before coding. Only 0 < amount ≤ balance reaches the subtraction.",
       ],
       [
         "Small public interfaces",
@@ -667,6 +738,7 @@ export const oop: Topic[] = [
         "No. Keep the field private and update it only through a payment operation that verifies success.",
         "Java design • A counter may only increase by one. Which methods should external users receive?",
         "Expose increment() and a read-only count() method. Keep the field private so arbitrary jumps are impossible.",
+        "Try calling the proposed setter without paying. If it can mark an order paid, expose a verified payment operation instead.",
       ],
       [
         "Defensive copies",
@@ -675,6 +747,7 @@ export const oop: Topic[] = [
         "Yes. Its original reference still points to the array. Store a clone in the constructor.",
         "Java • An int[] field was cloned on input. A getter returns the internal array. What leak remains and how do you fix it?",
         "The caller can edit the returned array. Return a clone or expose access to individual values.",
+        "Imagine changing the original array immediately after construction. If stored data changes too, clone it on entry.",
       ],
       [
         "Immutability and final",
@@ -683,6 +756,7 @@ export const oop: Topic[] = [
         "Yes. final prevents reassignment of the reference, while the list still supports add.",
         "Java • How can a class store a stable snapshot of a caller’s non-null list of immutable, non-null strings?",
         "Store List.copyOf(input) in a private final field. The result is unmodifiable and later changes to the original list do not affect it.",
+        "Try add rather than reassignment. A final reference can still mutate a mutable list.",
       ],
     ],
   },
@@ -697,6 +771,7 @@ export const oop: Topic[] = [
         "A Printable interface. Each class can implement print() while retaining its existing superclass.",
         "Java design • Related employees share an ID field, validation in a constructor and different pay() formulas. What base structure fits?",
         "An abstract Employee class with the ID, a validating constructor and an abstract pay() method.",
+        "For unrelated classes already extending other classes, extract the shared ability as a Java interface. Here it is Printable.",
       ],
       [
         "Unimplemented methods",
@@ -705,6 +780,7 @@ export const oop: Topic[] = [
         "No. Child must also implement perimeter() or be declared abstract.",
         "Java • Can an abstract class that has implemented every interface method be instantiated directly? Can it have a constructor?",
         "Direct instantiation is forbidden by abstract. It may have a constructor invoked during subclass construction.",
+        "Cross off each implemented abstract method. A leftover perimeter() prevents concrete construction.",
       ],
       [
         "Template method",
@@ -713,6 +789,7 @@ export const oop: Topic[] = [
         "Start, Build, End. The inherited sequence invokes Job’s work implementation.",
         "Java • A final export() calls read(), transform(), then write(). Only transform is abstract. How should a new CSV exporter customize that step?",
         "Implement transform() in a concrete subclass. The final export() preserves the shared call order.",
+        "Keep the template’s order fixed and replace just its overridable slot. Start, Build, End.",
       ],
       [
         "Swappable dependencies",
@@ -721,6 +798,7 @@ export const oop: Topic[] = [
         "Accept a Payment interface through the constructor. Card and wallet classes each implement pay(amount).",
         "Java design • A reminder service reads the real time directly. How can you test a deadline at midnight without waiting?",
         "Inject a clock abstraction. Use a fixed clock in the test and a system clock in production.",
+        "For a new payment provider, ask which line would need editing. Inject Payment so only the construction site changes.",
       ],
       [
         "Contract and substitutability",
@@ -729,6 +807,7 @@ export const oop: Topic[] = [
         "The subtype breaks the write contract. Split reading and writing into capabilities so a read-only file offers only reading.",
         "Java design • A queue promises first-in, first-out delivery. Can a priority queue that serves urgent tasks first satisfy that contract?",
         "No. A later urgent item can precede an earlier normal one. Use a more general contract or a separate priority interface.",
+        "Try one legal client action on the subtype. An unsupported write exposes the broken promise immediately.",
       ],
     ],
   },
@@ -743,6 +822,7 @@ export const oop: Topic[] = [
         "IOException. FileNotFoundException extends it and the first matching handler wins.",
         "Java • Can catch (Exception e) be followed by catch (ArithmeticException e) on the same try?",
         "No. The first handler already catches every ArithmeticException, so the second is unreachable.",
+        "Walk from FileNotFoundException up its type hierarchy and scan handlers in source order. The first compatible handler is IOException.",
       ],
       [
         "Checked and unchecked exceptions",
@@ -751,6 +831,7 @@ export const oop: Topic[] = [
         "Handle the checked exception with try/catch or declare IOException or a suitable supertype in throws.",
         "Java • Does throw new IllegalArgumentException() require a throws clause? What does throw do?",
         "No. This is a RuntimeException subtype. throw actually transfers control with the exception, while throws declares possible propagation.",
+        "For Java exceptions outside RuntimeException and Error families, look for a handler or throws. IOException needs one.",
       ],
       [
         "Finally and return order",
@@ -759,6 +840,7 @@ export const oop: Topic[] = [
         "1. The primitive return value was saved before finally changed the local.",
         "Java • What happens in try { return 2; } finally { return 5; }?",
         "5. The second return replaces the first. Avoid returning from finally because it can also hide exceptions.",
+        "Freeze the primitive result at return. A normally completing finally cannot rewrite that saved 1.",
       ],
       [
         "Stack unwinding",
@@ -767,6 +849,7 @@ export const oop: Topic[] = [
         "ABC. The inner cleanup runs before control reaches the outer catch.",
         "Java • A try prints 1 then calls a method that throws. Its next statement would print 2. A matching catch prints 3 and finally prints 4. What prints?",
         "134. Throwing skips 2, then the handler and cleanup execute.",
+        "Follow the exception outward one frame at a time, inserting cleanup before the enclosing catch. The letters read ABC.",
       ],
       [
         "Automatic resource cleanup",
@@ -775,6 +858,7 @@ export const oop: Topic[] = [
         "B then A. The last initialized resource is closed first.",
         "Java • A try body throws X and its only resource throws Y during close. Which exception reaches the caller if neither is caught?",
         "X is primary. Y is available through getSuppressed() on X.",
+        "Reverse the successful opening order in try-with-resources. A then B opens, B then A closes.",
       ],
     ],
   },

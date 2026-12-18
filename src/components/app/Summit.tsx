@@ -5,8 +5,8 @@ export function Brand({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="inline-flex shrink-0 items-center gap-2.5">
       <svg viewBox="0 0 36 36" className="size-8" aria-hidden>
-        <rect width="36" height="36" rx="10" fill="#365ff1" />
-        <path fill="white" d="M4 25 14 9l3 5-7 11zm9 0L23 9l9 16h-6l-3-6-4 6z" />
+        <rect width="36" height="36" rx="10" fill="#365ff1" className="dark:fill-brand" />
+        <path fill="white" className="dark:fill-primary-foreground" d="M4 25 14 9l3 5-7 11zm9 0L23 9l9 16h-6l-3-6-4 6z" />
       </svg>
       <span className="display text-[18px]">Placement Prep</span>
     </Link>
@@ -66,12 +66,12 @@ export function Summit() {
             <stop offset=".72" stopColor="var(--mist)" />
           </linearGradient>
           <linearGradient id="summit-fog" x2="0" y2="1">
-            <stop stopColor="#476ace" className="dark:[stop-color:#253c74]" />
-            <stop offset="1" stopColor="#94bafa" className="dark:[stop-color:#4661a0]" />
+            <stop stopColor="#476ace" className="dark:[stop-color:#50403a]" />
+            <stop offset="1" stopColor="#94bafa" className="dark:[stop-color:#372c29]" />
           </linearGradient>
           <linearGradient id="summit-shadow" x2=".4" y2="1">
-            <stop stopColor="#4b72d3" className="dark:[stop-color:#5075bd]" />
-            <stop offset="1" stopColor="#b2d4ff" className="dark:[stop-color:#263a6b]" />
+            <stop stopColor="#4b72d3" className="dark:[stop-color:#b78460]" />
+            <stop offset="1" stopColor="#b2d4ff" className="dark:[stop-color:#62463a]" />
           </linearGradient>
         </defs>
         <rect className="dark:hidden" width="1000" height="220" fill="url(#summit-sky)" />
@@ -86,20 +86,20 @@ export function Summit() {
           <path d="M310 74q19-3 32-1 14-12 33-3 23-5 39 3l49 1Z M816 85l40-3q28-13 42-2 20-3 43 5Z M542 55l30-3q13-9 32 0l37 3Z"/>
         </g>
         <g>
-          <path d={ranges[0]} fill="#c6dafa" className="dark:fill-[#797cb1]"/>
-          <path d={ranges[1]} fill="#a7c6f6" className="dark:fill-[#565f9c]"/>
+          <path d={ranges[0]} fill="#c6dafa" className="dark:fill-[#a57056]"/>
+          <path d={ranges[1]} fill="#a7c6f6" className="dark:fill-[#7b5243]"/>
           <path d={ranges[2]} fill="url(#summit-shadow)"/>
           <path d="M745 45 737 76 723 89 707 119 717 112 683 158 765 189 865 176 821 136 790 105 777 88 758 70Z" fill="url(#summit-fog)"/>
-          <path d="M610 154 654 119 677 112 728 73 703 111 674 130 677 121 633 152Z M731 146 755 95 770 118 790 133 750 112Z" fill="#c0dcff" className="dark:fill-[#799be1]" opacity=".65"/>
-          <path d="M632 129 655 111 691 78 722 69 745 45 772 70 787 73 815 98 793 88 780 89 767 76 768 88 754 74 745 52 739 76 730 81 726 94 718 98 724 78 705 93 699 90 668 117 678 99Z" fill="#f6faff" className="dark:fill-[#d9e9ff]"/>
-          <path d="m745 45 27 25 15 3 28 25-22-10-13 1-13-13 1 12-14-14Z" fill="#d1e2ff" className="dark:fill-[#a4bff4]"/>
-          <path d={ranges[3]} fill="#6188dc" className="dark:fill-[#283964]" />
-          <path d={ranges[4]} fill="#3a63bd" className="dark:fill-[#172949]" />
-          <g fill="#2d53a5" className="dark:fill-[#12203a]">
+          <path d="M610 154 654 119 677 112 728 73 703 111 674 130 677 121 633 152Z M731 146 755 95 770 118 790 133 750 112Z" fill="#c0dcff" className="dark:fill-[#ba9070]" opacity=".65"/>
+          <path d="M632 129 655 111 691 78 722 69 745 45 772 70 787 73 815 98 793 88 780 89 767 76 768 88 754 74 745 52 739 76 730 81 726 94 718 98 724 78 705 93 699 90 668 117 678 99Z" fill="#f6faff" className="dark:fill-[#ffe7bf]"/>
+          <path d="m745 45 27 25 15 3 28 25-22-10-13 1-13-13 1 12-14-14Z" fill="#d1e2ff" className="dark:fill-[#efbc87]"/>
+          <path d={ranges[3]} fill="#6188dc" className="dark:fill-[#49352e]" />
+          <path d={ranges[4]} fill="#3a63bd" className="dark:fill-[#332623]" />
+          <g fill="#2d53a5" className="dark:fill-[#231c19]">
             <Forest x={700} y={218} count={77} size={17} />
             <path d="M690 215 810 193 909 174 1000 148V220H660Z"/>
           </g>
-          <g fill="#1d3d87" className="dark:fill-[#0b162a]">
+          <g fill="#1d3d87" className="dark:fill-[#161413]">
             <Forest x={812} y={224} count={49} size={33} />
             <path d="M780 225Q893 211 1000 175V225Z"/>
           </g>

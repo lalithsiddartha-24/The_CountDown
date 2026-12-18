@@ -12,6 +12,7 @@ export const verbal: Topic[] = [
         "Evening visits rose while totals stayed flat. “A shift in visiting hours” accounts for both details.",
         "An app added video lessons. Students streamed more video and read fewer articles. Their study time stayed constant. Choose “More hours of study” or “A change in study habits”.",
         "A change in study habits. The format changed while total time held steady.",
+        "Check the title against the last sentence first. “Total visits barely changed” rules out a surge immediately.",
       ],
       [
         "Stated facts and exceptions",
@@ -20,6 +21,7 @@ export const verbal: Topic[] = [
         "Sunday. Opening times alone say nothing about pass requirements on other days.",
         "The grant pays for travel and meals. Candidates arrange lodging at their own expense. It covers all EXCEPT which item, travel, lodging or meals?",
         "Lodging. Candidates pay for it themselves.",
+        "Scan for the rarest word in the question. “Pass” appears once, beside Sunday. Skip the opening times.",
       ],
       [
         "Inference and limits",
@@ -28,6 +30,7 @@ export const verbal: Topic[] = [
         "Receiving a link requires shortlisting, so she was shortlisted. Her test result remains unknown.",
         "Every approved project has a mentor. Some approved projects have no funding. Must some mentored projects lack funding?",
         "Yes. The unfunded approved projects are also mentored.",
+        "Turn “only” into an arrow. Link → shortlisted. There is no arrow to passed, so stop at shortlisted.",
       ],
       [
         "Author’s tone and purpose",
@@ -36,6 +39,7 @@ export const verbal: Topic[] = [
         "Cautious. “Promising” acknowledges progress and “hardly” limits the claim.",
         "Thousands still queue for forms we can issue online. The council should digitise applications this year. Is the author mainly reporting, persuading or entertaining?",
         "Persuading. The author cites queues to support a specific action.",
+        "Cover everything before “yet” and read the recommendation. “Wait for larger studies” points to caution. “Promising” rules out hostility.",
       ],
       [
         "Vocabulary in context",
@@ -44,6 +48,7 @@ export const verbal: Topic[] = [
         "Make use of. Existing machines could meet the demand.",
         "Several tests failed. The team had to table the launch until July. Here does “table” mean postpone or put on display?",
         "Postpone. “Until July” and the failed tests signal delay.",
+        "Pair the verb with its object. You can touch a machine, but “capacity” is abstract, so eliminate physical contact.",
       ],
       [
         "Pronoun and phrase reference",
@@ -52,6 +57,7 @@ export const verbal: Topic[] = [
         "Compressing the images. That action reduced the amount of data transferred.",
         "The tutors sent the quizzes to the students, who completed them overnight. Identify “who” and “them”.",
         "“Who” refers to the students doing the work. “Them” refers to the quizzes they completed.",
+        "Ask what would actually cut transfer time. Smaller files do, so “this” points to the action of compressing them.",
       ],
       [
         "Evidence and assumptions",
@@ -60,6 +66,7 @@ export const verbal: Topic[] = [
         "An easier exam could raise scores independently of the book. Price alone explains little.",
         "The cafe credits new signs for a rise in sales. A festival began nearby on the same day. Why does this matter?",
         "The festival may have drawn extra customers. Compare sales on similar days without the festival to isolate the effect of the signs.",
+        "Imagine keeping the old book. An easier exam could still raise scores. That alone weakens the claim.",
       ],
     ],
   },
@@ -74,6 +81,7 @@ export const verbal: Topic[] = [
         "The head noun is singular “list”. Write “The list of selected candidates is on the desk.”",
         "Correct “Each of the reports contain a summary.”",
         "Each of the reports contains a summary. The subject “each” is singular.",
+        "Cross out “of selected candidates”. The remaining “list are” immediately exposes the mismatch.",
       ],
       [
         "Tense and sequence of events",
@@ -82,6 +90,7 @@ export const verbal: Topic[] = [
         "The departure preceded a past arrival. Write “By the time I arrived yesterday, the train had already left.”",
         "Ria still works here. Correct “Ria works here since 2022.”",
         "Ria has worked here since 2022. The period extends to the present. “Has been working” also fits.",
+        "Spot “yesterday” to discard “has left”. Then “by the time I arrived” places the departure even earlier, giving “had left”.",
       ],
       [
         "Parallel structure",
@@ -90,6 +99,7 @@ export const verbal: Topic[] = [
         "Testing and debugging are -ing forms. Use “The job involves testing, debugging and writing reports.”",
         "Correct “She wants to design, to code and testing the app.”",
         "She wants to design, to code and to test the app. All three actions use infinitives.",
+        "Compare just the starts of the list items. “Testing, debugging, to write” breaks the -ing sequence at the third item.",
       ],
       [
         "Misplaced and dangling modifiers",
@@ -98,6 +108,7 @@ export const verbal: Topic[] = [
         "Mira was walking. Write “Walking to class, Mira got soaked in the rain.”",
         "Correct “After reviewing the code, three bugs were found by Sam.”",
         "After reviewing the code, Sam found three bugs. Sam performed both actions.",
+        "Join the first verb to the noun after the comma. “Rain walking” is impossible, so move Mira to that position.",
       ],
       [
         "Like-for-like comparisons",
@@ -106,6 +117,7 @@ export const verbal: Topic[] = [
         "Compare two costs. “The cost of steel is higher than that of copper.”",
         "Pune is in this survey. Correct “Pune scored higher than every city in the survey.”",
         "Pune scored higher than every other city in the survey. “Other” excludes Pune from its own comparison.",
+        "Reduce both sides to their head nouns. “Cost versus copper” needs another cost. Insert “that of” to supply it.",
       ],
       [
         "Conditional sentences",
@@ -114,6 +126,7 @@ export const verbal: Topic[] = [
         "The missed bus is a past event. Write “If I had left earlier yesterday, I would have caught the bus.”",
         "Use a hypothetical present condition. Correct “If I would know the answer now, I would tell you.”",
         "If I knew the answer now, I would tell you. “Knew” marks the imagined condition.",
+        "Work backwards from “would have caught”. Its missed past condition takes “had left”. Discard any option repeating “would have” after if.",
       ],
       [
         "Redundancy and concise wording",
@@ -122,6 +135,7 @@ export const verbal: Topic[] = [
         "Revert already means return to an earlier state. “Please revert to the previous version.”",
         "Remove the redundancy in “The teams collaborated together on a prototype.”",
         "The teams collaborated on a prototype. Collaboration already involves working together.",
+        "Replace revert with return. “Return back” reveals the duplicated direction, so drop back.",
       ],
     ],
   },
@@ -136,6 +150,7 @@ export const verbal: Topic[] = [
         "B. MBA starts with the sound “em”, so use “an MBA”.",
         "Find the faulty part. A) He works / B) at an university / C) near home.",
         "B. University begins with a “y” sound. Use “at a university”.",
+        "Spell out just the first sound. “Em” starts with a vowel, so choose “an” before MBA.",
       ],
       [
         "Countable and uncountable nouns",
@@ -144,6 +159,7 @@ export const verbal: Topic[] = [
         "B. Equipment is a mass noun. Write “bought new equipment”.",
         "Find the error. A) We received / B) less applications / C) this year.",
         "B. Applications can be counted, so use “fewer applications”.",
+        "Try a number before the noun. We say “two pieces of equipment”, which explains why the bare noun stays equipment.",
       ],
       [
         "Pronoun case",
@@ -152,6 +168,7 @@ export const verbal: Topic[] = [
         "B. “Emailed me” works on its own. Use “emailed Ria and me”.",
         "Find the error. A) Between / B) you and I, / C) this seems risky.",
         "B. Between takes object forms. Write “you and me”.",
+        "Hide “Ria and”. “Emailed I” fails immediately, so restore the pair as “Ria and me”.",
       ],
       [
         "Correlative conjunctions",
@@ -160,6 +177,7 @@ export const verbal: Topic[] = [
         "B. Pair no sooner with than. “No sooner had we started than the bell rang.”",
         "Keep the opening word and correct the conjunction. A) Neither Mira / B) or Ritu / C) has applied.",
         "B. “Neither Mira nor Ritu” is the correct pair.",
+        "When a question opens with “no sooner”, scan directly for “than”. Here “when” is the faulty segment.",
       ],
       [
         "Adjective or adverb",
@@ -168,6 +186,7 @@ export const verbal: Topic[] = [
         "C. The word describes how she explained it. Use “very clearly”.",
         "Find the error. A) The soup / B) tastes / C) wonderfully.",
         "C. The soup has a quality. Use the adjective “wonderful” after tastes.",
+        "Ask “how did she explain?” The answer describes an action, which selects clearly over clear.",
       ],
       [
         "No error and misleading plurals",
@@ -176,6 +195,7 @@ export const verbal: Topic[] = [
         "D. “A number of” means several and takes a plural verb.",
         "A) The number of offers / B) has doubled / C) since June. D) No error.",
         "D. The subject is the singular number, and the change extends to the present.",
+        "Replace “a number of” with “several”. “Several students have applied” works, so keep the plural verb.",
       ],
     ],
   },
@@ -190,6 +210,7 @@ export const verbal: Topic[] = [
         "With. The verb takes the phrase “comply with a policy”.",
         "Who is responsible ___ approving refunds? Choose for, to or of.",
         "For. “Responsible for” introduces the task. “Responsible to” would introduce a supervisor.",
+        "Recall the noun phrase “compliance with the policy”. The verb comply keeps the same preposition.",
       ],
       [
         "Collocations",
@@ -198,6 +219,7 @@ export const verbal: Topic[] = [
         "Make. The conventional phrase is “make a decision”.",
         "The new rule will ___ a fine on violators. Choose impose, perform or accomplish.",
         "Impose. We impose a fine or penalty on someone.",
+        "Recall “make up your mind”. The same verb fits “make a decision”. Drop do and build.",
       ],
       [
         "Gerunds and infinitives",
@@ -206,6 +228,7 @@ export const verbal: Topic[] = [
         "Arriving. Avoid takes a gerund as its complement.",
         "We look forward to ___ you. Choose meet, meeting or met.",
         "Meeting. The to in “look forward to” is a preposition.",
+        "Try the familiar phrase “avoid making mistakes”. Copy its -ing ending to get “avoid arriving late”.",
       ],
       [
         "Double blanks",
@@ -214,6 +237,7 @@ export const verbal: Topic[] = [
         "Sound / flawed. Though signals a contrast between the quality of the plan and its execution.",
         "The speaker was so ___ that even beginners found the explanation ___. Choose lucid / clear, vague / simple or concise / endless.",
         "Lucid / clear. “So…that” links the speaker’s clarity to an understandable explanation.",
+        "Ignore the identical first choice in both pairs. “Though” demands a contrast, so only flawed can follow sound.",
       ],
       [
         "Cloze passage",
@@ -222,6 +246,7 @@ export const verbal: Topic[] = [
         "Fortunately / lost. The second copy prevented a bad outcome, and “no data was lost” confirms success.",
         "Demand exceeded supply. Prices ___ sharply. Buyers therefore postponed ___ purchases. Choose rose / optional or fell / urgent.",
         "Rose / optional. Scarcity pushed prices up and buyers could delay discretionary spending.",
+        "Start at the last gap. Successful recovery implies “no data was lost”, which also settles the first gap.",
       ],
     ],
   },
@@ -236,6 +261,7 @@ export const verbal: Topic[] = [
         "Significant. The concern matters to the audit. The physical sense of material does not fit.",
         "“The board sanctioned the purchase.” Choose approved, punished or sold for sanctioned.",
         "Approved. Here a board authorises a purchase, even though sanction can also refer to a penalty.",
+        "Read “a ___ concern” without the rest. A concern can be significant. Physical and expensive fit objects better than this audit issue.",
       ],
       [
         "Roots and prefixes",
@@ -244,6 +270,7 @@ export const verbal: Topic[] = [
         "Generous. Bene suggests goodwill and the donor’s action confirms kindness.",
         "A malicious rumour damaged her career. Does malicious mean accidental, spiteful or accurate?",
         "Spiteful. Mal suggests harm and malicious implies an intention to cause it.",
+        "Link bene to benefit. A donor paying fees benefits someone, making generous the best match.",
       ],
       [
         "Connotation and attitude",
@@ -252,6 +279,7 @@ export const verbal: Topic[] = [
         "Economical. Frugal suggests careful use of money, while miserly criticises unwillingness to spend.",
         "“Her obstinate refusal delayed the project.” Choose stubborn, dedicated or flexible.",
         "Stubborn. Obstinate and the delay both convey disapproval.",
+        "Use “helped him save” as a positive cue. Drop miserly, which adds criticism absent from the sentence.",
       ],
       [
         "Word class and intensity",
@@ -260,6 +288,7 @@ export const verbal: Topic[] = [
         "Delighted. It is an adjective expressing strong joy. Delight is a noun or verb.",
         "The crowd was furious about the delay. Choose fury, enraged or irritated.",
         "Enraged. It matches the adjective and the intensity. Irritated is milder.",
+        "After “were”, discard the noun delight. Then match the strength of elated by removing “mildly pleased”.",
       ],
     ],
   },
@@ -274,6 +303,7 @@ export const verbal: Topic[] = [
         "Abundant. On a scale of availability, a scarce supply is small and an abundant one plentiful.",
         "Pick the opposite of sporadic from occasional, regular and brief.",
         "Regular. Sporadic describes irregular occurrences. Brief concerns duration.",
+        "Picture a stockroom. Scarce means almost empty. A full stockroom points to abundant, whatever the price.",
       ],
       [
         "Negative prefixes",
@@ -282,6 +312,7 @@ export const verbal: Topic[] = [
         "Illegible. Visible writing can still be impossible to read.",
         "Choose the opposite of invaluable from valuable, worthless and expensive.",
         "Worthless. Invaluable means extremely valuable, so removing in- would give a near synonym.",
+        "A visible scribble can still be unreadable. That rules out invisible and leaves illegible.",
       ],
       [
         "Opposite sense in context",
@@ -290,6 +321,7 @@ export const verbal: Topic[] = [
         "Heavy. The relevant property is weight.",
         "What reverses bright in “a bright future”, dimly lit, bleak or clever?",
         "Bleak. A bright future is promising. Bleak reverses that outlook.",
+        "Ask which property a luggage scale measures. Weight picks heavy and removes both lighting choices.",
       ],
       [
         "Reversing an action",
@@ -298,6 +330,7 @@ export const verbal: Topic[] = [
         "Reduce. Expansion raises the volume. Reduction lowers it.",
         "The regulator granted a licence. Which verb reverses granted, renewed, revoked or inspected?",
         "Revoked. It withdraws the permission previously given.",
+        "Sketch an upward arrow for expanding production. Reverse it to a downward arrow. Only reduce fits.",
       ],
     ],
   },
@@ -312,6 +345,7 @@ export const verbal: Topic[] = [
         "B → A → C. B introduces the kiosk, A refers to it and introduces the token, and C explains the token.",
         "Order the sentences. A) These signals warn nearby trees. B) The warned trees produce defensive chemicals. C) Damaged leaves release airborne signals.",
         "C → A → B. Signals must appear before “these signals” and the warning must precede “the warned trees”.",
+        "Lock A → C using “a token” followed by “the token”. B is the only line that can introduce the kiosk behind “it”.",
       ],
       [
         "Chronology and process",
@@ -320,6 +354,7 @@ export const verbal: Topic[] = [
         "B → D → C → A. First draft, mentor feedback, revision and submission form the only workable sequence.",
         "Order the steps. A) She entered that code. B) The portal then verified her entry. C) The portal sent a code to her phone.",
         "C → A → B. Sending precedes entry and entry precedes verification.",
+        "Find the fixed endpoints first. B writes the first draft and A submits the final version. Feedback must precede revision, giving D → C between them.",
       ],
       [
         "Contrast and consequence",
@@ -328,6 +363,7 @@ export const verbal: Topic[] = [
         "B → C → D → A. Demand rose, staffing stayed flat, deliveries suffered and the shop responded.",
         "Order the sentences. A) However, the fee exceeded our budget. B) We liked the venue. C) We therefore chose a cheaper hall.",
         "B → A → C. The fee counters the attraction of the venue and explains the decision.",
+        "Lock B → C by pairing doubled orders with unchanged staffing. Late parcels explain the new hires, so D must precede A.",
       ],
       [
         "General claim, example and conclusion",
@@ -336,6 +372,7 @@ export const verbal: Topic[] = [
         "C → A → B. C makes a general claim, A illustrates it and B explains the saving.",
         "Order the sentences. A) This extra path keeps the service online. B) Redundancy improves reliability. C) For instance, a backup link takes over if a cable fails.",
         "B → C → A. B introduces the principle, C supplies the case and A explains that case.",
+        "“Such automatic shutoffs” points directly to the timer. Keep A → B together and put the broader claim C first.",
       ],
       [
         "Odd sentence out",
@@ -344,6 +381,7 @@ export const verbal: Topic[] = [
         "C. A, B and D describe pollination. Honey in tea is a different subject.",
         "Remove the odd sentence. A) The river flooded. B) River fish are high in protein. C) Water covered the bridge. D) Traffic was diverted.",
         "B. A, C and D form a causal chain about flooding and transport.",
+        "Trace the word chain pollen → flowers → transfer. Only the sentence about tea fails to connect.",
       ],
     ],
   },
@@ -358,6 +396,7 @@ export const verbal: Topic[] = [
         "Performs exceptionally well. The ending contrasts strong performance with a low price.",
         "Despite weeks of practice, the pianist ___. Choose “still struggled with the finale” or “knew the piece well”.",
         "Still struggled with the finale. The difficulty goes against the expected effect of practice.",
+        "Replace “although” with “even though”. An ending that simply repeats inexpensive adds no surprise, so eliminate it.",
       ],
       [
         "Cause and effect",
@@ -366,6 +405,7 @@ export const verbal: Topic[] = [
         "Had to wait. The word only rules out an alternative road.",
         "The test requires a working camera. Dev’s camera failed and no replacement was available, so he ___. Choose “could not meet the requirement” or “must have failed every section”.",
         "Could not meet the requirement. The facts say nothing about his section scores.",
+        "Circle “only”. Another road would contradict that one word, so the bus had to wait.",
       ],
       [
         "Conditions and exceptions",
@@ -374,6 +414,7 @@ export const verbal: Topic[] = [
         "Will be released. The clause describes a situation in which payment has not arrived.",
         "Only candidates with ID may enter. Leena has no ID, so she ___. Choose “cannot enter” or “can enter if she arrives early”.",
         "Cannot enter. Arriving early does not satisfy the required condition.",
+        "Read the opening as “if unpaid”. Any option claiming that payment arrived contradicts the condition.",
       ],
       [
         "Paired expressions",
@@ -382,6 +423,7 @@ export const verbal: Topic[] = [
         "The earlier you finish. Both halves use the + comparative.",
         "She is interested both in designing interfaces ___. Choose “and in testing them” or “or to test them”.",
         "And in testing them. Both pairs with and, and the two phrases use in + gerund.",
+        "Look at the first two words in each ending. Only “the earlier” mirrors “the sooner”.",
       ],
       [
         "Paragraph ending",
@@ -390,6 +432,7 @@ export const verbal: Topic[] = [
         "Test rural sites. Staffing differences limit how far the pilot results apply.",
         "The survey reached only online shoppers. Many residents buy entirely in stores. To estimate spending across all residents, researchers should ___. Choose “include in-store shoppers” or “email the same group again”.",
         "Include in-store shoppers. That reaches the missing group and reduces sampling bias.",
+        "Find the gap in the evidence. Rural staffing differs, so a useful conclusion must investigate rural branches before rollout.",
       ],
     ],
   },
@@ -404,6 +447,7 @@ export const verbal: Topic[] = [
         "It made people feel more comfortable and willing to talk. The initial silence supplies the clue.",
         "After three failed attempts, the team went back to the drawing board. What did the team do?",
         "It started planning again. The failed attempts prompted a fresh approach.",
+        "Treat the joke as the turning point. Silence before it suggests a more relaxed conversation afterwards.",
       ],
       [
         "Choose the right idiom",
@@ -412,6 +456,7 @@ export const verbal: Topic[] = [
         "Spill the beans. To miss the boat means to lose an opportunity.",
         "The intern correctly identified the exact cause of the bug. Did she “hit the nail on the head” or “beat around the bush”?",
         "Hit the nail on the head. She was exactly right. The other phrase means avoiding the main point.",
+        "Match “secret” with information spilling out. Missing a boat suggests timing, so eliminate it.",
       ],
       [
         "Phrasal verbs",
@@ -420,6 +465,7 @@ export const verbal: Topic[] = [
         "Cancelled. Call off means cancel a planned event.",
         "Ravi turned down the offer because the role involved frequent travel. Did he reject, postpone or accept it?",
         "Reject. Turn down an offer means decline it.",
+        "Imagine the match after the rain announcement. “Called off” means no play as scheduled, which selects cancelled.",
       ],
       [
         "Fixed pairs and missing words",
@@ -428,6 +474,7 @@ export const verbal: Topic[] = [
         "Air. “Up in the air” means undecided.",
         "The team delivered the project against all ___. Choose risks, chances or odds.",
         "Odds. “Against all odds” means succeeding despite serious obstacles.",
+        "Use the contrast with “settled”. An unsettled launch is still “up in the air”. Keep the familiar four-word phrase intact.",
       ],
       [
         "Phrase replacement and register",
@@ -436,6 +483,7 @@ export const verbal: Topic[] = [
         "Investigate. The promise is to examine the issue. Keep will before the verb.",
         "Rewrite “They put off the interview until Friday” with a formal single verb for “put off”.",
         "They postponed the interview until Friday. Postponed preserves the past tense and the delay.",
+        "Keep “will” and the object “complaint”. A promise to look into it commits the speaker to examining it, so reject ignore.",
       ],
     ],
   },
@@ -450,6 +498,7 @@ export const verbal: Topic[] = [
         "Every article is checked by the editor. The new subject is singular and the original verb is in the simple present.",
         "Make passive. “The engineers repaired the servers.”",
         "The servers were repaired by the engineers. The new subject is plural, so the simple past uses were.",
+        "Check the new first words. “Every article” requires is in the present, so the correct option starts “Every article is checked”.",
       ],
       [
         "Continuous tenses",
@@ -458,6 +507,7 @@ export const verbal: Topic[] = [
         "Two models are being tested by the team. The action is in progress and models is plural.",
         "Make passive. “The workers were painting the hall.”",
         "The hall was being painted by the workers. The past continuous becomes was being painted.",
+        "Spot “is testing”. Its passive must contain “being tested”. Then use are to match two models.",
       ],
       [
         "Perfect tenses",
@@ -466,6 +516,7 @@ export const verbal: Topic[] = [
         "The parcels have been delivered by the courier. Plural parcels takes have been.",
         "Make passive. “They had locked the gate before noon.”",
         "The gate had been locked before noon. Had been preserves the past perfect. The unspecified agent can be omitted.",
+        "Look for “been delivered” to preserve the perfect tense. The plural parcels rules out “has been”.",
       ],
       [
         "Modals and future actions",
@@ -474,6 +525,7 @@ export const verbal: Topic[] = [
         "The forms must be submitted by candidates. Must still expresses obligation.",
         "Make passive. “The team should have reported the fault.”",
         "The fault should have been reported by the team. Should have been preserves the missed obligation.",
+        "Keep must unchanged. The next two words must be “be submitted”, which eliminates “must submitted” and “must been submitted”.",
       ],
       [
         "Questions and negatives",
@@ -482,6 +534,7 @@ export const verbal: Topic[] = [
         "Was Nia selected by the panel? Did marks past tense, which moves to was.",
         "Make passive. “The bank will not refund the fee.”",
         "The fee will not be refunded by the bank. Not stays after will.",
+        "“Did” already signals past tense. Move that tense onto be and match it to Nia. The question must start “Was Nia”.",
       ],
       [
         "Two objects and pronoun case",
@@ -490,6 +543,7 @@ export const verbal: Topic[] = [
         "I was given a certificate by her. A certificate was given to me by her. The second form uses to before the recipient.",
         "Make passive with the recipient first. “They offered him a job.”",
         "He was offered a job by them. Him becomes he and they becomes them.",
+        "Start each version with a different object. Me becomes I, while a certificate keeps its wording. Both take “was given”.",
       ],
       [
         "Reverse conversion and intransitive verbs",
@@ -498,6 +552,7 @@ export const verbal: Topic[] = [
         "The chair announced the results. Were announced becomes simple past announced.",
         "Which can become passive, “The child slept” or “The child opened the box”? Convert it.",
         "The box was opened by the child. Slept has no object that could become the passive subject.",
+        "Find the by-phrase first. Move the chair to the front, then collapse “were announced” to the past verb announced.",
       ],
     ],
   },
@@ -512,6 +567,7 @@ export const verbal: Topic[] = [
         "Mina said that she had finished her work. I and my refer to Mina, and have finished shifts to had finished.",
         "Report later using backshift. Dev said, “I lost my key.”",
         "Dev said that he had lost his key. The completed event moves to the past perfect and my becomes his.",
+        "Look for “had finished” first. Then check that both I and my refer back to Mina as she and her.",
       ],
       [
         "Time, place and modals",
@@ -520,6 +576,7 @@ export const verbal: Topic[] = [
         "Ana said that she would return there the following day. Both place and date move with the viewpoint.",
         "Report a week later using backshift. Raj said, “I can send this file today.”",
         "Raj said that he could send that file that day. Can shifts to could and today refers to the day he spoke.",
+        "Check the location before the tense. Reporting from another city rules out here. The later report also changes tomorrow to the following day.",
       ],
       [
         "Yes or no questions",
@@ -528,6 +585,7 @@ export const verbal: Topic[] = [
         "Sara asked me whether I was ready. You refers to me and the reported clause uses statement order.",
         "Report later using backshift. The tutor asked Ali, “Did you submit the form?”",
         "The tutor asked Ali if he had submitted the form. Did disappears and the action shifts to past perfect.",
+        "If yes or no could answer the original, look for if or whether. Discard inverted “whether was I” and keep “whether I was”.",
       ],
       [
         "Wh-questions",
@@ -536,6 +594,7 @@ export const verbal: Topic[] = [
         "Ravi asked me where I lived. Where stays at the front of the clause, followed by the subject I.",
         "Report later using backshift. The lead asked Ria, “Why are you waiting?”",
         "The lead asked Ria why she was waiting. The subject precedes was and the continuous aspect is retained.",
+        "Keep where and place the subject immediately after it. This rules out “where did I” and leaves “where I lived”.",
       ],
       [
         "Commands, requests and prohibitions",
@@ -544,6 +603,7 @@ export const verbal: Topic[] = [
         "Nina asked me to wait outside. Please signals a request and wait becomes to wait.",
         "Report the instruction. The guard said to us, “Do not touch the switch.”",
         "The guard told us not to touch the switch. The negative command becomes not to touch.",
+        "Use please as the cue for asked. The listener me must come before “to wait”.",
       ],
       [
         "Exclamations and suggestions",
@@ -552,6 +612,7 @@ export const verbal: Topic[] = [
         "The players exclaimed with joy that they had won. Hurrah conveys joy and we refers to the players.",
         "Report the suggestion. Noor said, “Let’s take a short break.”",
         "Noor suggested taking a short break. The gerund conveys the proposed group action.",
+        "Translate “Hurrah!” into “with joy” before checking the rest. This immediately removes reporting verbs that express regret or surprise alone.",
       ],
       [
         "Universal truths and reverse conversion",
@@ -560,6 +621,7 @@ export const verbal: Topic[] = [
         "The teacher said that light travels faster than sound. The fact remains true, so the present tense is appropriate.",
         "Reconstruct direct speech using will and tomorrow. Asha told me that she would call me the following day.",
         "Asha said to me, “I will call you tomorrow.” Asha becomes I, the listener becomes you and the date is relative to the original conversation.",
+        "Ask whether the statement still holds today. Light still travels faster than sound, so the original present tense is safe.",
       ],
     ],
   },

@@ -32,7 +32,7 @@ npm run test:aptitude   # check the syllabus, schedule and progress calculations
 
 Open **Aptitude** and select **Start today**, or choose a date. Completing your first question also starts the plan. Day 1 uses your local date. You can move the start date without losing progress. If you see sample data, choose **Start with my own numbers** on Today before beginning.
 
-- Cover 9–12 patterns per study day. Try two 30-minute rounds and allow extra time for unfamiliar topics. Each pattern includes a method, an example, a practice question and an explained answer. Use **Show answer** to compare your work and **Mark done** to log it. Typed working is temporary.
+- Cover 9–12 patterns per study day. Try two 30-minute rounds and allow extra time for unfamiliar topics. Each pattern shows an **Exam shortcut** for a worked example. Expand **Traditional method** to see the concept and calculation. In practice without hints, both stay hidden until you reveal the answer. Use **Show answer** to compare your work and **Mark done** to log it. Typed working is temporary.
 - Every eighth day revisits 18–26 examples from the previous seven study days. That gives you 42 study days and six reviews. Finish with a 14-question mock covering all seven sections. The suggested times are a guide for a first pass.
 - Use **Browse topics** on mobile or the **Syllabus** panel on desktop to practise any topic. **Mix 10 questions** draws from the full bank. Bookmarks, dates and completions use the same saved state as other plans.
 - Once started, Aptitude pace follows scheduled exercises. Earlier manual totals stay separate and the daily activity log keeps past entries. The LeetCode sprint has its own checklist.

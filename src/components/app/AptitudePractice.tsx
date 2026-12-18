@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Bookmark, Check, ChevronDown, CircleCheck, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { ArrowRight, Bookmark, Check, ChevronDown, CircleCheck, Eye, EyeOff, RotateCcw, Zap } from "lucide-react";
 import { type Ref, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -124,16 +124,7 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
       </div>
       <div hidden={!open} id={id}>
         <div className="flex flex-col gap-4 px-4 pt-1 pb-4 leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
-          {lesson && !blind && (
-            <>
-              <p>{lesson.method}</p>
-              <div className="space-y-2 rounded-xl bg-chart-2/[0.07] p-4">
-                <div className="eyebrow font-semibold text-chart-2">Worked example</div>
-                <p className="font-medium">{lesson.example}</p>
-                <p>{lesson.solution}</p>
-              </div>
-            </>
-          )}
+          {lesson && !blind && <WorkedExample item={item} />}
           <label className="flex flex-col gap-2">
             <span className="eyebrow text-muted-foreground">{blind ? "Solve first, then check your answer" : "Your turn"}</span>
             <span className="font-medium">{item.question}</span>
@@ -148,7 +139,7 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
             <div role="status" className="space-y-2 rounded-xl bg-muted p-4">
               <div className="eyebrow text-muted-foreground">Solution · {item.title}</div>
               <p>{item.answer}</p>
-              {blind && lesson && <p>{lesson.method}</p>}
+              {blind && (lesson ? <WorkedExample item={item} /> : <Shortcut text={item.shortcut} />)}
             </div>
           )}
           <div className="flex flex-wrap items-center gap-2 whitespace-normal">
@@ -167,5 +158,40 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
         </div>
       </div>
     </section>
+  );
+}
+
+function Shortcut({ text }: { text: string }) {
+  return (
+    <div className="space-y-1.5 rounded-xl bg-chart-2/[0.09] px-4 py-3">
+      <h4 className="flex items-center gap-1.5 text-xs font-semibold text-chart-2">
+        <Zap className="size-4" /> Exam shortcut
+      </h4>
+      <p>{text}</p>
+    </div>
+  );
+}
+
+function WorkedExample({ item }: { item: Exercise }) {
+  const { lesson } = item;
+  if (!lesson) return null;
+  return (
+    <div className="space-y-3">
+      <div>
+        <h4 className="eyebrow mb-1 text-muted-foreground">Worked example</h4>
+        <p className="font-medium">{lesson.example}</p>
+      </div>
+      <Shortcut text={item.shortcut} />
+      <details className="group rounded-xl border px-4">
+        <summary className="flex list-none items-center justify-between gap-2 py-3 font-medium">
+          Traditional method
+          <ChevronDown className="size-4 transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="space-y-2 border-t pt-3 pb-4">
+          <p>{lesson.method}</p>
+          <p>{lesson.solution}</p>
+        </div>
+      </details>
+    </div>
   );
 }

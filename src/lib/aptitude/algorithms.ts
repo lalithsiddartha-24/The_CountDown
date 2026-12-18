@@ -12,6 +12,7 @@ export const algorithms: Topic[] = [
         "Its index is 4, so the address is 1000 + 4 × 4 = 1016.",
         "A[0] starts at 200. Each item takes 8 bytes. Where does A[6] start?",
         "248. Six items precede it, taking 6 × 8 = 48 bytes.",
+        "Count gaps from the first item. The fifth item sits four widths away, so add 16 bytes to 1000 for 1016.",
       ],
       [
         "Ordered insertion and deletion",
@@ -20,6 +21,7 @@ export const algorithms: Topic[] = [
         "Move 5, 4 and 3 one slot right, in that order. Three shifts give [2, 7, 3, 4, 5].",
         "Delete the third item from an eight-item array, keeping the order. How many shifts?",
         "Five. Items four through eight each move one place left.",
+        "For n items and zero-based index i, insertion shifts n − i items and deletion shifts n − i − 1. Here 4 − 1 = 3.",
       ],
       [
         "Second distinct maximum",
@@ -28,6 +30,7 @@ export const algorithms: Topic[] = [
         "The top pair changes from (5, 3) to (8, 5). Ignore the duplicate 8. Then 6 replaces 5, so the answer is 6.",
         "What is the second distinct maximum of [−4, −1, −4, −1, −8]?",
         "−4. The largest is −1 and duplicate copies do not count.",
+        "On paper, cross out every copy of the maximum. After both 8s go, the largest survivor is 6.",
       ],
       [
         "Prefix sums for range queries",
@@ -36,6 +39,7 @@ export const algorithms: Topic[] = [
         "P = [0, 4, 6, 5, 12, 15]. Subtract P[1] from P[4] to get 12 − 4 = 8.",
         "Sum zero-based indices 2 through 4 of [1, 5, −2, 8, 4, 9].",
         "10. The first five sum to 16 and the first two sum to 6.",
+        "For a single query covering most of the array, subtract the excluded ends. Total 15 minus 4 and 3 leaves 8.",
       ],
       [
         "Fixed sliding window",
@@ -44,6 +48,7 @@ export const algorithms: Topic[] = [
         "Start with 8. Slide to 8 − 2 + 4 = 10, then 10 − 5 + 7 = 12. The maximum is 12.",
         "Find the largest adjacent pair sum in [−5, −3, −4, −7].",
         "−7. The sums are −8, −7 and −11. Initialise the best value with a real window.",
+        "Compare only what changes. Both entering values beat the outgoing ones (4 > 2 and 7 > 5), so sum just the last window, 1 + 4 + 7 = 12.",
       ],
       [
         "Two pointers for a sorted pair",
@@ -52,6 +57,7 @@ export const algorithms: Topic[] = [
         "1 + 10 is too large, so move the right pointer to 7. Then 1 + 7 is too small. Move the left pointer to 3 and get 3 + 7 = 10.",
         "Find a pair summing to 9 in [1, 2, 5, 7, 12].",
         "2 and 7. Drop 12 because 13 is too large. Increase 1 to 2 because 8 is too small.",
+        "Scan for complements of the larger values. The 10 needs a missing 0, but the 7 needs a 3 that is present.",
       ],
     ],
   },
@@ -66,6 +72,7 @@ export const algorithms: Topic[] = [
         "4 swaps with 1, then 3, then 2. The result is [1, 3, 2, 4].",
         "After one ascending left-to-right pass on [3, 5, 1, 2], what is the array?",
         "[3, 1, 2, 5]. The first pair stays put, then 5 moves twice.",
+        "If the first item is the unique maximum, a left-to-right pass moves it straight to the end. Slide 4 behind the unchanged sequence 1, 3, 2.",
       ],
       [
         "Selection sort pass",
@@ -74,6 +81,7 @@ export const algorithms: Topic[] = [
         "Swap 5 with 1 for [1, 4, 5, 2]. Swap 4 with 2 for [1, 2, 5, 4].",
         "What remains after one ascending selection pass on [7, 3, 6, 1, 4]?",
         "[1, 3, 6, 7, 4]. Only the first item and the minimum swap.",
+        "After two passes the first two slots must be 1, 2. Track just the displaced items: 5 goes into the old slot of 1 and 4 into the old slot of 2.",
       ],
       [
         "Insertion sort and inversions",
@@ -82,6 +90,7 @@ export const algorithms: Topic[] = [
         "Key 1 shifts 3 once. Key 2 shifts 3 once. Total = 2 shifts.",
         "How many shifts are needed for [4, 3, 2, 1]?",
         "6. Each new key belongs at the front, giving 1 + 2 + 3 shifts.",
+        "Count larger-before-smaller pairs by eye. Only 3 is out of order, with both 1 and 2, so there are two shifts.",
       ],
       [
         "Merging sorted runs",
@@ -90,6 +99,7 @@ export const algorithms: Topic[] = [
         "Take 1, 2, 3 and 4 in four comparisons. Append 5 for [1, 2, 3, 4, 5].",
         "How many key comparisons merge [1, 2, 3] with [4, 5]?",
         "3. The first run empties after beating 4 three times.",
+        "Read the sorted result backward. The final run from a single input is copied free. Here only 5 comes after the other run ends, so 5 − 1 = 4 comparisons.",
       ],
       [
         "Quicksort partition",
@@ -98,6 +108,7 @@ export const algorithms: Topic[] = [
         "Only 1 and 3 are smaller. Pivot 5 belongs at index 2, even if either side is still unsorted.",
         "Where does pivot 9 land in [2, 9, 5, 4, 6] after Lomuto partitioning (move 9 to the end first)? Use zero-based indices.",
         "Index 4. All four other keys are smaller, so one side is empty.",
+        "Use rank for distinct keys. Pivot 5 is third in sorted order, so its final index is 3 − 1 = 2. Ignore the order on each side.",
       ],
       [
         "Stability and sort choice",
@@ -106,6 +117,7 @@ export const algorithms: Topic[] = [
         "B has the smallest score. A preceded C in the tie, so the result is B, A, C.",
         "Students must appear by department, then by name within each department. Which stable sort runs last?",
         "Department. Sorting by name first preserves alphabetical order inside each department after the last stable pass.",
+        "Cross out any option that puts C before A, since both have score 2. The only smaller score belongs to B, giving B, A, C.",
       ],
     ],
   },
@@ -120,6 +132,7 @@ export const algorithms: Topic[] = [
         "Compare against 9, 2 and 4. Stop on the third test at zero-based index 2.",
         "How many tests find that 7 is absent from [5, 1, 4, 3]?",
         "4. Every item must be checked because the list is unsorted.",
+        "Count tests as the one-based position of the first hit. The first 4 is third, so later duplicates cost nothing.",
       ],
       [
         "Binary search trace",
@@ -128,6 +141,7 @@ export const algorithms: Topic[] = [
         "Bounds 0 to 5 give index 2, value 5. Bounds 3 to 5 give index 4, value 8. Two probes.",
         "Which values are probed for 4 in [1, 2, 4, 6, 9, 12, 15]?",
         "6, 2, 4. The inclusive ranges are 0–6, 0–2 and 2–2.",
+        "On an even-length slice, take the left middle for a rounded-down midpoint. Probe 5, then the middle of [7, 8, 9], which is 8.",
       ],
       [
         "First occurrence and insertion point",
@@ -136,6 +150,7 @@ export const algorithms: Topic[] = [
         "Index 2 matches but may be late. The first qualifying index is 1 because the previous value is 1.",
         "Where should 5 be inserted into [1, 3, 3, 6, 7] to keep it sorted?",
         "Zero-based index 3. The first value at least 5 is 6.",
+        "Count the values strictly below the target. Only 1 is below 3, so the zero-based lower bound is 1.",
       ],
       [
         "Count matching values",
@@ -144,6 +159,7 @@ export const algorithms: Topic[] = [
         "The first 2 is at index 1 and the first larger value is at 4. Count = 4 − 1 = 3.",
         "How often does 6 occur in [1, 4, 6, 6]?",
         "Twice. No value exceeds 6, so subtract index 2 from length 4.",
+        "For a visible block of matches, use last index − first index + 1. The 2s span indices 1 to 3, giving 3 − 1 + 1 = 3.",
       ],
       [
         "Binary search on a feasible answer",
@@ -152,6 +168,7 @@ export const algorithms: Topic[] = [
         "Rate 3 gives capacity 9, which fails. Rate 4 gives 12, so 4 is the first feasible rate.",
         "Four identical boxes each hold k items. What is the smallest integer k that fits 29 items in total?",
         "8. Capacity 4 × 7 = 28 fails and 4 × 8 = 32 passes.",
+        "For identical jobs with a fixed deadline, round jobs ÷ hours up. Ten divided by three gives a minimum capacity of 4 jobs per hour.",
       ],
     ],
   },
@@ -166,6 +183,7 @@ export const algorithms: Topic[] = [
         "It is a subsequence at positions 1, 3 and 5. The gaps rule out a substring.",
         "Is “cab” a subsequence of “abcabc”?",
         "Yes. Match positions 3, 4 and 5. They are consecutive, so it is also a substring.",
+        "Mark the matched positions. Increasing positions prove a subsequence. Here the only matches are 1, 3, 5, whose gaps rule out a substring.",
       ],
       [
         "Normalised palindrome",
@@ -174,6 +192,7 @@ export const algorithms: Topic[] = [
         "“neveroddoreven” has matching outer pairs n, e, v, e, r, o and d. Yes.",
         "Ignoring case and spaces, is “No lemon no melon” a palindrome?",
         "Yes. “nolemonnomelon” reads the same in both directions.",
+        "Split the cleaned word in half and reverse only the second half. Both sides give “neverod”, so the phrase passes.",
       ],
       [
         "Anagram frequencies",
@@ -182,6 +201,7 @@ export const algorithms: Topic[] = [
         "Both have e, i, l, n, s and t once each. All counts cancel.",
         "Are “aabbc” and “abbcc” anagrams?",
         "No. The first has an extra a and one fewer c.",
+        "For short words, cancel common chunks first. Remove “en” from both words, leaving “list” and “silt”, which use the same four letters.",
       ],
       [
         "Longest substring without repeats",
@@ -190,6 +210,7 @@ export const algorithms: Topic[] = [
         "“ab” reaches 2. The second b forces the left edge past the first b. “ba” reaches 2 again. The maximum is 2.",
         "What is the maximum length for “pwwkew”?",
         "3. After the repeated w, “wke” and “kew” are valid windows.",
+        "The number of distinct letters caps the answer. Only a and b occur, and “ab” already reaches that cap of 2.",
       ],
       [
         "Run-length encoding",
@@ -198,6 +219,7 @@ export const algorithms: Topic[] = [
         "The runs are aaa, bb, c and a. Output a3b2c1a1.",
         "Encode “zzxzz”.",
         "z2x1z2. The x separates the two z runs.",
+        "Put a divider wherever the character changes. The groups aaa | bb | c | a immediately give a3b2c1a1.",
       ],
     ],
   },
@@ -212,6 +234,7 @@ export const algorithms: Topic[] = [
         "Pop removes 8. The stack is now [2, 4] after the last push, so peek returns 4.",
         "From empty, push A, push B, push C, pop twice. What remains?",
         "A. The pops remove C then B.",
+        "Cancel a push followed immediately by a pop. Removing push 8 and pop leaves pushes of 2 and 4, so the top is 4.",
       ],
       [
         "Balanced brackets",
@@ -220,6 +243,7 @@ export const algorithms: Topic[] = [
         "No. The closing round bracket meets [ at the top, even though all symbol counts match.",
         "Is {[()]}[] balanced?",
         "Yes. The first three pairs close in reverse order and the final pair leaves the stack empty.",
+        "Repeatedly erase adjacent matching pairs. A nonempty balanced string must contain one, but ([)] has none.",
       ],
       [
         "Postfix evaluation",
@@ -228,6 +252,7 @@ export const algorithms: Topic[] = [
         "8 − 3 gives 5. Push 5, then 2. Multiplication gives 10.",
         "Evaluate postfix 12 3 / 5 +.",
         "9. Divide 12 by 3 to get 4, then add 5.",
+        "Circle the first operator and its two preceding numbers. Replace 8 3 − with 5, leaving 5 2 ×, which is 10.",
       ],
       [
         "Infix to postfix",
@@ -236,6 +261,7 @@ export const algorithms: Topic[] = [
         "Multiplication binds first, so emit B C × after A, then add. Result A B C × +.",
         "Convert (A + B) × C − D to postfix.",
         "A B + C × D −. The parentheses force addition before multiplication.",
+        "The last operation must be the final postfix symbol. Here addition comes last and B C × stays together, giving A B C × +.",
       ],
       [
         "Next greater element",
@@ -244,6 +270,7 @@ export const algorithms: Topic[] = [
         "5 resolves both 2 and 4. Neither 5 nor 3 has a later larger value. Result [5, 5, −1, −1].",
         "Find the next strictly greater values for [2, 2, 1, 3].",
         "[3, 3, 3, −1]. Equal 2s wait until 3 arrives.",
+        "Mark right-to-left records with −1 first. Both 3 and 5 qualify, and 5 is the first larger value for both earlier items.",
       ],
     ],
   },
@@ -258,6 +285,7 @@ export const algorithms: Topic[] = [
         "The first dequeue removes A. The queue is [B, C], so B is next.",
         "From empty, enqueue 3, 8 and 1, dequeue twice, then enqueue 6. What remains?",
         "[1, 6] from front to rear. The first two arrivals leave first.",
+        "After d successful removals from an initially empty FIFO queue, the next item is arrival d + 1 if present. One removal leaves arrival 2, B.",
       ],
       [
         "Circular queue wraparound",
@@ -266,6 +294,7 @@ export const algorithms: Topic[] = [
         "The items occupy 4 and 0. The next free slot is (4 + 2) mod 5 = 1.",
         "A capacity-8 queue has front index 6 and five items. Where is the next insertion?",
         "Index 3. Compute (6 + 5) mod 8.",
+        "With a nonfull queue, subtract the capacity once if front + count reaches it. Here 4 + 2 − 5 = 1.",
       ],
       [
         "Double-ended queue",
@@ -274,6 +303,7 @@ export const algorithms: Topic[] = [
         "[1, 3, 4] loses 4, leaving [1, 3].",
         "Start with [2, 5], front left. Add 8 at the rear, add 1 at the front, then remove the front twice. What remains?",
         "[5, 8]. The removals take 1 and 2.",
+        "An insertion at one end and removal at the other commute if the deque starts nonempty and has space. Strike out 4 and prepend 1 to get [1, 3].",
       ],
       [
         "Priority queue ordering",
@@ -282,6 +312,7 @@ export const algorithms: Topic[] = [
         "B leaves with key 1, followed by C with key 3.",
         "A max-priority queue receives X(3), Y(5), Z(5) and breaks ties by arrival. Who leaves first?",
         "Y. It ties Z for highest priority but arrived earlier.",
+        "Rank only the priorities needed. For the first two removals from this min-queue, circle the two smallest keys, 1 and 3, giving B then C.",
       ],
       [
         "Round-robin scheduling",
@@ -290,6 +321,7 @@ export const algorithms: Topic[] = [
         "A runs from 0 to 2, then B runs from 2 to 4 and finishes at 4 ms.",
         "A needs 3 ms and B needs 4 ms. Both start queued A, B at 0. With a 2 ms slice, when does A finish?",
         "5 ms. A runs for 2, B for 2 and A for its final 1.",
+        "If a job finishes in round one, add its burst to the slices actually used ahead of it. B waits min(5, 2) and runs 2, finishing at 4 ms.",
       ],
     ],
   },
@@ -304,6 +336,7 @@ export const algorithms: Topic[] = [
         "Set X.next to B, then A.next to X. This preserves the suffix B → C.",
         "Remove Q from P → Q → R with a pointer to P. Which link changes?",
         "Set P.next to Q.next, which is R. The list becomes P → R.",
+        "Replace a single arrow A → B with two arrows A → X → B. Assign the outgoing link of X first to avoid losing B.",
       ],
       [
         "Middle by fast and slow pointers",
@@ -312,6 +345,7 @@ export const algorithms: Topic[] = [
         "Fast visits A, C, E while slow visits A, B, C. The middle is C.",
         "Where does slow stop in 1 → 2 → 3 → 4 → 5 → 6?",
         "4. Fast reaches null after three double steps, so slow takes three steps from 1.",
+        "With n known, the second-middle rule gives one-based position floor(n/2) + 1. For five nodes this is position 3, C.",
       ],
       [
         "Kth node from the end",
@@ -320,6 +354,7 @@ export const algorithms: Topic[] = [
         "Start the lead at C and the follower at A. Two steps later the lead is null and the follower is C.",
         "Which node is third from the end of 7 → 8 → 9 → 1 → 2?",
         "9. The lead moves from 1 to null in two steps, moving the follower from 7 to 9.",
+        "Convert from the end to the front with one-based position n − k + 1. Here 4 − 2 + 1 = 3, or C.",
       ],
       [
         "Reverse in place",
@@ -328,6 +363,7 @@ export const algorithms: Topic[] = [
         "The first step sets A.next to null. B then points to A and C to B. A is the tail.",
         "After two iterations on P → Q → R → S, what are the reversed prefix and next unprocessed node?",
         "Q → P → null, with R unprocessed. Two links have changed direction.",
+        "Reversal swaps the head and tail. The old head A must become the only node pointing to null.",
       ],
       [
         "Cycle detection",
@@ -336,6 +372,7 @@ export const algorithms: Topic[] = [
         "Their pairs are (B,C), (C,B), (D,D). They meet at D.",
         "For 1 → 2 → 3 → 2, where do slow and fast first meet after moving?",
         "3. The successive pairs are (2,3) and (3,3).",
+        "With speeds 1 and 2, look for the first positive multiple of the cycle length at or beyond the entry distance. The loop has length 3 and starts one step in, so slow meets fast after three steps at D.",
       ],
     ],
   },
@@ -350,6 +387,7 @@ export const algorithms: Topic[] = [
         "s occurs three times. Both w and i occur once, but w appears first.",
         "Find the first non-repeating letter of “aabcbcde”.",
         "d. The earlier letters a, b and c all occur twice.",
+        "Cross out all copies of repeated letters, even if the count is odd. Removing every s from “swiss” leaves “wi”, so w wins.",
       ],
       [
         "Pair by complement",
@@ -358,6 +396,7 @@ export const algorithms: Topic[] = [
         "The first 3 has no earlier 3. The second finds the 3 at index 1, so the pair is (1, 3).",
         "Find the zero-based indices summing to 10 in [5, 7, 4, 3].",
         "(1, 3). The single 5 cannot pair with itself. The 3 finds the earlier 7.",
+        "For a target of 6, two copies of its half, 3, make a pair. None of the earlier complements 0, 3 or 5 was available when first needed, so indices 1 and 3 win.",
       ],
       [
         "Chaining and load factor",
@@ -366,6 +405,7 @@ export const algorithms: Topic[] = [
         "2, 7 and 12 each leave remainder 2. Key 8 goes to bucket 3.",
         "A chained table with 4 buckets stores 6 keys. What is its load factor?",
         "1.5. Six entries divided by four buckets gives the average chain length.",
+        "Keys spaced by the table size hash together under modulo. Starting at 2 and adding 5 gives 7 then 12, all in bucket 2.",
       ],
       [
         "Linear probing",
@@ -374,6 +414,7 @@ export const algorithms: Topic[] = [
         "4 takes slot 4. 9 wraps to slot 0. 14 tries 4 and 0, then takes slot 1.",
         "Insert 6, 13, 7 into an empty size-7 table using x mod 7 and linear probing. Where is 7?",
         "Slot 1. The first two keys occupy 6 and 0, so 7 probes past 0.",
+        "When only equal-home keys have been inserted, the kth one lands k − 1 slots ahead with wraparound. Key 14 is third, so (4 + 2) mod 5 = 1.",
       ],
       [
         "Longest consecutive sequence",
@@ -382,6 +423,7 @@ export const algorithms: Topic[] = [
         "The starts are 1 and 9. The sequence 1, 2, 3, 4 has length 4. Duplicates count once.",
         "Find the longest run length in [10, 7, 8, 12, 11, 8].",
         "3. The run 10, 11, 12 beats 7, 8.",
+        "For a gap-free block, length = maximum − minimum + 1. Verify 1 through 4 are present once duplicates are ignored. The isolated 9 cannot extend the block.",
       ],
     ],
   },
@@ -396,6 +438,7 @@ export const algorithms: Topic[] = [
         "Preorder is A B D C. Inorder visits D before B, giving D B A C.",
         "M has left child L and right child R. R has only a left child Q. Give postorder.",
         "L Q R M. Each parent follows both subtrees.",
+        "Use the size of the left subtree to place the root. With two nodes on the left, A comes third in inorder (D B A C) and first in preorder (A B D C).",
       ],
       [
         "Level-order traversal",
@@ -404,6 +447,7 @@ export const algorithms: Topic[] = [
         "Visit A, then B and C. Their queued children give D, E, F. Result A B C D E F.",
         "Root 5 has children 2, 8. Node 2 has child 1. Node 8 has children 6, 9. Give level order.",
         "5 2 8 1 6 9. Finish the second level before visiting the grandchildren.",
+        "Read the tree in horizontal rows. A | B C | D E F gives the entire order without maintaining a queue.",
       ],
       [
         "Binary search tree paths",
@@ -412,6 +456,7 @@ export const algorithms: Topic[] = [
         "6 is smaller than 8 but larger than 4, so it becomes the right child of 4.",
         "Insert 10, 7, 15, 12, 13 into an empty BST. Which keys are visited to find 13?",
         "10, 15, 12, 13. Move right, left and right.",
+        "Bracket the new key between its ancestors. Since 4 < 6 < 8 and 4 is the left child of 8, the open slot is immediately right of 4.",
       ],
       [
         "Height, levels and leaves",
@@ -420,6 +465,7 @@ export const algorithms: Topic[] = [
         "There are 2³ = 8 leaves. The four levels contain 1 + 2 + 4 + 8 = 15 nodes.",
         "A perfect binary tree has 31 nodes. What are its edge height and leaf count?",
         "Height 4 and 16 leaves. 31 + 1 = 2⁵, so there are five levels.",
+        "In a perfect tree the total is twice the leaf count minus one. Double three times from the root to get 8 leaves, then 2 × 8 − 1 = 15 nodes.",
       ],
       [
         "Binary heap indices",
@@ -428,6 +474,7 @@ export const algorithms: Topic[] = [
         "Yes. 2 ≤ 4 and 3, 4 ≤ 9 and 5, and 3 ≤ 6. Siblings may be out of order.",
         "Find the min-heap violation in [1, 5, 3, 4, 8, 7].",
         "Index 1 has value 5, larger than its left child 4 at index 3.",
+        "Check only the first floor(n/2) entries as parents. For six entries compare 2, 4 and 3 with their smallest children 3, 5 and 6. All pass.",
       ],
     ],
   },
@@ -445,6 +492,7 @@ export const complexity: Topic[] = [
         "The quadratic term eventually dominates both others. The tight bound is Θ(n²).",
         "Give a tight bound for 50n + 3n log₂ n + 100.",
         "Θ(n log n). The logarithmic multiplier grows beyond every fixed constant.",
+        "Divide by the suspected growth rate. Here dividing by n² gives 4 + 500/n + 3/n², which approaches a positive constant, confirming Θ(n²).",
       ],
       [
         "Sequential phases and independent inputs",
@@ -453,6 +501,7 @@ export const complexity: Topic[] = [
         "The visits total n + m. Neither size bounds the other, so use Θ(n + m).",
         "Sort n records in Θ(n log n), then scan all n once. What is the total time?",
         "Θ(n log n). The additional Θ(n) scan grows more slowly.",
+        "Test equal sizes to eliminate a product. If n = m = 100, two scans cost 200 visits, ruling out 10,000. Keep both terms in Θ(n + m).",
       ],
       [
         "Best, average and worst cases",
@@ -461,6 +510,7 @@ export const complexity: Topic[] = [
         "The costs are 1 through 9. Their average is (1 + 9) ÷ 2 = 5.",
         "In an unsorted array of n items with n ≥ 1, how many equality checks does a first-match search make in the best and worst cases?",
         "1 and n for n ≥ 1. A first-position match ends immediately, while an absent target requires every check.",
+        "Pair the fastest and slowest hits. Each mirrored pair adds to 10 and the middle hit costs 5, so the mean is 5.",
       ],
       [
         "Scaling an input",
@@ -469,6 +519,7 @@ export const complexity: Topic[] = [
         "The size triples, so time scales by 3² = 9. The prediction is 18 seconds.",
         "If time is proportional to n log₂ n, by what factor does it grow from 8 to 16?",
         "8/3. Divide 16 × 4 by 8 × 3.",
+        "For a power law n^k, multiply the original time by the size ratio raised to k. Here 2 × (300/100)² = 18 seconds.",
       ],
     ],
   },
@@ -483,6 +534,7 @@ export const complexity: Topic[] = [
         "There are 8n pairs. Eight is fixed, so the time is Θ(n).",
         "Every one of n students is compared with all m jobs. How many comparisons?",
         "nm. Each student triggers another m comparisons, giving Θ(nm) time.",
+        "Imagine unrolling the fixed inner loop into eight statements. Only the outer n still controls repetition, so the cost is Θ(n).",
       ],
       [
         "Triangular loops",
@@ -491,6 +543,7 @@ export const complexity: Topic[] = [
         "There are 4 + 3 + 2 + 1 = 10 pairs. For general n this grows quadratically.",
         "For i from 1 to 8 inclusive, an inner loop runs i times. How many total iterations?",
         "36. Sum 1 through 8 as 8 × 9 ÷ 2.",
+        "Recognise all unordered pairs of distinct indices. Choose two from five in 5 × 4 ÷ 2 = 10 ways.",
       ],
       [
         "Doubling and halving",
@@ -499,6 +552,7 @@ export const complexity: Topic[] = [
         "The body sees 1, 2, 4 and 8. Four iterations reach 16.",
         "Starting at i = 81, divide i by 3 while i ≥ 1. How many body executions?",
         "5. The values are 81, 27, 9, 3 and 1 before the next division takes i below 1.",
+        "For i starting at 1 and doubling while i < n, use ceiling(log₂ n) for n ≥ 1. Since 16 = 2⁴, the count is 4. A ≤ test would add one here.",
       ],
       [
         "Shrinking inner work",
@@ -507,6 +561,7 @@ export const complexity: Topic[] = [
         "31 operations. For powers of two starting at n the sum is 2n − 1, giving Θ(n).",
         "An outer variable doubles through 1, 2, 4, …, n for power-of-two n. Each round does that many operations. Give the tight bound.",
         "Θ(n). Reversing the order gives the same sum n + n/2 + … + 1.",
+        "Add one extra operation to complete a power of two. The two ones make 2, which pairs with 2, then 4, 8 and 16. Undo the extra one for 32 − 1 = 31.",
       ],
       [
         "Harmonic work",
@@ -515,6 +570,7 @@ export const complexity: Topic[] = [
         "The counts are 6, 3, 2, 1, 1 and 1. Total = 14.",
         "Count visits for n = 8 if each i from 1 to 8 visits every positive multiple of i up to 8.",
         "20. Add 8 + 4 + 2 + 2 + 1 + 1 + 1 + 1.",
+        "Every i above half of n contributes exactly one visit. For n = 6, group i = 4, 5, 6 into +3, then add 6 + 3 + 2 to reach 14.",
       ],
     ],
   },
@@ -529,6 +585,7 @@ export const complexity: Topic[] = [
         "Unroll n steps. The total is 1 + 3n, giving Θ(n).",
         "Solve T(n) = T(n − 1) + n with T(0) = 1.",
         "1 + n(n + 1)/2, or Θ(n²). Each level contributes the next smaller integer.",
+        "A fixed decrement and fixed cost give an arithmetic progression. Start at 1 and add 3 per step for n steps, giving 3n + 1.",
       ],
       [
         "One half-sized call",
@@ -537,6 +594,7 @@ export const complexity: Topic[] = [
         "After k splits the size is about n/2^k. It reaches one near log₂ n levels, giving Θ(log n).",
         "What is T(n) = T(n/2) + n for powers of two with T(1) = 1?",
         "Θ(n). The costs n, n/2, n/4 and so on sum to less than 2n.",
+        "Doubling the input adds only one more halving before the old problem size returns. Constant work per doubling signals Θ(log n).",
       ],
       [
         "Divide and conquer",
@@ -545,6 +603,7 @@ export const complexity: Topic[] = [
         "Each internal level costs Θ(n) across calls. There are log₂ n such levels for powers of two. Total Θ(n log n).",
         "What is T(n) = 2T(n/2) + 1 with T(1) = 1 for powers of two?",
         "Θ(n). There are n leaves and n − 1 internal calls, each costing one.",
+        "In merge sort, each element participates in one merge per level. With eight elements, each participates three times, so generalise to n × log₂ n work.",
       ],
       [
         "Branching and memoisation",
@@ -553,6 +612,7 @@ export const complexity: Topic[] = [
         "Level i has 2^i calls. Summing levels 0 through n gives 2^(n+1) − 1 calls, or Θ(2^n) time.",
         "Memoised Fibonacci computes F(n) from F(n − 1) and F(n − 2). With constant-time table access, what is the time?",
         "Θ(n). Only n + 1 possible indices from 0 to n need to be solved, each with constant work.",
+        "Check the leaves first. Two calls at each of n levels give 2ⁿ leaves. A full binary tree has twice that many nodes minus one, so time is Θ(2ⁿ).",
       ],
     ],
   },
@@ -567,6 +627,7 @@ export const complexity: Topic[] = [
         "Θ(1). Only three extra values are live, although the input itself occupies Θ(n).",
         "An algorithm copies n records into a temporary array before sorting. What extra space does the copy require?",
         "Θ(n). The copy grows by one slot for each input record.",
+        "Double the input and count new variables. The same two indices and temporary item still suffice, so extra storage stays Θ(1).",
       ],
       [
         "Peak live memory",
@@ -575,6 +636,7 @@ export const complexity: Topic[] = [
         "60 MB. The two buffers are never live together.",
         "A function keeps an n-item array while allocating a second array of 2n items. What is the peak extra item count?",
         "3n. Both buffers coexist, giving Θ(n) space.",
+        "Draw the allocation lifetimes as bars. Disjoint bars mean take the maximum, max(40, 60) = 60 MB. Add sizes only during overlap.",
       ],
       [
         "Recursive call stack",
@@ -583,6 +645,7 @@ export const complexity: Topic[] = [
         "n + 1 frames from f(n) through f(0). Constant-sized frames give Θ(n) stack space.",
         "A depth-first traversal visits a perfect binary tree of n nodes recursively. With fixed-size frames, how much stack space is needed?",
         "Θ(log n). Only one root-to-leaf path needs to be active at once.",
+        "Count both ends of the active argument range. From n down to 0 there are n − 0 + 1 = n + 1 frames, including the base case.",
       ],
       [
         "Trading memory for speed",
@@ -591,6 +654,7 @@ export const complexity: Topic[] = [
         "One entry per distinct ID gives Θ(d) extra space, reaching Θ(n) if all IDs differ.",
         "What extra storage buys constant-time range sums on an unchanged n-item array using a prefix table?",
         "Θ(n). Store n + 1 cumulative sums, then subtract two table entries per query.",
+        "Test the all-equal case. Even a million copies of one ID need one counter. The map grows with distinct IDs, giving Θ(d) entries.",
       ],
     ],
   },
@@ -605,6 +669,7 @@ export const complexity: Topic[] = [
         "The second, third and fifth appends copy 1, 2 and 4 items. Total = 7 copies.",
         "Starting empty with capacity 1, double capacity whenever an append would overflow. How many old items are copied during 16 appends?",
         "15. Copies total 1 + 2 + 4 + 8. Together with 16 writes this gives constant amortized cost per append.",
+        "With doubling from capacity 1, total copies equal final capacity minus one. Eight appends end at capacity 8, hence 7 copies.",
       ],
       [
         "Stack operations across a scan",
@@ -613,6 +678,7 @@ export const complexity: Topic[] = [
         "There are at most 2n stack changes and n outer steps. With constant-time operations the scan takes Θ(n).",
         "A scan pushes 20 indices once each and finishes with 6 in an initially empty stack. How many pops occurred?",
         "14. Every pop reduces the 20 accumulated entries by one.",
+        "Pair each pop with the unique push that paid for it. A single step can pop many indices, but n pushes fund at most n pops, so the scan is Θ(n).",
       ],
       [
         "Queue using two stacks",
@@ -621,6 +687,7 @@ export const complexity: Topic[] = [
         "Five initial pushes, five transfer pops, five transfer pushes and five final pops give 20 operations.",
         "Transfer to the output stack only on dequeue when it is empty. After enqueueing n items into an empty two-stack queue, what is the time of the first dequeue and the amortized cost per operation?",
         "The first dequeue takes Θ(n) for transfer. Each item incurs at most four stack operations overall, giving Θ(1) amortized cost.",
+        "Count each item’s trip. It enters and leaves each stack once, costing four operations. Five completed trips cost 4 × 5 = 20.",
       ],
       [
         "Hash table expected and worst cases",
@@ -629,6 +696,7 @@ export const complexity: Topic[] = [
         "All n keys may be compared. The worst-case lookup takes Θ(n).",
         "With uniform hashing and bounded load, what is the expected cost of n lookups on fixed-size keys?",
         "Θ(n) total. Expected chain length stays bounded, so each lookup takes expected constant time.",
+        "Picture the one occupied bucket as a linked list. A miss in that bucket has no early exit, forcing all n comparisons in the worst case.",
       ],
     ],
   },

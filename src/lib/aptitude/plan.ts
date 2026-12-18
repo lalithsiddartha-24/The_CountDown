@@ -15,6 +15,7 @@ export type Exercise = {
   title: string;
   question: string;
   answer: string;
+  shortcut: string;
   lesson?: { method: string; example: string; solution: string };
 };
 
@@ -24,8 +25,8 @@ function section(name: string, topics: Topic[]) {
     topics: topics.map(({ id, name, patterns }) => ({
       id,
       name,
-      items: patterns.map(([title, method, example, solution, question, answer], i): Exercise => ({
-        key: `${id}:${i}`, topic: name, title, lesson: { method, example, solution }, question, answer,
+      items: patterns.map(([title, method, example, solution, question, answer, shortcut], i): Exercise => ({
+        key: `${id}:${i}`, topic: name, title, lesson: { method, example, solution }, question, answer, shortcut,
       })),
     })),
   };
@@ -91,7 +92,7 @@ function schedule() {
         if (!reviewKeys.has(item.key) || !item.lesson) continue;
         review.push({
           key: "review:" + item.key, title: item.topic, topic: item.topic,
-          question: item.lesson.example, answer: item.lesson.solution,
+          question: item.lesson.example, answer: item.lesson.solution, shortcut: item.shortcut,
         });
       }
       if (days.length % 8 === 7) {
@@ -108,7 +109,7 @@ function schedule() {
     kind: "mock",
     section: "All seven sections",
     title: "Placement mock",
-    items: mock.map(([topic, question, answer], i) => ({ key: `mock:${i}`, title: topic, topic, question, answer })),
+    items: mock.map(([topic, question, answer, shortcut], i) => ({ key: `mock:${i}`, title: topic, topic, question, answer, shortcut })),
   });
   return days;
 }

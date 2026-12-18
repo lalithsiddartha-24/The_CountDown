@@ -6,6 +6,7 @@ export type Pattern = [
   solution: string,
   question: string,
   answer: string,
+  shortcut: string,
 ];
 
 export type Topic = {

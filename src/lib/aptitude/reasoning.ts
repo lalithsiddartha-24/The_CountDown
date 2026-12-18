@@ -12,6 +12,7 @@ export const reasoning: Topic[] = [
         "The gaps are 4, 6, 8, 10. Add 12 to 33 to get 45.",
         "Complete 81, 78, 72, 63, 51, ?",
         "36. The drops grow by 3 each time, so subtract 15.",
+        "For equally growing gaps, double the last gap and subtract the previous one. Here 2 × 10 − 8 gives 12, so 33 becomes 45.",
       ],
       [
         "Multiplication with an adjustment",
@@ -20,6 +21,7 @@ export const reasoning: Topic[] = [
         "Triple each term and add 1. The next value is 3 × 67 + 1 = 202.",
         "Complete 3, 7, 16, 35, 74, ?",
         "153. Double and add 1, 2, 3, 4, then 5.",
+        "Work backwards from the choices. Subtract 1, then divide by 3. Only 202 returns 67.",
       ],
       [
         "Interleaved sequences",
@@ -28,6 +30,7 @@ export const reasoning: Topic[] = [
         "Odd positions double from 5. Even positions fall by 5 from 40. The next pair is 40, 25.",
         "Fill the gap in 3, 200, 7, 100, 11, 50, 15, ?, 19.",
         "25. The even positions halve while the odd positions increase by 4.",
+        "Pair neighbours in two columns. The last pair (20, 30) becomes (20 × 2, 30 − 5) = (40, 25).",
       ],
       [
         "Squares, cubes and primes",
@@ -36,6 +39,7 @@ export const reasoning: Topic[] = [
         "Subtract 1 to get 1³, 2³, 3³, 4³. The next term is 5³ + 1 = 126.",
         "Find the next term in 10, 12, 15, 20, 27, 38.",
         "51. Successive gaps are the primes 2, 3, 5, 7, 11, then 13.",
+        "Spot 28 and 65 just above 27 and 64. Jump straight to the next cube plus one, 125 + 1 = 126.",
       ],
       [
         "Two-term recurrence",
@@ -44,6 +48,7 @@ export const reasoning: Topic[] = [
         "Each term equals the sum of the previous two. Add 16 + 26 = 42.",
         "Complete 1, 2, 4, 7, 12, ?",
         "20. Each new term adds 1 to the previous pair's sum, so 7 + 12 + 1 = 20.",
+        "Test the recurrence backwards. Since 26 − 16 = 10 and 16 − 10 = 6, look for the choice that gives 16 when you subtract 26. That is 42.",
       ],
       [
         "Wrong term",
@@ -52,6 +57,7 @@ export const reasoning: Topic[] = [
         "These should be consecutive squares from 2² to 7². Replace 26 with 25.",
         "Correct the single error in 3, 7, 15, 30, 63, 127.",
         "Replace 30 with 31. Doubling and adding 1 gives both 15 → 31 and 31 → 63.",
+        "Use the nearest two square roots. The only square between 4² and 6² is 5², so 26 must become 25.",
       ],
     ],
   },
@@ -66,6 +72,7 @@ export const reasoning: Topic[] = [
         "Each step advances 3 letters. Moving 3 past C lands on F.",
         "Complete D, A, X, U, ?",
         "R. Move back 3 each time, wrapping from A to Z.",
+        "Treat Z as the starting line on a wrap. Three steps after Z give C, so six steps after Z give F.",
       ],
       [
         "Growing skips",
@@ -74,6 +81,7 @@ export const reasoning: Topic[] = [
         "Jumps are +2, +3, +4, +5. Move 6 from O to U.",
         "Continue Z, Y, W, T, P, ?",
         "K. The backward jumps increase from 1 to 5.",
+        "The positions 1, 3, 6, 10, 15 are triangular numbers. Position 6 × 7 ÷ 2 = 21 gives U.",
       ],
       [
         "Moving columns",
@@ -82,6 +90,7 @@ export const reasoning: Topic[] = [
         "First letters jump forward 2 and second letters back 2, giving GT.",
         "Continue BAT, DCQ, FEN, ?",
         "HGK. The three columns move by +2, +2 and −3.",
+        "Each pair here sums to 27. E jumps to G (7), so its partner must be letter 20, T.",
       ],
       [
         "Alternating ends",
@@ -90,6 +99,7 @@ export const reasoning: Topic[] = [
         "One stream moves forward from A, the other backward from Z. The missing letters are X and D.",
         "Fill the blanks in D, W, F, U, H, ?, ?, Q.",
         "S and J. The two streams move +2 and −2, with each pair summing to 27.",
+        "Group the pairs AZ, BY, C_. The third from the end pairs with C, giving X. The next pair begins with D.",
       ],
       [
         "Repeated blocks with blanks",
@@ -98,6 +108,7 @@ export const reasoning: Topic[] = [
         "The visible letters force ABC in all three blocks. Fill B, C, A.",
         "A four-letter block repeats in M_NP MN_P _NN_. Fill the gaps.",
         "N, N, M, P. The repeated block is MNNP.",
+        "Compare each blank with the character three places away. A_C borrows B from AB_, and the remaining gaps borrow C and A.",
       ],
     ],
   },
@@ -112,6 +123,7 @@ export const reasoning: Topic[] = [
         "The shifts are +1, −1, +1, −1. T → U, E → D, A → B and M → L give UDBL.",
         "A code alternates shifts of +1 and −1. Decode GHTG.",
         "FISH. Undo the shifts with −1, +1, −1, +1.",
+        "Check the endpoints first. TEAM must start with U and end with L. If several choices survive, E − 1 and A + 1 give DB.",
       ],
       [
         "Reverse and substitute",
@@ -120,6 +132,7 @@ export const reasoning: Topic[] = [
         "SUN reverses to NUS. Shift each letter to get OVT.",
         "A coder reverses a word then advances letters by one. Decode QNBM.",
         "LAMP. Shift back to PMAL and reverse.",
+        "Read SUN from right to left, saying each letter’s successor as you go. N, U, S give O, V, T in one pass.",
       ],
       [
         "Opposite letters",
@@ -128,6 +141,7 @@ export const reasoning: Topic[] = [
         "D, O and G become W, L and T. The code is WLT.",
         "Decode XLWV with the reflected alphabet.",
         "CODE. X pairs with C, L with O, W with D and V with E.",
+        "Use the middle pair M ↔ N as an anchor. O is one step past N, so its partner is one before M, or L. Check D ↔ W and G ↔ T.",
       ],
       [
         "Word-to-number codes",
@@ -136,6 +150,7 @@ export const reasoning: Topic[] = [
         "CAT sums to 3 + 1 + 20. For FOX add 6 + 15 + 24 = 45.",
         "A code doubles the sum of letter positions. Find the code for JOB.",
         "54. The letters total 10 + 15 + 2 = 27, then double.",
+        "Group letters that make a round total. F + X = 6 + 24 = 30. Add O (15) to reach 45.",
       ],
       [
         "Common words in coded sentences",
@@ -144,6 +159,7 @@ export const reasoning: Topic[] = [
         "Pen is shared, so it means la. The remaining code ka means red.",
         "‘Tea is hot’ gives ‘ra ni po’, ‘hot sun’ gives ‘po ku’ and ‘is blue’ gives ‘ma ra’. Find tea.",
         "ni. The overlaps identify hot as po and is as ra, leaving ni.",
+        "Cross out the shared word and shared code in both lines. Red is left next to ka without needing to decode blue.",
       ],
       [
         "Coded operators",
@@ -152,6 +168,7 @@ export const reasoning: Topic[] = [
         "Substitute 5 + 3 × 4. Multiply first to get 17.",
         "If × means − and + means ÷, find 20 × 12 + 3.",
         "16. Substitute 20 − 12 ÷ 3, then divide first.",
+        "Circle the symbol standing for multiplication. Evaluate 3 @ 4 first to get 12, then add 5 for 17.",
       ],
     ],
   },
@@ -166,6 +183,7 @@ export const reasoning: Topic[] = [
         "Move from Dev to his father and then to that father's sister. Ria is Dev's paternal aunt.",
         "Vik and Anu share the same mother, Mira. How is Anu's son related to Vik?",
         "Nephew. Anu is Vik's sibling, and a sibling's son is a nephew.",
+        "Collapse two links into one. A father’s sister is a paternal aunt, so the answer for Ria is immediate.",
       ],
       [
         "Only child and photograph clues",
@@ -174,6 +192,7 @@ export const reasoning: Topic[] = [
         "He is his mother's only son, so he is the girl's father. She is his daughter.",
         "A woman says, ‘That boy is the son of my father's only daughter.’ Who is the boy to her?",
         "Her son. The woman herself is the only daughter.",
+        "Replace ‘my mother’s only son’ with ‘me’ for this male speaker. Read it as ‘I am this girl’s father’, so she is his daughter.",
       ],
       [
         "Marriage and in-laws",
@@ -182,6 +201,7 @@ export const reasoning: Topic[] = [
         "Raj is the brother of Sam's wife, so he is Sam's brother-in-law.",
         "Uma is Kiran's wife and Kiran is Mira's son. How is Uma related to Mira?",
         "Daughter-in-law. Uma is married to Mira's son.",
+        "Read the chain as ‘wife’s brother’. The sibling link gives brother and the marriage link adds ‘in-law’.",
       ],
       [
         "Symbolic family trees",
@@ -190,6 +210,7 @@ export const reasoning: Topic[] = [
         "Q is R's mother. P is Q's brother, making him R's maternal uncle.",
         "A # B means A is B's daughter. A @ B means A is B's father. What is Z to X in X # Y # Z @ W?",
         "Grandfather. X is Y's daughter, Y is Z's daughter and the final clue establishes that Z is male.",
+        "In P × Q + R, use + to identify the maternal side and × to identify the brother. Together they give maternal uncle.",
       ],
       [
         "Missing information",
@@ -198,6 +219,7 @@ export const reasoning: Topic[] = [
         "No. A could be B's sister, making A an aunt.",
         "T is P's child. P is Q's daughter. Can you say that T is Q's granddaughter?",
         "No. T is a grandchild, but T's gender is unknown.",
+        "Try swapping A from male to female. Neither clue changes, yet uncle becomes aunt. That single counterexample rules out certainty.",
       ],
     ],
   },
@@ -212,6 +234,7 @@ export const reasoning: Topic[] = [
         "West → north → west → south. You face south.",
         "Face south, turn left, turn around, then turn right. Final direction?",
         "North. South → east → west → north.",
+        "Cancel one right and one left turn. A single left from west leaves you facing south.",
       ],
       [
         "Net displacement",
@@ -220,6 +243,7 @@ export const reasoning: Topic[] = [
         "Net travel is 6 m east and 8 m north. The direct distance is √100 = 10 m to the northeast.",
         "Walk 12 m west, 2 m north and 7 m south. Find the shortest return distance and direction.",
         "13 m northeast. You finish 12 m west and 5 m south, so reverse both components.",
+        "Recognise the 3–4–5 triangle scaled by 2. After 9 − 3 = 6 m east, the 6 m and 8 m legs give 10 m northeast.",
       ],
       [
         "Relative positions",
@@ -228,6 +252,7 @@ export const reasoning: Topic[] = [
         "Place B at (0, 0). From C at (0, −3) to A at (4, 0) is 4 east and 3 north, or 5 km northeast.",
         "R is 6 m north of S. T is 8 m east of S. Where is R from T?",
         "10 m northwest. Move 8 west and 6 north.",
+        "Reverse only the first leg of the return route. C to B runs 3 km north, then B to A runs 4 km east. That is a 3–4–5 triangle.",
       ],
       [
         "Shadows and bearings",
@@ -236,6 +261,7 @@ export const reasoning: Topic[] = [
         "The shadow points west. West is on the left when facing north.",
         "The sun is due west. Your shadow falls directly behind you. Which way are you facing?",
         "West. The shadow points east behind you.",
+        "Put the sun on the side opposite the shadow. East must be on your right, which means you face north.",
       ],
       [
         "Turns through arbitrary angles",
@@ -244,6 +270,7 @@ export const reasoning: Topic[] = [
         "45° + 135° − 90° = 90°, which is east.",
         "From southwest turn 225° clockwise. Where do you face?",
         "East. 225° + 225° = 450°, equivalent to 90°.",
+        "Cancel opposite turns before moving. Clockwise 135° less 90° leaves one clockwise step of 45° from northeast to east.",
       ],
     ],
   },
@@ -258,6 +285,7 @@ export const reasoning: Topic[] = [
         "B must be 3 seats away. Seat −1 is impossible, so B occupies seat 5.",
         "Eight people face north. C sits sixth from the left. Three people sit between C and D. Find D's seat.",
         "Second from the left. Only 6 − 4 = 2 lies inside the row.",
+        "Count available seats before drawing the row. Only one seat lies left of A, so the three-seat jump must go right to seat 5.",
       ],
       [
         "Mixed facing directions",
@@ -266,6 +294,7 @@ export const reasoning: Topic[] = [
         "A's left is the viewer's right, so B is in seat 4.",
         "Seats 1–7 run west to east. P faces south in seat 5. Q is second to P's right and faces north. R sits immediately to Q's left. Find R.",
         "Seat 2. Q is two seats west at 3, then R is one seat further west.",
+        "For seats numbered west to east, south-facing left adds 1. Start at 3 and move to 4.",
       ],
       [
         "Circles facing inward or outward",
@@ -274,6 +303,7 @@ export const reasoning: Topic[] = [
         "B is at 3 clockwise from 1. Move 3 more places to 6, occupied by C.",
         "Eight seats run clockwise from 1. A faces outward at 2. B is third to A's left. Which seat faces B across the circle?",
         "Seat 3. B moves anticlockwise from 2 to 1, 8, 7. Four more places reach 3.",
+        "Combine the clockwise offset and half-turn. From seat 1, move 2 + 3 = 5 places to seat 6, where C sits.",
       ],
       [
         "Two facing rows",
@@ -282,6 +312,7 @@ export const reasoning: Topic[] = [
         "D occupies column 2. E is east in column 3, opposite C.",
         "P, Q, R, S sit west to east facing north. X faces R. Y is on X's immediate right. Who faces Y?",
         "Q. X faces south in column 3, so Y moves west to column 2.",
+        "Project the step from D to E onto the opposite row. One place east of B is C, so E must face C.",
       ],
       [
         "Adjacency blocks and exclusions",
@@ -290,6 +321,7 @@ export const reasoning: Topic[] = [
         "With D fourth, AB can start at 1 or 2. The latter puts C at the left end, so the order is A B C D.",
         "Five people face north. E sits first from the left. B sits immediately left of C. A sits last. D cannot sit next to A. Find the order.",
         "E D B C A. D cannot be fourth, so BC must occupy seats 3 and 4.",
+        "Fill the left end first. C cannot sit there, B needs A before it and D sits last. That forces A, then B, then C and D.",
       ],
     ],
   },
@@ -304,6 +336,7 @@ export const reasoning: Topic[] = [
         "B must be at least 3 and at most 3 to fit A. Therefore A is at 5.",
         "Six boxes are stacked. X is third from the top. Two boxes separate X and Y. Where is Y?",
         "At the bottom. Three places below position 3 gives 6 and the upper option lies outside the stack.",
+        "Work from the top. A can be at most 5, so B can be at most 3. Since B exceeds 2, the only pair is B = 3 and A = 5.",
       ],
       [
         "Scheduling and precedence",
@@ -312,6 +345,7 @@ export const reasoning: Topic[] = [
         "The only chain is A → BC → D, giving A B C D.",
         "P, Q, R, S each have one interview, one person per day from Monday to Thursday. R goes Tuesday. P is immediately before Q. When does S go?",
         "Monday. Only Wednesday and Thursday can hold the PQ block.",
+        "Count the slots the block needs on each side. BC needs one earlier and one later interview, so it can only occupy slots 2 and 3.",
       ],
       [
         "Matching attributes",
@@ -320,6 +354,7 @@ export const reasoning: Topic[] = [
         "A must take juice, leaving tea for C.",
         "Reva, Nila and Jay each use a different language from C, Java and Python. Jay uses C. Nila avoids Java. Who uses Java?",
         "Reva. Nila must take Python after C is assigned.",
+        "Find the one person who can take tea. B has milk and A avoids tea, so C must take it.",
       ],
       [
         "Truth and lies",
@@ -328,6 +363,7 @@ export const reasoning: Topic[] = [
         "‘In A’ and ‘outside A’ already supply one true statement. ‘Outside B’ must be false, so it is in B.",
         "Exactly two of ‘key in X’, ‘key in Y’, ‘key outside Z’ are true. One box X, Y or Z holds it. Can you identify a unique box?",
         "No. Both X and Y give two true statements, while Z gives none.",
+        "Cross out a claim and its exact opposite, deducting one truth. That leaves ‘outside B’ false, so the prize is in B.",
       ],
       [
         "Team selection rules",
@@ -336,6 +372,7 @@ export const reasoning: Topic[] = [
         "AC violates A's condition and BC is forbidden. Only AB works.",
         "Choose three from P, Q, R, S. S is compulsory. Q cannot join S. P requires R. Who joins S?",
         "P and R. Q is excluded, so both remaining candidates are needed and P's requirement is satisfied.",
+        "Test C first. C bars B, which also rules out A because A requires B. C has no possible partner, leaving AB.",
       ],
     ],
   },
@@ -350,6 +387,7 @@ export const reasoning: Topic[] = [
         "No. Roses lie entirely inside flowers, which have no overlap with stones.",
         "All pilots are trained. All trained people are certified. Must all pilots be certified?",
         "Yes. Pilots form a subset of trained people and hence of certified people.",
+        "Try putting a rose inside stones. It would also be a flower, immediately violating the exclusion. No diagram is needed.",
       ],
       [
         "Some and a shared witness",
@@ -358,6 +396,7 @@ export const reasoning: Topic[] = [
         "Yes. A poet who teaches also reads, proving the required overlap.",
         "Some artists are singers. No singer is a judge. Must some artists be outside the judges' group?",
         "Yes. Any artist who sings is excluded from the judges.",
+        "Replace ‘teacher’ in ‘some poets are teachers’ with its broader category ‘reader’. The same poets establish the conclusion.",
       ],
       [
         "Two different witnesses",
@@ -366,6 +405,7 @@ export const reasoning: Topic[] = [
         "No. One pet could be a cat and a different pet a dog, with no overlap.",
         "Some coders write and some writers run. Must some runners be coders?",
         "No. The writing coder and the running writer could be different people.",
+        "Name the two witnesses. One cat called Pip and one dog called Max can both be pets. The clues never require them to be the same animal.",
       ],
       [
         "Only and only a few",
@@ -374,6 +414,7 @@ export const reasoning: Topic[] = [
         "Yes. Every authorised voter belongs to the member set. Membership alone does not guarantee a vote.",
         "‘Only a few players are captains’ means some but not all. Must some players be non-captains?",
         "Yes. ‘Not all’ guarantees at least one player outside the captain group.",
+        "Put the word after ‘only’ at the arrowhead. Authorised voter → member, so Tara’s permitted vote confirms membership.",
       ],
       [
         "Possibility versus necessity",
@@ -382,6 +423,7 @@ export const reasoning: Topic[] = [
         "Impossible. Any A would be B, so overlap with C violates the exclusion.",
         "All designers are staff and all analysts are staff. Could some designers be analysts? Must they overlap?",
         "Possible but not required. Both groups fit inside staff whether they overlap or stay separate.",
+        "Test one imaginary C inside A. It would be inside B and excluded from B simultaneously, so even a single overlap is impossible.",
       ],
     ],
   },
@@ -396,6 +438,7 @@ export const reasoning: Topic[] = [
         "No. Shortlisting would guarantee mail, contradicting the observation.",
         "All accepted candidates receive IDs. Mia received an ID. Must she have been accepted?",
         "No. The rule allows other people to receive IDs too.",
+        "Reverse and negate both sides. Shortlisted → mail becomes no mail → no shortlisting. Ravi fits the second rule.",
       ],
       [
         "Implicit assumptions",
@@ -404,6 +447,7 @@ export const reasoning: Topic[] = [
         "Yes. If any student cannot access email, the plan cannot achieve its stated aim.",
         "‘Offer a free bus to reduce car trips.’ Does the plan require every driver to switch?",
         "No. A reduction can occur even if just a few drivers switch.",
+        "Try one student without email access. That one case defeats ‘every student’, proving why access for all is required.",
       ],
       [
         "Strong and weak arguments",
@@ -412,6 +456,7 @@ export const reasoning: Topic[] = [
         "The trial directly measures queue time. The other store's preference provides no evidence of time saved.",
         "Should classes start later to improve attendance? Which is stronger evidence, improved attendance in a controlled trial or a teacher's preference?",
         "The controlled trial. It directly tests the proposed change against the stated goal.",
+        "Underline the goal ‘queue time’. Only the trial gives a change in that exact measure, a 50% reduction.",
       ],
       [
         "Cause, effect and alternatives",
@@ -420,6 +465,7 @@ export const reasoning: Topic[] = [
         "No. Rain could explain both outcomes independently.",
         "Scores rose after a training course, but the test also became easier. Does the rise prove the course worked?",
         "No. Test difficulty is an alternative explanation. Compare groups taking equivalent tests.",
+        "Draw two arrows from rain, one to umbrella purchases and one to delays. Both observations fit without any arrow between purchases and delays.",
       ],
       [
         "Course of action",
@@ -428,6 +474,7 @@ export const reasoning: Topic[] = [
         "Block access and request repair. This limits immediate harm and fixes the cause.",
         "A portal fails during a deadline. Choose between investigating and extending the deadline, or permanently banning online forms.",
         "Investigate and extend. That restores access and protects applicants without an excessive response.",
+        "Ask which action still helps while water is flowing. Closing the corridor protects people immediately and arranging repair addresses the leak.",
       ],
     ],
   },
@@ -442,6 +489,7 @@ export const reasoning: Topic[] = [
         "I alone. Only 6 is positive. II allows 5, 6 and many other values.",
         "What is a rectangle's area? I gives perimeter 20. II gives length 7 and width 3. Which suffices?",
         "II alone gives 21. I allows both 7 × 3 and 6 × 4.",
+        "Circle ‘positive’ before testing I. It removes −6 at once. For II, two valid values such as 5 and 6 are enough to reject it.",
       ],
       [
         "Both statements together",
@@ -450,6 +498,7 @@ export const reasoning: Topic[] = [
         "Neither alone fixes x. Adding them gives 2x = 12, so both together suffice.",
         "Find a two-digit number. I says its digits sum to 9. II says its tens digit exceeds its units digit by 3.",
         "Both together. Each statement allows several numbers. Solving t + u = 9 and t − u = 3 gives 63.",
+        "For a known sum and difference, the first value is half their sum. You need both clues for (10 + 2) ÷ 2 = 6.",
       ],
       [
         "Either statement alone",
@@ -458,6 +507,7 @@ export const reasoning: Topic[] = [
         "Either alone. Each guarantees an even n without specifying its value.",
         "Is x negative? I says x > 8. II says x is a real square. Which suffices?",
         "Either alone. Each forces the answer no, including the possibility of zero under II.",
+        "Check the factor 2 in each statement separately. A multiple of 4 contains it, as does twice any integer. Either statement settles parity.",
       ],
       [
         "Insufficient even together",
@@ -466,6 +516,7 @@ export const reasoning: Topic[] = [
         "Both −3 and 3 satisfy both statements, producing different answers. Even together they fail.",
         "Find y. I gives x + y = 6. II gives 3x + 3y = 18. Are both enough?",
         "No. II repeats I. The pairs (1, 5) and (2, 4) give different values of y.",
+        "Before solving the inequality, check whether both signs of the root fit. Even +3 is below 5, so −3 also survives.",
       ],
       [
         "Direct target expressions",
@@ -474,6 +525,7 @@ export const reasoning: Topic[] = [
         "The product (x − y)(x + y) requires both given factors and equals 28. Neither alone suffices.",
         "Find a² + b² for real a, b. I gives a + b = 8. II gives ab = 12. Which suffice?",
         "Both together. Each alone permits several sums of squares. Together use (a + b)² − 2ab = 64 − 24 = 40.",
+        "Match the factors directly to the clues. I gives the difference and II gives the sum, so multiply 4 × 7 = 28 without solving for x or y.",
       ],
     ],
   },
@@ -488,6 +540,7 @@ export const reasoning: Topic[] = [
         "The hour hand is at 100° and the minute hand at 120°. The difference is 20°.",
         "What is the smaller angle at 10:05?",
         "87.5°. The raw difference is |300 − 27.5| = 272.5°. Subtract it from 360°.",
+        "At 3:20 the minute hand sits on 4 and the hour hand has travelled one third of the gap from 3 to 4. Two thirds of 30° is 20°.",
       ],
       [
         "Coinciding hands",
@@ -496,6 +549,7 @@ export const reasoning: Topic[] = [
         "The gap is 60°. Closing it takes 60 ÷ 5.5 = 120/11 minutes.",
         "How many minutes after 7:00 do the hands first coincide?",
         "420/11 minutes. The minute hand must gain 210°.",
+        "For a meeting after hour h from 1 through 10, use 60h/11 minutes. At 2 that gives 120/11, just under 11 minutes.",
       ],
       [
         "Right angles and opposition",
@@ -504,6 +558,7 @@ export const reasoning: Topic[] = [
         "The initial signed angle is −120°. It first reaches −90° after 30 ÷ 5.5 = 60/11 minutes.",
         "When do the hands first point opposite ways after 1:00?",
         "420/11 minutes past 1. The signed angle must grow from −30° to 180°, a gain of 210°.",
+        "At 4:00 the hands are 30° beyond a right angle. Closing one 30° hour mark takes 60/11 minutes, so that is the first right angle.",
       ],
       [
         "Fast and slow clocks",
@@ -512,6 +567,7 @@ export const reasoning: Topic[] = [
         "Six real hours add 30 extra minutes, so the clock shows 6:30 pm.",
         "A clock loses 6 minutes per real hour. It shows 4 h 30 min elapsed. How much real time passed?",
         "5 hours. The clock advances 54 minutes per real hour and 270 ÷ 54 = 5.",
+        "At 5 minutes gained per hour, every 12 real hours add one hour. Six hours add half an hour, giving 6:30 pm.",
       ],
       [
         "Mirror times",
@@ -520,6 +576,7 @@ export const reasoning: Topic[] = [
         "11:60 − 4:35 = 7:25.",
         "A standard analogue clock reads 9:50. What will its mirror show?",
         "2:10. Subtract 9:50 from 11:60.",
+        "For nonzero minutes, pair the minutes to 60 and the hour numbers to 11, treating 12 as 0. The complement of 4:35 is 7:25.",
       ],
     ],
   },
@@ -534,6 +591,7 @@ export const reasoning: Topic[] = [
         "1900 fails the 400 rule. Both 2000 and 2024 pass, so there are two.",
         "How many leap years fall from 2096 to 2108 inclusive?",
         "Three. Count 2096, 2104 and 2108. Exclude 2100 because it is a century year that fails the 400 rule.",
+        "For years ending in 00, divide the first two digits by 4. Of 19 and 20, only 20 passes. For 2024, the final 24 passes the ordinary test.",
       ],
       [
         "Odd days and weekday shifts",
@@ -542,6 +600,7 @@ export const reasoning: Topic[] = [
         "100 = 14 × 7 + 2. Moving two weekdays from Wednesday gives Friday.",
         "If today is Tuesday, what day was it 45 days ago?",
         "Saturday. Subtract the remainder 3 after dividing 45 by 7.",
+        "Subtract a nearby whole number of weeks. From 100 remove 98 days, leaving two moves from Wednesday to Friday.",
       ],
       [
         "Crossing February",
@@ -550,6 +609,7 @@ export const reasoning: Topic[] = [
         "The interval contains 29 February 2024 and spans 366 days. Monday shifts by two to Wednesday.",
         "1 March 2024 was Friday. What day was 1 March 2025?",
         "Saturday. Leap day was already past, so the interval spans 365 days.",
+        "An interval from January to the next January includes February of the starting year. Leap year 2024 means a two-day jump from Monday to Wednesday.",
       ],
       [
         "Counting weekday occurrences",
@@ -558,6 +618,7 @@ export const reasoning: Topic[] = [
         "Four weeks leave three days. Saturday, Sunday and Monday each occur five times.",
         "A 30-day month contains five Fridays and five Saturdays. What is its first weekday?",
         "Friday. Exactly two consecutive weekdays receive a fifth occurrence, starting with the first day.",
+        "Subtract 28 from the month length. The first 31 − 28 = 3 weekdays starting with Saturday get a fifth turn.",
       ],
       [
         "Repeated calendars",
@@ -566,6 +627,7 @@ export const reasoning: Topic[] = [
         "Yes. Both are common years. Six years including leap year 2020 shift the start by 7 weekdays.",
         "Can 2018 and 2024 use the same full calendar if both start on Monday?",
         "No. 2024 has an extra day in February, so weekdays diverge from March.",
+        "Count the year gap plus leap days crossed. Here 6 + 1 = 7, so January starts on the same weekday. Both years are common, giving a full match.",
       ],
     ],
   },
@@ -580,6 +642,7 @@ export const reasoning: Topic[] = [
         "A clockwise quarter-turn each step returns the triangle to ▲.",
         "Complete ↑○, →●, ↓○, ←●, ?",
         "↑○. The arrow turns clockwise by 90° while the circle switches fill each step.",
+        "Each quarter-turn has period four. Frame 5 repeats frame 1, so choose ▲.",
       ],
       [
         "Mirror and water images",
@@ -588,6 +651,7 @@ export const reasoning: Topic[] = [
         "Reverse the order and flip horizontal directions. The image is ○ ▲ ←.",
         "Reflect ↗ ● ↓ across a horizontal waterline. Read from left to right.",
         "↘ ● ↑. Each vertical component reverses in place.",
+        "Check the two ends before the middle. The circle must lead and the right-pointing arrow must finish pointing left, giving ○ ▲ ←.",
       ],
       [
         "Figure matrices and overlays",
@@ -596,6 +660,7 @@ export const reasoning: Topic[] = [
         "The left and right cells are filled by the first strip and the middle by the second. Result ■■■.",
         "For ■■□ and □■■, fill a position only when exactly one strip fills it. Find the result.",
         "■□■. The shared middle cell cancels and the two outer cells remain.",
+        "For a union, a blank survives only where both inputs are blank. No blanks line up here, so every cell fills.",
       ],
       [
         "Paper folding and punches",
@@ -604,6 +669,7 @@ export const reasoning: Topic[] = [
         "One hole doubles to two on the first unfold and to four on the next.",
         "Fold once vertically and once horizontally. A punch lies on the horizontal crease but away from the vertical one. Count distinct holes.",
         "Two. The first unfold leaves one point on the crease, and the second reflects it to another point.",
+        "For a punch through all layers away from creases, double the hole count for each half-fold. Two folds give 2² = 4 holes.",
       ],
       [
         "Counting embedded figures",
@@ -612,6 +678,7 @@ export const reasoning: Topic[] = [
         "Count 9 unit squares, 4 of side 2 and 1 of side 3. Total 14.",
         "How many axis-aligned rectangles, including squares, are in a 2 × 3 grid of cells?",
         "18. Choose two of 3 horizontal lines in 3 ways and two of 4 vertical lines in 6 ways.",
+        "For an n × n grid, the square count is n(n + 1)(2n + 1)/6. For n = 3 that gives 3 × 4 × 7 ÷ 6 = 14.",
       ],
       [
         "Cube nets and opposite faces",
@@ -620,6 +687,7 @@ export const reasoning: Topic[] = [
         "B faces D across the folded strip. E and F close opposite ends, so E faces F.",
         "A die shows face 1 adjacent to faces 2, 3, 5 and 6 in different views. What is opposite 1?",
         "4. A cube face has exactly four neighbours, leaving the only unseen face opposite it.",
+        "B touches A, C, E and F directly in the net. Its only remaining face is D. The two flaps on opposite edges of B fold into opposite caps, E and F.",
       ],
     ],
   },
@@ -634,6 +702,7 @@ export const reasoning: Topic[] = [
         "A thermometer measures temperature. A barometer measures atmospheric pressure.",
         "Chapter is to book as scene is to which of these, actor, play or stage?",
         "Play. A chapter is a component of a book and a scene is a component of a play.",
+        "Complete the same verb twice. ‘A thermometer measures temperature’ makes the second blank a measured quantity, atmospheric pressure.",
       ],
       [
         "Number analogies",
@@ -642,6 +711,7 @@ export const reasoning: Topic[] = [
         "Multiply n by n + 1. For 8 that gives 8 × 9 = 72.",
         "Pairs 4 → 17 and 7 → 50 follow the same square-plus-constant rule. Find the image of 9.",
         "82. Both outputs are one more than the square of their input.",
+        "For any option, divide by the input and look for its successor. Only 72 ÷ 8 gives 9.",
       ],
       [
         "Letter and shape analogies",
@@ -650,6 +720,7 @@ export const reasoning: Topic[] = [
         "Reverse FE to EF and shift to FG.",
         "A half-turn of the entire strip maps ↑ ○ → to ← ○ ↓. Apply it to ← ▲ ○.",
         "○ ▼ →. The order reverses and each directional symbol turns through 180°.",
+        "Take the last letter first. E must become F and the original F must become G. Choose FG.",
       ],
       [
         "Odd one out",
@@ -658,6 +729,7 @@ export const reasoning: Topic[] = [
         "27 is divisible by 3. The other three numbers are prime.",
         "Which pair breaks the alphabet-gap rule among AD, EH, IN, MP?",
         "IN. Its position gap is 5 while each other pair has a gap of 3.",
+        "Check digit sums first. Only 27 has a sum divisible by 3, and 27 is larger than 3, so it is composite.",
       ],
     ],
   },
@@ -672,6 +744,7 @@ export const reasoning: Topic[] = [
         "The total is 12 + 19 − 1 = 30.",
         "In a queue of 45 people, Jai is 16th from the front. What is his position from the back?",
         "30th. Compute 45 − 16 + 1.",
+        "Count the people above Asha and add her bottom rank. That gives (12 − 1) + 19 = 30 with no double count.",
       ],
       [
         "People between two positions",
@@ -680,6 +753,7 @@ export const reasoning: Topic[] = [
         "B is 22nd from the left. The gap has 22 − 6 − 1 = 15 people.",
         "A is 14th from the left and B is 12th from the right in a row of 20. Find the number between.",
         "Four. B is ninth from the left, so 14 − 9 − 1 = 4.",
+        "When A lies left of B, subtract both end counts from the row size. The middle contains 30 − 6 − 9 = 15 people.",
       ],
       [
         "Swapped ranks",
@@ -688,6 +762,7 @@ export const reasoning: Topic[] = [
         "B's old seat is 14th from the left and eighth from the right. The total is 14 + 8 − 1 = 21.",
         "P is ninth from the front and Q is 15th from the back. After swapping, Q is 20th from the back. Find the total.",
         "28. P's old position is ninth from the front and 20th from the back.",
+        "Pair the two ranks of the seat that changed hands. A’s new 14th from the left matches B’s old eighth from the right, giving 14 + 8 − 1 = 21.",
       ],
       [
         "Comparison chains",
@@ -696,6 +771,7 @@ export const reasoning: Topic[] = [
         "D > A > B > C, so A is second.",
         "P outranks Q. R outranks Q. Q outranks S. Who must be lowest, and can the highest be determined?",
         "S is lowest. Either P or R could be highest because there is no comparison between them.",
+        "Count how many people must beat each candidate. Only D is taller than A, while both B and C are shorter. That puts A second.",
       ],
     ],
   },

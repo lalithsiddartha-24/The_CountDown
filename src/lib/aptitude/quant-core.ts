@@ -12,6 +12,7 @@ export const quantCore: Topic[] = [
         "5 − 2 + x − 4 = x − 1. The only possible multiple of 11 is 0, so x = 1.",
         "Which digit x, if any, makes 71x2 divisible by both 9 and 4?",
         "No digit works. The sum 10 + x must be 18, forcing x = 8, but 82 fails the test for 4.",
+        "For 11, balance alternate digit sums or make them differ by 11. Here 5 + x must match 2 + 4 = 6, so x = 1.",
       ],
       [
         "Prime or composite",
@@ -20,6 +21,7 @@ export const quantCore: Topic[] = [
         "√143 is just under 12. Testing 2, 3, 5, 7 and 11 gives 143 = 11 × 13, so it is composite.",
         "Is 97 prime?",
         "Yes. None of 2, 3, 5 or 7 divides 97, and √97 is below 10.",
+        "Near a square, try a difference of squares. Here 143 = 12² − 1 = 11 × 13, so you can stop immediately.",
       ],
       [
         "Counting factors",
@@ -28,6 +30,7 @@ export const quantCore: Topic[] = [
         "360 = 2³ × 3² × 5. There are 4 × 3 × 2 = 24 divisors.",
         "How many odd positive divisors does 720 have?",
         "6. In 720 = 2⁴ × 3² × 5, skip the factor 2 entirely. That leaves 3 × 2 choices.",
+        "Split into coprime blocks with familiar divisor counts. For 360 = 8 × 9 × 5, multiply 4 × 3 × 2 = 24.",
       ],
       [
         "Perfect squares and cubes",
@@ -36,22 +39,25 @@ export const quantCore: Topic[] = [
         "72 = 2³ × 3². One more 2 gives 2⁴ × 3² = 144, so multiply by 2.",
         "What least positive integer must multiply 108 to give a cube?",
         "2. Since 108 = 2² × 3³, doubling gives 216 = 6³.",
+        "Pull out a visible square. Here 72 = 36 × 2, so only the unpaired 2 needs a partner. Multiply by 2.",
       ],
       [
         "Remainders of expressions",
         "Replace every term by its remainder before adding or multiplying. A remainder one below the divisor behaves like −1. For successive divisions, reconstruct from the last quotient. For example, divide by 3 then 5 with remainders 2 then 4. The original is 3(5q + 4) + 2, leaving 14 modulo 15.",
         "Find the remainder of 39⁵ + 7 when divided by 8.",
-        "39 leaves 7, equivalent to −1. So the expression leaves (−1)⁵ + 7 = 6.",
+        "39 leaves 7. Since 7² = 49 leaves 1, two such pairs in 7⁵ leave one factor of 7. Adding 7 gives 14, which leaves 6.",
         "Find the remainder of 52 × 73 + 18 when divided by 7.",
         "6. The remainders give 3 × 3 + 4 = 13, which leaves 6.",
+        "A base one below a multiple of 8 leaves −1 to any odd power and 1 to any even power. Here −1 + 7 = 6.",
       ],
       [
         "Last digit of a power",
         "List the repeating last digits. Divide the exponent by the cycle length and use the last entry if the remainder is zero.",
         "What is the units digit of 7⁸²?",
-        "The cycle is 7, 9, 3, 1. Since 82 leaves 2 on division by 4, take the second digit, 9.",
+        "Multiply by 7 each time and keep the units digit. This gives 7, 9, 3, 1 and then 7 again. Since 82 leaves 2 on division by 4, take the second digit, 9.",
         "What is the last digit of 13⁶⁰?",
         "1. Powers of 3 end in 3, 9, 7, 1. The exponent 60 ends a full cycle.",
+        "For powers of 7, every block of four ends in 1. Drop the first 80 powers and use 7² = 49, ending in 9.",
       ],
       [
         "Trailing zeros in a factorial",
@@ -60,6 +66,7 @@ export const quantCore: Topic[] = [
         "20 multiples of 5 contribute once and 4 multiples of 25 contribute again, giving 24.",
         "How many zeros end 150!?",
         "37. Add 30 + 6 + 1 for multiples of 5, 25 and 125.",
+        "Keep dividing by 5 and discard fractions. For 100! the chain is 100 → 20 → 4 → 0. Add 20 + 4 = 24.",
       ],
       [
         "Multiples in a range",
@@ -68,6 +75,7 @@ export const quantCore: Topic[] = [
         "Count 15 multiples of 4 and 10 of 6. The 5 multiples of 12 appear twice, so 15 + 10 − 5 = 20.",
         "How many integers from 20 through 80 are multiples of 3 or 5?",
         "29. There are 26 − 6 = 20 multiples of 3 and 16 − 3 = 13 of 5. Subtract 5 − 1 = 4 multiples of 15.",
+        "Count one repeating block of length LCM. In each 12 numbers, 4, 6, 8 and 12 qualify. Five blocks give 5 × 4 = 20.",
       ],
       [
         "Consecutive terms and their sum",
@@ -76,6 +84,7 @@ export const quantCore: Topic[] = [
         "There are (50 − 12) ÷ 2 + 1 = 20 terms. Their midpoint is 31, so the sum is 620.",
         "Five consecutive odd integers sum to 145. Find the smallest.",
         "25. The middle term is 145 ÷ 5 = 29. Two steps of 2 back gives 25.",
+        "Pair the ends of an evenly spaced list. Each pair sums to 12 + 50 = 62. Ten pairs give 620.",
       ],
       [
         "Reversing digits",
@@ -84,6 +93,7 @@ export const quantCore: Topic[] = [
         "a + b = 11 and a − b = 3. Thus a = 7, b = 4 and the number is 74.",
         "A two-digit number has digit sum 10. Its reverse is 36 greater. Find the original.",
         "37. The units digit exceeds the tens digit by 36 ÷ 9 = 4, so the digits are 3 and 7.",
+        "For a two-digit number above its reverse, tens digit = (digit sum + gap/9)/2. Here (11 + 3)/2 = 7, so the units digit is 4.",
       ],
       [
         "Recurring decimals",
@@ -92,6 +102,7 @@ export const quantCore: Topic[] = [
         "For x = 0.272727…, 100x − x = 27. Hence x = 27/99 = 3/11.",
         "Convert 0.16666… with repeating 6 to a fraction.",
         "1/6. Subtract 10x from 100x to get 90x = 15.",
+        "If the repeat starts immediately, put one 9 under each repeating digit. For 27 repeating, 27/99 = 3/11.",
       ],
       [
         "Place value in other bases",
@@ -100,6 +111,7 @@ export const quantCore: Topic[] = [
         "The 1s contribute 16 + 4 + 2 = 22.",
         "Write decimal 35 in base 4.",
         "203 in base 4. Division by 4 gives remainders 3, 0, 2 in that order, and 2 × 16 + 3 = 35.",
+        "Read binary left to right. Double the running total and add each new bit. For 10110 the totals are 1 → 2 → 5 → 11 → 22.",
       ],
     ],
   },
@@ -114,14 +126,16 @@ export const quantCore: Topic[] = [
         "36 = 2² × 3² and 48 = 2⁴ × 3. The HCF is 2² × 3 = 12. The LCM is 2⁴ × 3² = 144.",
         "Find the HCF and LCM of 30, 45 and 60.",
         "15 and 180. All share 3 × 5. Covering all powers needs 2² × 3² × 5.",
+        "If the difference divides both numbers, it is their HCF. Here 48 − 36 = 12. Divide before multiplying for LCM = (36/12) × 48 = 144.",
       ],
       [
         "Euclid’s algorithm",
         "For large numbers divide the larger by the smaller, then repeat with the divisor and remainder. Stop at remainder 0 and take the last nonzero divisor.",
         "Find the HCF of 252 and 198.",
-        "The successive remainders are 54, 36, 18 and 0. Thus the HCF is 18.",
+        "252 = 198 + 54, then 198 = 3 × 54 + 36. Next 54 = 36 + 18, and 36 divides exactly by 18, so the HCF is 18.",
         "What is the HCF of 391 and 299?",
         "23. The remainders are 92, 23 and 0.",
+        "Strip a common factor before dividing. Both numbers are multiples of 18, leaving 14 and 11. These are coprime, so the HCF is 18.",
       ],
       [
         "Largest identical groups",
@@ -130,14 +144,16 @@ export const quantCore: Topic[] = [
         "The HCF is 42 cm. The ribbons yield 2 + 3 = 5 pieces.",
         "Pack 96 pens and 72 pencils into the greatest number of identical kits. What is in each?",
         "4 pens and 3 pencils. HCF(96, 72) = 24 kits, then divide both totals by 24.",
+        "For two lengths, reduce their ratio. The smallest whole-number parts count the longest pieces. Here 84:126 = 2:3, so there are 5.",
       ],
       [
         "Events returning together",
         "Convert periods to the same units. From a shared start the LCM gives the time to the next simultaneous event.",
         "Bells ring every 12, 15 and 20 minutes, together at 9 am. When do all next ring?",
-        "LCM(12, 15, 20) = 60 minutes, so at 10 am.",
+        "The periods need prime powers 2², 3 and 5. Multiplying them gives an LCM of 60 minutes, so the bells next coincide at 10 am.",
         "Two runners take 48 and 60 seconds per lap. If they start together, when do both next reach the start together?",
         "After 240 seconds or 4 minutes. That is 5 laps and 4 laps respectively.",
+        "Test the largest period’s multiples in order. Of 20, 40, 60, the first divisible by both 12 and 15 is 60. Add one hour to get 10 am.",
       ],
       [
         "Unknown number from HCF and LCM",
@@ -146,6 +162,7 @@ export const quantCore: Topic[] = [
         "The product is 6 × 180 = 1080. Divide by 30 to get 36.",
         "One number is 56, the HCF is 8 and the LCM is 168. Find its partner.",
         "24. Compute 8 × 168 ÷ 56 = 24.",
+        "Cancel before multiplying. The known number is 30/6 = 5 times the HCF, so the other number is one-fifth of the LCM, 180/5 = 36.",
       ],
       [
         "Largest divisor leaving given remainders",
@@ -154,6 +171,7 @@ export const quantCore: Topic[] = [
         "The divisor divides 60 and 84, so take their HCF, 12. Both remainders are smaller than 12.",
         "What greatest divisor leaves the same remainder on dividing 38, 62 and 98?",
         "12. HCF(62 − 38, 98 − 62) = HCF(24, 36) = 12. All three leave 2.",
+        "After subtracting remainders, the divisor must divide the gap. Try factors of 84 − 60 = 24 from largest down. 24 fails, 12 divides both.",
       ],
       [
         "Least number with common remainder or deficit",
@@ -162,6 +180,7 @@ export const quantCore: Topic[] = [
         "LCM = 24. The numbers are 24k + 3. Since 99 falls short, take 120 + 3 = 123.",
         "What least positive integer leaves 3, 5 and 7 on division by 5, 7 and 9 respectively?",
         "313. Adding 2 makes it a multiple of all three, so take 315 − 2.",
+        "Step back by the common remainder first. The next multiple of 24 above 100 − 3 = 97 is 120. Put back 3 to get 123.",
       ],
       [
         "HCF and LCM of fractions",
@@ -170,6 +189,7 @@ export const quantCore: Topic[] = [
         "The numerators have HCF 3 and denominators have LCM 14. The answer is 3/14.",
         "Find the least common multiple of 2/3 and 4/9.",
         "4/3. Divide LCM(2, 4) by HCF(3, 9). This equals twice 2/3 and three times 4/9.",
+        "Use a shared denominator. Rewrite as 12/14 and 9/14. Keep 14 below and put HCF(12, 9) = 3 above to get 3/14.",
       ],
     ],
   },
@@ -184,6 +204,7 @@ export const quantCore: Topic[] = [
         "Divide the part by the fraction. 36 ÷ 0.15 = 240 candidates.",
         "What percentage of 320 is 56?",
         "17.5%. Divide 56 by 320 and multiply by 100.",
+        "Turn common percentages into fractions. Since 15% = 3/20, three parts are 36. The full 20 parts are 12 × 20 = 240.",
       ],
       [
         "Reverse a percentage change",
@@ -192,6 +213,7 @@ export const quantCore: Topic[] = [
         "80% remains. The old fee was ₹960 ÷ 0.8 = ₹1,200.",
         "A salary rises by 12.5% to ₹27,000. What was it before?",
         "₹24,000. A 12.5% raise multiplies by 9/8, so multiply ₹27,000 by 8/9.",
+        "A 20% cut removes 1 of 5 parts. To restore it, add a quarter of the remaining 4 parts. ₹960 + ₹240 = ₹1,200.",
       ],
       [
         "Successive changes",
@@ -200,6 +222,7 @@ export const quantCore: Topic[] = [
         "1.2 × 0.8 = 0.96. The final price is 96% of the original, a 4% decrease.",
         "A town grows by 10% in year one and 5% in year two. What is the total growth?",
         "15.5%. The multiplier is 1.10 × 1.05 = 1.155.",
+        "An equal rise and fall of x% always gives a loss of x²/100 percent. Here 20²/100 = 4% down.",
       ],
       [
         "Reversing a comparison",
@@ -208,6 +231,7 @@ export const quantCore: Topic[] = [
         "Let B = 100 and A = 125. B is lower by 25/125 × 100 = 20%.",
         "X costs 20% less than Y. How much more does Y cost than X in percent?",
         "25%. Take Y = 100 and X = 80. Divide the gap of 20 by 80.",
+        "For A above B by x%, B falls short of A by 100x/(100 + x) percent. Here 2,500/125 = 20%.",
       ],
       [
         "Constant expenditure",
@@ -216,6 +240,7 @@ export const quantCore: Topic[] = [
         "The new quantity is 1 ÷ 1.25 = 0.8 of the old, a cut of 20%.",
         "Fuel becomes 20% cheaper. How much more can the same money buy?",
         "25% more. The new quantity factor is 1 ÷ 0.8 = 1.25.",
+        "Turn a 25% price rise into a price ratio of 5:4. Flip it for the quantity ratio 4:5. Give up 1 part in 5, or 20%.",
       ],
       [
         "Pass mark and shortfall",
@@ -224,6 +249,7 @@ export const quantCore: Topic[] = [
         "15% of the maximum is 10 + 20 = 30, so the maximum is 200. Pass mark = 60 + 10 = 70.",
         "At 36% a student is 8 marks short. At 44% another is 12 above passing. Find the maximum and pass mark.",
         "250 and 98. The 8-point gap is 20 marks. Then 36% of 250 plus 8 is 98.",
+        "Find marks per percentage point. The 30-mark gap spans 15 points, giving 2 marks per point. Passing takes 30 × 2 + 10 = 70 marks.",
       ],
       [
         "Valid votes and winning margin",
@@ -232,6 +258,7 @@ export const quantCore: Topic[] = [
         "There are 4,500 valid votes. A wins by (60% − 40%) × 4,500 = 900 votes.",
         "In a two-way election, 55% of valid votes wins by 320. If 20% of ballots were invalid, how many were cast?",
         "4,000. The 10-point margin implies 3,200 valid ballots, which are 80% of 4,000.",
+        "With two candidates, double the winner’s percentage above 50% to get the margin. Twice 10 points gives 20% of 4,500 = 900 votes.",
       ],
       [
         "Income, spending and savings",
@@ -240,6 +267,7 @@ export const quantCore: Topic[] = [
         "Start at 100 − 80 = 20. Now 110 − 84 = 26. The gain is 6/20 = 30%.",
         "A saves 25% of income. Income rises 20% and spending rises 12%. What is the percent rise in savings?",
         "44%. Savings move from 25 to 120 − 84 = 36, so the increase is 11/25.",
+        "Use income-to-savings and spending-to-savings ratios as weights. They are 5 and 4 here, so savings growth is 5 × 10% − 4 × 5% = 30%.",
       ],
     ],
   },
@@ -254,6 +282,7 @@ export const quantCore: Topic[] = [
         "The total cost is ₹900, so charge ₹900 × 1.2 = ₹1,080.",
         "A watch sells for ₹765 at a 15% loss. What did it cost?",
         "₹900. Only 85% of cost was recovered, so divide ₹765 by 0.85.",
+        "At 20% gain, add one-fifth of the full cost. ₹900 + ₹900/5 = ₹1,080.",
       ],
       [
         "Profit margin versus markup",
@@ -262,6 +291,7 @@ export const quantCore: Topic[] = [
         "A ₹100 sale gives ₹20 profit and ₹80 cost. Profit on cost = 20/80 = 25%.",
         "A seller marks cost up by 25% and sells at that price. What is the profit margin?",
         "20%. For every ₹100 of cost the profit is ₹25 on a sale of ₹125.",
+        "A margin of 1/n of selling price means profit is 1/(n − 1) of cost. Here 20% = 1/5, giving 1/4 = 25% on cost.",
       ],
       [
         "Marked price and discount",
@@ -270,6 +300,7 @@ export const quantCore: Topic[] = [
         "Sale factor = 1.5 × 0.8 = 1.2. Profit is 20% of cost.",
         "What markup allows a 10% discount while retaining a 17% profit?",
         "30%. The marked price must be 1.17 ÷ 0.9 = 1.3 times cost.",
+        "For markup m% and discount d%, net gain in percent is m − d − md/100. Here 50 − 20 − 10 = 20%.",
       ],
       [
         "Stacked discounts",
@@ -278,6 +309,7 @@ export const quantCore: Topic[] = [
         "Pay 0.8 × 0.9 = 0.72 of the price, a 28% discount.",
         "A ₹2,000 item gets 15% off, then a coupon for 20% off the reduced price. Find the bill.",
         "₹1,360. The first reduction gives ₹1,700, then multiply by 0.8.",
+        "Two discounts a% and b% combine to a + b − ab/100 percent. Here 20 + 10 − 2 = 28%.",
       ],
       [
         "Equal selling prices",
@@ -286,6 +318,7 @@ export const quantCore: Topic[] = [
         "Costs are ₹100 and ₹150. Receipts of ₹240 on ₹250 cost give a 4% loss.",
         "Two items sell for ₹300 each at 25% gain and 25% loss. Find the overall percentage result.",
         "6.25% loss. Costs are ₹240 and ₹400. Losing ₹40 on ₹640 gives 6.25%.",
+        "For equal selling prices with equal gain and loss rates of x%, net loss is x²/100 percent. Here 20²/100 gives a 4% loss.",
       ],
       [
         "False weights",
@@ -294,6 +327,7 @@ export const quantCore: Topic[] = [
         "Using ₹1 per gram, profit is ₹200 on ₹800 cost, giving 25%.",
         "A trader charges 10% above cost per kg and supplies 880 g as 1 kg. Find the gain percentage.",
         "25%. For ₹100 cost per kg, receipts are ₹110 on an actual cost of ₹88. Profit is ₹22.",
+        "When charging the exact cost of a full measure, divide the shortfall by the actual delivery. Here (1,000 − 800)/800 = 1/4 = 25%.",
       ],
       [
         "Cost of x equals sale of y",
@@ -302,14 +336,16 @@ export const quantCore: Topic[] = [
         "The unit sale factor is 15/12 = 1.25, so gain is 25%.",
         "The selling price of 20 books equals the cost of 17. Find the loss percentage.",
         "15%. Each book recovers 17/20 = 85% of cost.",
+        "If x items cost what y sell for, gain as a fraction of cost is (x − y)/y. Here (15 − 12)/12 = 1/4, a 25% gain.",
       ],
       [
         "Two selling prices for one item",
         "For a fixed cost, the difference in sale prices equals cost times the gap between signed gain rates. Treat a loss as a negative rate.",
         "Selling at 15% gain brings ₹90 more than selling at a 10% loss. Find the cost.",
-        "The gap is 25% of cost. Cost = ₹90 ÷ 0.25 = ₹360.",
+        "If cost is x, the selling prices are 1.15x and 0.90x. Their difference is 0.25x = ₹90, so cost is ₹360.",
         "A seller earns 8% profit. An extra ₹60 on the sale would give 20% profit. Find the original sale price.",
         "₹540. The 12-point difference gives a cost of ₹500, then multiply by 1.08.",
+        "Moving from a loss to a profit, add the two rates. Here 10% + 15% = 25%, so ₹90 is one quarter of cost. Multiply by 4 for ₹360.",
       ],
     ],
   },
@@ -324,6 +360,7 @@ export const quantCore: Topic[] = [
         "Interest = ₹8,000 × 0.09 × 15/12 = ₹900. The amount due is ₹8,900.",
         "At what annual simple rate does ₹6,000 earn ₹720 in 18 months?",
         "8%. Divide ₹720 by ₹6,000 × 1.5 to get 0.08.",
+        "For simple interest over 15 months, add one quarter to the yearly interest. Here ₹720 + ₹180 = ₹900, so ₹8,900 is due.",
       ],
       [
         "Amounts at two dates",
@@ -332,6 +369,7 @@ export const quantCore: Topic[] = [
         "Annual interest is (₹7,000 − ₹6,200) ÷ 2 = ₹400. Principal = ₹6,200 − 3 × ₹400 = ₹5,000.",
         "A simple-interest deposit is worth ₹4,800 after 2 years and ₹6,000 after 5 years. Find the annual rate.",
         "10%. It earns ₹400 per year, so principal is ₹4,800 − ₹800 = ₹4,000. Divide ₹400 by ₹4,000.",
+        "With constant annual interest, cancel it using the opposite year counts. Principal = (5 × ₹6,200 − 3 × ₹7,000)/(5 − 3) = ₹5,000.",
       ],
       [
         "Multiples of principal",
@@ -340,6 +378,7 @@ export const quantCore: Topic[] = [
         "Doubling earns one principal in 6 years. Four times the original requires three principals of interest, so it takes 18 years.",
         "A deposit doubles every 6 years at a fixed compound rate. When will it be eight times the original?",
         "18 years. Three doublings give 2 × 2 × 2 = 8.",
+        "At simple interest, if doubling takes t years, reaching k times principal takes (k − 1)t. Here (4 − 1) × 6 = 18 years.",
       ],
       [
         "Annual compound growth",
@@ -348,6 +387,7 @@ export const quantCore: Topic[] = [
         "Amount = ₹10,000 × 1.1³ = ₹13,310. Interest = ₹3,310.",
         "A deposit grows to ₹7,260 in 2 years at 10% compounded annually. Find the original amount.",
         "₹6,000. Divide ₹7,260 by 1.1² = 1.21.",
+        "At 10% compounded annually, use 11³ = 1,331. Every ₹1,000 reaches ₹1,331 in three years, so ten lots earn 10 × ₹331 = ₹3,310.",
       ],
       [
         "Half-yearly or quarterly compounding",
@@ -356,14 +396,16 @@ export const quantCore: Topic[] = [
         "Use 6% twice. ₹10,000 × 1.06² = ₹11,236.",
         "Find the interest on ₹20,000 for 6 months at 8% per year compounded quarterly.",
         "₹808. Two quarters at 2% give ₹20,000 × (1.02² − 1).",
+        "For two equal periods at x% each, total growth is 2x + x²/100 percent. At 6% twice, 12 + 0.36 = 12.36%, giving ₹11,236.",
       ],
       [
         "Difference between CI and SI",
         "For exactly two years at the same annual rate r written as a fraction, the extra interest from annual compounding is principal × r². It comes from interest on year one's interest.",
         "Over 2 years at 10%, annual compound interest exceeds simple interest by ₹80. Find the principal.",
-        "₹80 = principal × 0.1². The principal is ₹8,000.",
+        "For principal P, two years of simple interest earns 0.20P. Compounding earns (1.1² − 1)P = 0.21P. The difference 0.01P is ₹80, so P = ₹8,000.",
         "Find the gap between annual compound and simple interest on ₹12,500 for 2 years at 8%.",
         "₹80. Compute ₹12,500 × 0.08².",
+        "At 10% annually for two years, the extra compound interest is 1% of principal. Multiply the ₹80 difference by 100 to get ₹8,000.",
       ],
       [
         "Changing rates and depreciation",
@@ -372,14 +414,16 @@ export const quantCore: Topic[] = [
         "After year one it is worth ₹40,000. Multiplying by 0.9 leaves ₹36,000.",
         "A ₹20,000 account earns 5%, 10% and 8% in three successive years, compounded annually. Find the closing amount.",
         "₹24,948. Multiply ₹20,000 × 1.05 × 1.10 × 1.08.",
+        "Two successive falls of a% and b% cost a + b − ab/100 percent. Here 20 + 10 − 2 = 28%, leaving 72% of ₹50,000 = ₹36,000.",
       ],
       [
         "Equal loan instalments",
         "Bring all payments to the same date using the loan's growth factor. A payment one year early saves a year of interest.",
         "A ₹2,100 loan at 10% compounded annually is repaid in two equal year-end instalments. How large is each?",
-        "At year two, ₹2,100 × 1.1² = 1.1x + x. Divide ₹2,541 by 2.1 to get ₹1,210 per instalment.",
+        "After the first payment x, the balance is ₹2,310 − x. One year later 1.1(2,310 − x) = x. Hence 2.1x = 2,541 and each payment is ₹1,210.",
         "A ₹4,100 loan earns 5% annual compound interest. Two equal payments at the ends of years one and two clear it. Find each payment.",
         "₹2,205. At year two the loan is ₹4,100 × 1.05² = ₹4,520.25. Divide by 2.05.",
+        "For two equal year-end payments at annual rate r in decimal form, each equals principal × (1 + r)²/(2 + r). Cancel ₹2,100/2.1 first, then multiply ₹1,000 by 1.21 for ₹1,210.",
       ],
     ],
   },
@@ -394,6 +438,7 @@ export const quantCore: Topic[] = [
         "¾ hour = 45 minutes. Divide 45 and 30 by 15 to get 3:2.",
         "Find the ratio of ⅔ kg to 250 g in lowest terms.",
         "8:3. In kilograms the ratio is 2/3 to 1/4. Multiply both by 12.",
+        "Write both lengths of time in quarter-hours. The first takes 3 quarters and the second takes 2, so the ratio is 3:2.",
       ],
       [
         "Split a total",
@@ -402,6 +447,7 @@ export const quantCore: Topic[] = [
         "There are 12 shares of ₹70. B gets 3 × ₹70 = ₹210.",
         "A 96-seat hall has red, blue and green seats in ratio 5:4:3. How many are red?",
         "40. Each share is 96 ÷ 12 = 8 seats, and red has 5 shares.",
+        "Reduce just the requested share. B gets 3/(2 + 3 + 7) = 1/4, so take ₹840/4 = ₹210.",
       ],
       [
         "Find values from a difference",
@@ -410,6 +456,7 @@ export const quantCore: Topic[] = [
         "Two shares equal ₹8,000, so one share is ₹4,000. The salaries are ₹28,000 and ₹20,000.",
         "Two scores are in ratio 11:8 and differ by 18. Find their sum.",
         "114. The 3-share gap gives 6 per share, and the sum is 19 × 6.",
+        "Get the smaller amount in one step using smaller part × gap/part difference. Here 5 × ₹8,000/2 = ₹20,000. Add ₹8,000 for ₹28,000.",
       ],
       [
         "Combine linked ratios",
@@ -418,6 +465,7 @@ export const quantCore: Topic[] = [
         "Scale B to 12. The first pair becomes 8:12 and the second 12:15. Combine to get 8:12:15.",
         "If P:Q = 5:6 and Q:R = 9:10, what is P:R?",
         "3:4. Set Q = 18 parts. Then P = 15 and R = 20, giving 15:20.",
+        "For a:b linked to c:d through the middle quantity, write ac:bc:bd. Here 2 × 4 : 3 × 4 : 3 × 5 gives 8:12:15.",
       ],
       [
         "Fourth, third and mean proportionals",
@@ -426,6 +474,7 @@ export const quantCore: Topic[] = [
         "Set 6:8 = 15:x. Then 6x = 8 × 15, so x = 20.",
         "Find both the positive mean proportional between 4 and 16 and the third proportional to 4 and 16.",
         "8 and 64. The mean is √(4 × 16) = 8. For the third, 4:16 = 16:x gives x = 16²/4 = 64.",
+        "Reduce the first pair to 3:4. Since 15 is 5 copies of 3, its partner is 5 copies of 4, or 20.",
       ],
       [
         "Direct proportion",
@@ -434,6 +483,7 @@ export const quantCore: Topic[] = [
         "Each costs ₹280 ÷ 8 = ₹35. Thirteen cost ₹455.",
         "A printer produces 420 pages in 7 minutes. At this rate, how long for 750 pages?",
         "12.5 minutes. At 60 pages per minute, 750 ÷ 60 = 12.5.",
+        "For a direct ratio, scale by new count/old count. Cancel first in ₹280 × 13/8 = ₹35 × (10 + 3) = ₹455.",
       ],
       [
         "Inverse proportion",
@@ -442,6 +492,7 @@ export const quantCore: Topic[] = [
         "The job needs 15 × 12 = 180 worker-days. Divide by 20 to get 9 days.",
         "A trip takes 5 hours at 72 km/h. How long at 90 km/h over the same distance?",
         "4 hours. The fixed distance is 72 × 5 = 360 km. Divide by 90.",
+        "Compare crews as 15:20 = 3:4. The bigger crew needs three quarters of the original time, so 12 × 3/4 = 9 days.",
       ],
       [
         "Compound proportion",
@@ -450,6 +501,7 @@ export const quantCore: Topic[] = [
         "Both more machines and more hours increase output. Compute 600 × 6/4 × 8/5 = 1,440 parts.",
         "8 people working 6 hours daily finish in 15 days. How many days for 12 equally productive people working 5 hours daily?",
         "12 days. The same job takes 15 × 8/12 × 6/5 days.",
+        "Combine scale factors before applying them. Here machine-hours grow from 20 to 48, a factor of 12/5. Compute 600/5 × 12 = 1,440.",
       ],
       [
         "Equal additions or withdrawals",
@@ -458,6 +510,7 @@ export const quantCore: Topic[] = [
         "7(3x + 8) = 5(5x + 8), so 4x = 16 and x = 4. The original numbers are 12 and 20.",
         "Balances in ratio 4:7 become 1:2 after ₹30 is taken from each. What was the smaller balance?",
         "₹120. From 2(4x − 30) = 7x − 30, get x = 30. The smaller was 4x.",
+        "Equal additions preserve the gap. Both ratios already have a gap of 2 parts, so 3 → 5 is an increase of 2 parts worth 8. Each part is 4, giving 12 and 20.",
       ],
       [
         "Transfer between two groups",
@@ -466,6 +519,7 @@ export const quantCore: Topic[] = [
         "A starts with 5/8 × 80 = 50 and ends with 3/8 × 80 = 30. The transfer is 20.",
         "Red and blue tokens are in ratio 7:5. Recolouring 9 red tokens blue makes the counts equal. How many tokens are there?",
         "108. Red falls from 7/12 to 6/12 of the total. That 1/12 share is 9 tokens.",
+        "If the ratio flips exactly, the transfer equals the original gap. Here (5 − 3)/(5 + 3) × 80 = 20 marbles.",
       ],
       [
         "Different percentage changes",
@@ -474,6 +528,7 @@ export const quantCore: Topic[] = [
         "Multiply separately to get 4 × 1.25 and 5 × 1.2. The new ratio is 5:6.",
         "After A grows 20% and B falls 10%, their ratio is 8:9. Find the original ratio.",
         "2:3. Divide back to get (8 ÷ 1.2):(9 ÷ 0.9) = (20/3):10.",
+        "Use growth fractions that cancel the ratio parts. Here 4 × 5/4 = 5 and 5 × 6/5 = 6, giving 5:6.",
       ],
       [
         "Income and expenditure ratios",
@@ -482,6 +537,7 @@ export const quantCore: Topic[] = [
         "5x − 4y = 2000 and 4x − 3y = 2000. Subtract to get x = y, so x = 2000. Incomes are ₹10,000 and ₹8,000.",
         "A and B earn in ratio 3:2 and spend in ratio 5:3. They save ₹4,000 and ₹3,000 respectively. Find A’s income.",
         "₹9,000. From 3x − 5y = 4000 and 2x − 3y = 3000, subtract three times the first from five times the second to get x = 3000.",
+        "Equal savings mean the income gap equals the spending gap. Both gaps are one part here, so a part is worth ₹2,000. Multiply by 5 and 4 for ₹10,000 and ₹8,000.",
       ],
     ],
   },
@@ -496,6 +552,7 @@ export const quantCore: Topic[] = [
         "The total is 5 × 72 = 360. The known scores sum to 294, leaving 66.",
         "Six boxes average 24 kg. Five weigh 20, 22, 28, 31 and 19 kg. Find the last weight.",
         "24 kg. Required total = 144 kg and the known boxes weigh 120 kg.",
+        "Measure each score against the mean. The deviations −4, +3, +9 and −2 total +6. The last must be 6 below 72, or 66.",
       ],
       [
         "Weighted and combined means",
@@ -504,6 +561,7 @@ export const quantCore: Topic[] = [
         "(20 × 60 + 30 × 80) ÷ 50 = 3,600 ÷ 50 = 72 marks.",
         "A course weights quizzes 30% and the exam 70%. The scores are 90 and 70 respectively. Find the final mark.",
         "76. Calculate 0.3 × 90 + 0.7 × 70 = 27 + 49.",
+        "Start at the lower mean and move toward the higher by its group share. Here 60 + (30/50) × (80 − 60) = 72.",
       ],
       [
         "Joining or leaving a group",
@@ -512,22 +570,25 @@ export const quantCore: Topic[] = [
         "The age total rises from 9 × 22 = 198 to 10 × 24 = 240, so the coach is 42.",
         "Twelve students average 65 marks. After one leaves, the other eleven average 63. Find the departed student's score.",
         "87 marks. The difference is 12 × 65 − 11 × 63 = 780 − 693.",
+        "For one new member, take the old mean plus the final headcount times the mean change. Here 22 + 10 × 2 = 42 years.",
       ],
       [
         "Replacement at fixed size",
         "When the count is unchanged, a change in average of d moves the total by count × d. Add that signed change to the replaced value.",
         "Replacing a 52 kg player raises an eight-player team's average weight by 1.5 kg. Find the new player's weight.",
-        "The total rises by 8 × 1.5 = 12 kg. The new player weighs 52 + 12 = 64 kg.",
+        "Let the old mean be m. The total weight changes from 8m to 8(m + 1.5), a gain of 12 kg. The new player weighs 52 + 12 = 64 kg.",
         "Replacing a score of 92 lowers the average of 15 scores by 2. Find the replacement score.",
         "62. The total falls by 15 × 2 = 30, so the replacement is 92 − 30.",
+        "For a single replacement, new value = old value + group size × change in mean. Here 52 + 8 × 1.5 = 64 kg.",
       ],
       [
         "Incorrect entries",
         "Correct the recorded total by subtracting each wrong entry and adding its true value. Divide by the original count.",
         "A mean of 54 for 20 entries included 82 instead of 28. What is the correct mean?",
-        "The total was 54 too high. Subtract 54/20 = 2.7 from 54 to get 51.3.",
+        "The recorded total is 54 × 20 = 1,080. Correcting it gives 1,080 − 82 + 28 = 1,026. Divide by 20 to get 51.3.",
         "A mean of 48 for 25 observations used 31 and 45 instead of 51 and 55. Find the true mean.",
         "49.2. Restore 20 + 10 = 30 to the total and add 30/25 to 48.",
+        "Correct the mean directly with (true − recorded)/count. Here 54 + (28 − 82)/20 = 51.3.",
       ],
       [
         "Overlapping groups",
@@ -536,6 +597,7 @@ export const quantCore: Topic[] = [
         "The first and last groups sum to 36 + 48 = 84, counting the fourth twice. Subtract the total 70 to get 14.",
         "Ten scores average 60. The first six average 55 and the last six average 65. Find the mean of scores five and six.",
         "60. The overlap totals 6 × 55 + 6 × 65 − 10 × 60 = 120. Divide by 2.",
+        "Use deviations from the overall mean. The first group is 4 short and the second is 8 over. The repeated term is 8 − 4 = 4 above 10, hence 14.",
       ],
       [
         "Target average",
@@ -544,6 +606,7 @@ export const quantCore: Topic[] = [
         "The target is 450 and the current total is 336. The player needs 114 runs in 2 innings, averaging 57.",
         "Your first 4 tests average 78 out of 100. What must you score on the fifth to average 82?",
         "98. The target is 5 × 82 = 410, and 4 × 78 = 312 marks are already earned.",
+        "Spread the existing deficit over the remaining innings. Each needs 8 × (45 − 42)/2 = 12 extra runs above 45, so aim for 57.",
       ],
       [
         "Average rate over unequal times",
@@ -552,6 +615,7 @@ export const quantCore: Topic[] = [
         "The legs take 2 and 1 hours, so the mean speed is 120 ÷ 3 = 40 km/h.",
         "A machine runs at 80 units/hour for 3 hours, stops for 1 hour, then runs at 120 units/hour for 2 hours. Find the rate over all 6 hours.",
         "80 units/hour. Output is 240 + 240 = 480 over 6 hours.",
+        "For two equal distances without stops, use 2ab/(a + b) for speeds a and b. Here 2 × 30 × 60/90 = 40 km/h.",
       ],
     ],
   },
@@ -566,14 +630,16 @@ export const quantCore: Topic[] = [
         "Salt weighs 0.2 + 0.6 = 0.8 kg in 5 kg of blend. The concentration is 16%.",
         "Mix 4 kg of 25% sugar syrup and 6 kg of 15% syrup. Find the sugar percentage by mass.",
         "19%. Sugar weighs 1 + 0.9 = 1.9 kg in 10 kg.",
+        "Move from the lower strength toward the higher by the stronger blend’s mass share. Here 10% + (3/5) × (20% − 10%) = 16%.",
       ],
       [
         "Alligation for a target blend",
-        "For a target between two strengths, take low quantity to high quantity as (high − target) to (target − low). The larger gap belongs to the opposite ingredient.",
+        "Let x and y be the two amounts. Their combined solute must equal the target fraction times (x + y). Set up that balance and solve for x/y.",
         "What mass ratio of 10% and 40% solutions gives a 20% solution?",
-        "Low to high = (40 − 20):(20 − 10) = 20:10 = 2:1.",
+        "For x kg of weak and y kg of strong solution, 0.10x + 0.40y = 0.20(x + y). Thus 0.10x = 0.20y and x:y = 2:1.",
         "How many kg of ₹50/kg and ₹80/kg rice make 24 kg at ₹60/kg?",
         "16 kg and 8 kg. The ratio is (80 − 60):(60 − 50) = 2:1. Split 24 into three parts.",
+        "For two strengths, cross the gaps to the target. Low-to-high quantity = (40 − 20):(20 − 10) = 2:1.",
       ],
       [
         "Dilution with water",
@@ -582,6 +648,7 @@ export const quantCore: Topic[] = [
         "Sugar mass is 3.6 kg. At 20% the mixture must weigh 3.6 ÷ 0.2 = 18 kg, so add 6 kg of water.",
         "A 15 kg mixture of milk and water has ratio 4:1. How much water makes the ratio 3:2?",
         "5 kg. Milk stays at 12 kg and must become 3/5 of 20 kg. Add 20 − 15 kg.",
+        "Adding water only, mass scales inversely with concentration. The new mass is 30/20 = 1.5 times the old. Add half of 12 kg, or 6 kg.",
       ],
       [
         "Evaporation or drying",
@@ -590,14 +657,16 @@ export const quantCore: Topic[] = [
         "Dry solids weigh 40 × 0.2 = 8 kg. They form 80% of the dried fruit, so its mass is 8 ÷ 0.8 = 10 kg.",
         "Water evaporates from 30 kg of 12% brine until it is 18% salt. How much water was lost?",
         "10 kg. The 3.6 kg salt remains. Final mass = 3.6 ÷ 0.18 = 20 kg, down from 30 kg.",
+        "With solids fixed, a fourfold rise in dry fraction from 20% to 80% cuts the mass to a quarter. Here 40/4 = 10 kg.",
       ],
       [
         "Repeated removal and replacement",
         "After removing a uniformly mixed fraction f and topping up with water, 1 − f of the original ingredient remains. Multiply by this factor once per operation.",
         "A tank contains 40 L of milk. Twice, remove 10 L of the well-mixed contents and replace it with 10 L of water. How much milk remains?",
-        "Each operation retains 30/40 of the milk. After two operations 40 × (3/4)² = 22.5 L remains.",
+        "The first round leaves 30 L milk in 40 L. The second withdrawal takes 10 × 30/40 = 7.5 L milk, leaving 30 − 7.5 = 22.5 L.",
         "From 80 L of pure juice, replace 20 L with water three times, mixing well each time. Find the juice left.",
         "33.75 L. Compute 80 × (3/4)³ = 80 × 27/64.",
+        "For n equal replacements with water, multiply by (1 − fraction removed)ⁿ. Removing a quarter twice leaves 9/16 of 40 L = 22.5 L.",
       ],
       [
         "Replacing with a stronger solution",
@@ -606,6 +675,7 @@ export const quantCore: Topic[] = [
         "The target gain is 10 × (0.35 − 0.20) = 1.5 kg. Each kg replaced gains 0.5 kg, so replace 3 kg.",
         "How much of a 40 kg, 15% solution must be replaced with 45% solution to reach 27%?",
         "16 kg. A 4.8 kg solute gain is needed. Divide 4.8 by the 0.30 gain per kg.",
+        "The fraction to replace is the target rise divided by the possible rise. Here (35 − 20)/(70 − 20) = 3/10, so replace 3 of 10 kg.",
       ],
       [
         "Blending for a profit",
@@ -614,6 +684,7 @@ export const quantCore: Topic[] = [
         "Required cost = ₹300 ÷ 1.2 = ₹250 per kg. The target is halfway, giving equal masses or 1:1.",
         "Rice costing ₹40 and ₹70 per kg sells as a blend for ₹60 per kg at 20% profit on cost. Find the cheap-to-dear ratio.",
         "2:1. Cost must be ₹50 per kg, and the opposite differences are 70 − 50 and 50 − 40.",
+        "Test a 1:1 blend first. Its cost is the midpoint ₹250. A fifth extra brings it to ₹300, exactly the required price.",
       ],
     ],
   },
@@ -628,6 +699,7 @@ export const quantCore: Topic[] = [
         "The present sum is 50 − 2 × 5 = 40. Each of 8 parts is 5 years. The sisters are 15 and 25.",
         "Two brothers are in ratio 4:7. Three years ago their ages summed to 38. Find the older brother's current age.",
         "28 years. The present sum is 38 + 6 = 44. Seven of the 11 parts give 28.",
+        "For two people, move the total back twice the time shift. The younger gets 3/8 of (50 − 10) = 15 years, leaving 25 years for the older sister.",
       ],
       [
         "Fixed age difference",
@@ -636,6 +708,7 @@ export const quantCore: Topic[] = [
         "At the future date two parts equal 24 years. The child will be 12, so is 8 now.",
         "A is 18 years older than B. Six years ago their age ratio was 5:2. How old is A now?",
         "36 years. Each part was 18 ÷ 3 = 6 years. A was 30 then, so is 36 now.",
+        "When one age is k times another, younger age = gap/(k − 1). Here 24/(3 − 1) = 12 at the future date. Subtract 4 for 8 today.",
       ],
       [
         "Ratio changes after a known interval",
@@ -644,6 +717,7 @@ export const quantCore: Topic[] = [
         "4(2x + 8) = 3(3x + 8), giving x = 8. Present ages are 16 and 24.",
         "Ages are in ratio 5:7 today. Four years ago they were 2:3. Find the younger age today.",
         "20 years. Solve 3(5x − 4) = 2(7x − 4) to get x = 4. The younger age is 5x.",
+        "The gap is one part in both ratios, so each part keeps the same value. Going from 2 to 3 parts takes 8 years. Present ages are 2 × 8 = 16 and 3 × 8 = 24.",
       ],
       [
         "How many years until a given multiple",
@@ -652,6 +726,7 @@ export const quantCore: Topic[] = [
         "42 + t = 2(16 + t). This gives t = 10 years from now.",
         "A is 40 and B is 16. How many years ago was A three times as old as B?",
         "4 years ago. Solve 40 − t = 3(16 − t). At that time they were 36 and 12.",
+        "At double age, the younger person’s age equals the age gap. Here the gap is 42 − 16 = 26. B reaches 26 in 10 years.",
       ],
       [
         "Past and future comparisons",
@@ -660,6 +735,7 @@ export const quantCore: Topic[] = [
         "A − 6 = 4(B − 6) gives A = 4B − 18. A + 6 = 2(B + 6) gives A = 2B + 6. Thus B = 12 and A = 30.",
         "Five years ago A was three times B's age. After five years A will be twice B's age. Find both present ages.",
         "A is 35 and B is 15. The equations reduce to A = 3B − 10 and A = 2B + 5.",
+        "Compare the age gap in parts. The younger person goes from 1/3 of the gap to the full gap in 12 years. The gap is 18, so six years ago ages were 6 and 24. Today they are 12 and 30.",
       ],
       [
         "Family averages and a new member",
@@ -668,6 +744,7 @@ export const quantCore: Topic[] = [
         "The four now total 4 × (25 + 5) = 120. All five total 123, so the child is 3.",
         "Eight years ago three people averaged 24 years. Today, including one child born since then, the four average 25 years. How old is the child?",
         "4 years. The present total is 100 and the original three now total 3 × 32 = 96.",
+        "Use the original group’s current mean of 30. The child lowers it by 5.4 across five people, so the child is 30 − 5 × 5.4 = 3 years old.",
       ],
     ],
   },

@@ -12,6 +12,7 @@ export const quantApplied: Topic[] = [
         "The ratio reduces to 2:3. Each part is ₹500, so A receives ₹1,000 and B ₹1,500.",
         "Two partners invest ₹8,000 and ₹12,000 for equal periods. What is the second partner’s share of ₹3,500?",
         "₹2,100. The second partner gets 12/20 of ₹3,500.",
+        "Equal time cancels. Reduce 6:9 to 2:3. Each part is ₹500, giving ₹1,000 and ₹1,500.",
       ],
       [
         "Late entry or early exit",
@@ -20,6 +21,7 @@ export const quantApplied: Topic[] = [
         "Their capital-months are 4,000 × 12 and 6,000 × 8. Both equal 48,000, so each gets ₹2,500.",
         "A invests ₹5,000 for 12 months and B ₹8,000 for the last 5 months. Find A’s share of ₹9,000.",
         "₹5,400. The products give 60:40, so A gets 60%.",
+        "Check for equal capital-months before dividing. 4 × 12 = 6 × 8, so each gets ₹2,500.",
       ],
       [
         "Capital changes during the year",
@@ -28,6 +30,7 @@ export const quantApplied: Topic[] = [
         "A contributes 60,000 + 30,000 capital-months to B’s 60,000. A gets 3/5 × ₹5,000 = ₹3,000.",
         "A invests ₹4,000 and doubles it after 3 months. B invests ₹7,000 for the entire year. Find the profit ratio A to B.",
         "1:1. A contributes 4,000 × 3 + 8,000 × 9 = 84,000, equal to B’s 7,000 × 12.",
+        "For two equal periods average the capitals. A averages ₹7,500 against ₹5,000, so A gets 3/5 × ₹5,000 = ₹3,000.",
       ],
       [
         "Unknown investment period",
@@ -36,6 +39,7 @@ export const quantApplied: Topic[] = [
         "72,000/(8,000 × months) = 3/2. B contributed 48,000 capital-months, hence 6 months.",
         "A invests ₹3,000 for 10 months. B invests ₹5,000 and earns the same profit. How many months did B invest?",
         "6 months. Equal shares require 30,000/5,000 months.",
+        "Time ratio = profit ratio ÷ capital ratio. B/A = (2/3) × (6/8) = 1/2, so B invested for 6 months.",
       ],
       [
         "Managing partner’s commission",
@@ -44,6 +48,7 @@ export const quantApplied: Topic[] = [
         "A takes ₹2,000 first, then half of ₹18,000. Total = ₹11,000.",
         "B takes a fixed ₹3,000 fee from ₹15,000 profit. A and B then split the rest 2:1. What is B’s total?",
         "₹7,000. B gets ₹3,000 + ₹12,000/3.",
+        "For two equal partners, the manager gets half the profit plus half the off-the-top commission. 50% + 5% = 55%, or ₹11,000.",
       ],
     ],
   },
@@ -58,6 +63,7 @@ export const quantApplied: Topic[] = [
         "Take 36 units. A does 3 per day and B does 2, so they need 36/5 = 7.2 days.",
         "Two painters take 10 and 15 hours alone. How long together?",
         "6 hours. They complete 1/10 + 1/15 = 1/6 of the job per hour.",
+        "For two constant workers doing the same job, time together = A × B / (A + B), where A and B are solo times in the same unit. 12 × 18 / 30 = 7.2 days. Check that it beats 12.",
       ],
       [
         "Find a missing worker’s rate",
@@ -66,6 +72,7 @@ export const quantApplied: Topic[] = [
         "B does 1/8 − 1/12 = 1/24 per day, so B needs 24 days.",
         "Together they take 6 hours. B alone takes 10 hours. How long for A alone?",
         "15 hours. A’s hourly rate is 1/6 − 1/10 = 1/15.",
+        "If the pair takes T and one alone takes A, the other takes AT/(A − T). Here 12 × 8 / 4 = 24 days. Require A > T.",
       ],
       [
         "Efficiency and time ratios",
@@ -74,6 +81,7 @@ export const quantApplied: Topic[] = [
         "A works at 1.25 times B’s rate, so A takes 20/1.25 = 16 days.",
         "A is 20% less efficient than B. If A takes 15 days, how many days does B take?",
         "12 days. In 15 days A does the work B does in 15 × 0.8 days.",
+        "A 25% boost means 5/4 of the rate, so use 4/5 of the time. 20 × 4/5 = 16 days.",
       ],
       [
         "Workers joining or leaving",
@@ -82,6 +90,7 @@ export const quantApplied: Topic[] = [
         "A completes half. Together they do 1/6 per day, so the rest takes 3 days. Total = 8 days.",
         "A takes 12 days and B takes 6. They work together for 2 days, then B leaves. How many more days for A?",
         "6 more days. Together they did 2 × 1/4 = 1/2, leaving half of A’s 12 days.",
+        "A has done half. The pair needs 10 × 15 / 25 = 6 days for a full job, so add just 3 to the first 5. Total 8 days.",
       ],
       [
         "Alternate days",
@@ -90,6 +99,7 @@ export const quantApplied: Topic[] = [
         "Of 18 units, A does 3 and B does 2 per turn. Three cycles do 15 units in 6 days. A finishes the last 3 on day 7.",
         "A takes 4 days and B takes 6. They alternate, A first. What is the exact total time?",
         "4⅔ days. Two cycles do 10 of 12 units. A needs 2/3 of a day for the remaining 2 units.",
+        "Use 18 units. Each two-day cycle does 3 + 2 = 5. Three cycles leave 3, exactly A’s next day. Finish on day 7.",
       ],
       [
         "Workers, hours and deadlines",
@@ -98,6 +108,7 @@ export const quantApplied: Topic[] = [
         "The job needs 8 × 6 × 5 = 240 person-hours. Each new worker gives 24 hours, so 10 people suffice.",
         "12 people working 5 hours daily finish in 8 days. How many days for 10 people at 6 hours daily to do twice the work?",
         "16 days. Twice the work is 960 person-hours, divided by 60 person-hours per day.",
+        "At fixed productivity, scale the headcount by old hours per person ÷ new hours. 8 × 30/24 = 10.",
       ],
       [
         "Pairwise completion times",
@@ -106,6 +117,7 @@ export const quantApplied: Topic[] = [
         "Their total daily rate is (4/24 + 3/24 + 2/24)/2 = 3/16. They need 16/3 days.",
         "A+B take 10 days, B+C take 15 and A+C take 12. How long for A alone?",
         "120/7 days. A’s rate is (1/10 + 1/12 − 1/15)/2 = 7/120.",
+        "Each worker appears twice. Use 24 units and halve the summed pair outputs. 24 ÷ [(4 + 3 + 2)/2] = 16/3 days.",
       ],
       [
         "Wages by work contributed",
@@ -114,6 +126,7 @@ export const quantApplied: Topic[] = [
         "Outputs are 20 and 12, a ratio of 5:3. A gets ₹500 and B ₹300.",
         "A and B would take 8 and 12 days respectively if working alone. They do a job together from start to finish. How much of ₹1,500 goes to B?",
         "₹600. Their contributions are 1/8 to 1/12, or 3:2. B gets 2/5.",
+        "Reduce output ratio before pricing. 20:12 = 5:3, so split eight ₹100 parts into ₹500 and ₹300.",
       ],
     ],
   },
@@ -128,6 +141,7 @@ export const quantApplied: Topic[] = [
         "They fill 1/12 per minute. The empty 3/4 takes 3/4 × 12 = 9 minutes.",
         "Pipes fill a tank in 15 and 10 minutes. How long to fill half the tank together?",
         "3 minutes. Their rate is 1/6 per minute, so half takes 6/2.",
+        "Multiply the empty fraction by AB/(A + B) for two steady inlets. 3/4 × 20 × 30 / 50 = 9 minutes.",
       ],
       [
         "Inlet against an outlet",
@@ -136,6 +150,7 @@ export const quantApplied: Topic[] = [
         "Net rate = 1/6 − 1/9 = 1/18 per hour. It takes 18 hours.",
         "An inlet fills in 15 minutes. A drain empties in 10. How long for both to empty a full tank?",
         "30 minutes. The net draining rate is 1/10 − 1/15 = 1/30.",
+        "With fill time F and drain time D > F, use FD/(D − F). 6 × 9 / 3 = 18 hours. If D ≤ F the tank cannot fill.",
       ],
       [
         "Leak discovered by delay",
@@ -144,6 +159,7 @@ export const quantApplied: Topic[] = [
         "The leak drains 1/8 − 1/12 = 1/24 per hour. Emptying takes 24 hours.",
         "A leak increases filling time from 10 to 15 minutes. How long to empty the whole tank through the leak alone?",
         "30 minutes. The leak drains 1/10 − 1/15 = 1/30 per minute.",
+        "Leak time = ideal time × actual time ÷ delay for steady flows. 8 × 12 / 4 = 24 hours.",
       ],
       [
         "Timed opening and closing",
@@ -152,6 +168,7 @@ export const quantApplied: Topic[] = [
         "After 1 hour the level is 1/4. Net flow becomes 1/8 per hour. The last 3/4 takes 6 hours, or 7 hours total.",
         "Two pipes fill in 12 and 6 minutes. Both run for 2 minutes, then the faster closes. Find total time from empty.",
         "8 minutes. They fill half in 2 minutes. The slower pipe fills the other half in 6.",
+        "The drain halves the rate. Double only the remaining 3 hours, giving 1 + 6 = 7 hours.",
       ],
       [
         "Capacity from flow in litres",
@@ -160,6 +177,7 @@ export const quantApplied: Topic[] = [
         "The gain is 40 × 9 = 360 L. That is 60%, so capacity is 360/0.6 = 600 L.",
         "A tank fills in 25 minutes with a 32 L/min inlet and 8 L/min leak. What is its capacity?",
         "600 L. Net flow is 24 L/min for 25 minutes.",
+        "Capacity = net litres added ÷ fractional rise. (50 − 10) × 9 / 0.6 = 600 L.",
       ],
       [
         "Alternating inlet and drain",
@@ -168,6 +186,7 @@ export const quantApplied: Topic[] = [
         "Four cycles leave 80 L after 8 minutes. The next 20 L take 2/3 minute. Total = 8 minutes 40 seconds.",
         "A 90 L tank alternates one minute of 30 L/min inflow with one minute of 10 L/min outflow, starting empty with inflow. When is it full?",
         "7 minutes. After 3 cycles the level is 60 L. The fourth inlet minute reaches 90 L before another drain.",
+        "Stop pairing cycles once the next fill can finish. Four cycles leave 80 L. Add 20/30 minute to 8 for 8⅔ minutes.",
       ],
     ],
   },
@@ -182,6 +201,7 @@ export const quantApplied: Topic[] = [
         "72 × 5/18 = 20 m/s. It covers 20 × 15 = 300 m.",
         "A runner covers 400 m in 50 seconds. Find speed in km/h.",
         "28.8 km/h. Divide 400 by 50, then multiply 8 by 18/5.",
+        "For km/h to metres in t seconds, multiply by 5t/18. Cancel 72/18 first to get 4 × 5 × 15 = 300 m.",
       ],
       [
         "Average speed across legs",
@@ -190,6 +210,7 @@ export const quantApplied: Topic[] = [
         "Total time = 3 + 2 hours. Average = 240/5 = 48 km/h.",
         "A van travels 60 km at 30 km/h, rests 30 minutes and travels another 40 km at 40 km/h. Find its average including the rest.",
         "200/7 km/h, about 28.57. Divide 100 km by 2 + 0.5 + 1 hours.",
+        "Equal distances only: average = 2ab/(a + b). Cancel 100 from 2 × 40 × 60 / 100 to get 48 km/h.",
       ],
       [
         "Head-on meeting",
@@ -198,6 +219,7 @@ export const quantApplied: Topic[] = [
         "They close 30 km each hour. Meeting time = 90/30 = 3 hours.",
         "Cars start 240 km apart and approach at 50 and 70 km/h. How far has the slower car travelled when they meet?",
         "100 km. They meet after 240/120 = 2 hours. The slower car covers 50 × 2.",
+        "Closing time = gap ÷ sum of speeds when moving toward each other. 90/30 = 3 hours.",
       ],
       [
         "Chase with a delayed start",
@@ -206,6 +228,7 @@ export const quantApplied: Topic[] = [
         "The truck is 20 km ahead. The car gains 20 km/h, so it catches up in 1 hour.",
         "A jogger leaves at 7 am at 6 km/h. A cyclist follows at 7:20 am at 14 km/h. What time do they meet?",
         "7:35 am. The 2 km lead takes 2/8 hour or 15 minutes to close.",
+        "Chase time after departure = delay × slow speed / speed gap. 0.5 × 40 / 20 = 1 hour.",
       ],
       [
         "Early and late arrival",
@@ -214,6 +237,7 @@ export const quantApplied: Topic[] = [
         "The time difference is 15/60 hour. Solve d(1/4 − 1/6) = 1/4 to get d = 3 km.",
         "At 30 km/h you arrive 20 minutes late, at 40 km/h 10 minutes early. Find the distance.",
         "60 km. The half-hour difference equals d(1/30 − 1/40) = d/120.",
+        "Distance = speed product × time gap ÷ speed difference. Late and early add to ¼ hour. 4 × 6 × ¼ / 2 = 3 km.",
       ],
       [
         "Train crossing a pole or platform",
@@ -222,6 +246,7 @@ export const quantApplied: Topic[] = [
         "The train travels 450 m at 15 m/s. Time = 30 seconds.",
         "A train at 90 km/h passes a pole in 8 seconds. How long to clear a 250 m bridge?",
         "18 seconds. Its length is 25 × 8 = 200 m. The full distance is 450 m at 25 m/s.",
+        "Add the lengths then multiply by 18/(5 × km/h). Cancel 54 against 18 for 450/15 = 30 seconds. A pole adds zero length.",
       ],
       [
         "Two trains passing",
@@ -230,6 +255,7 @@ export const quantApplied: Topic[] = [
         "Relative speed is 90 km/h = 25 m/s. Time = 300/25 = 12 seconds.",
         "A 200 m train at 72 km/h overtakes a 100 m train at 54 km/h. Find the complete passing time.",
         "60 seconds. They must gain 300 m at 18 km/h = 5 m/s.",
+        "Opposite directions add speeds. Recognise 90 km/h as 25 m/s, so (120 + 180)/25 = 12 seconds.",
       ],
       [
         "Race margins and handicaps",
@@ -238,6 +264,7 @@ export const quantApplied: Topic[] = [
         "C’s speed relative to A is (90/100) × (80/100) = 0.72. C runs 72 m, leaving a 28 m margin.",
         "A beats B by 20 m in 200 m. What head start lets B tie A over 500 m at unchanged speeds?",
         "50 m. B covers 90% of A’s distance, or 450 m while A runs 500 m.",
+        "Chain the fractions covered in the winner’s time. 0.9 × 0.8 = 0.72, leaving C 28 m behind in 100 m.",
       ],
       [
         "Circular track meetings",
@@ -246,6 +273,7 @@ export const quantApplied: Topic[] = [
         "One lap of relative gain takes 400/(6 − 4) = 200 seconds.",
         "Two runners at 5 and 3 m/s start together on a 240 m loop in opposite directions. When do they next meet, and when are both back at the start?",
         "They meet after 240/8 = 30 seconds. Lap times are 48 and 80 seconds, so both return together after 240 seconds.",
+        "Same direction, one meeting per lap gained. 400/(6 − 4) = 200 seconds. Use the sum for opposite directions.",
       ],
     ],
   },
@@ -260,6 +288,7 @@ export const quantApplied: Topic[] = [
         "Upstream speed = 12 − 3 = 9 km/h. Time = 45/9 = 5 hours.",
         "A boat rows at 8 km/h in still water. The current is 2 km/h. How far downstream in 90 minutes?",
         "15 km. Speed is 10 km/h for 1.5 hours.",
+        "Against the current subtract first. 45/(12 − 3) = 5 hours.",
       ],
       [
         "Recover boat and current speeds",
@@ -268,6 +297,7 @@ export const quantApplied: Topic[] = [
         "Downstream = 18, upstream = 12 km/h. Still water = 30/2 = 15 km/h. Current = 6/2 = 3 km/h.",
         "A boat travels 40 km downstream in 2 hours and 42 km upstream in 3 hours. Find the current.",
         "3 km/h. Take half of 20 − 14.",
+        "Take the midpoint and half-gap of downstream and upstream speeds. 18 and 12 give 15 km/h for the boat and 3 for the current.",
       ],
       [
         "Return trip distance",
@@ -276,6 +306,7 @@ export const quantApplied: Topic[] = [
         "d(1/15 + 1/10) = 5. The sum is 1/6, so d = 30 km.",
         "Speeds downstream and upstream are 12 and 8 km/h. How far away is the turning point on a 5-hour round trip?",
         "24 km. Solve 5d/24 = 5.",
+        "For equal outward and return distances, one-way distance = total time × ab/(a + b). 5 × 150/25 = 30 km.",
       ],
       [
         "Time ratio on equal stretches",
@@ -284,6 +315,7 @@ export const quantApplied: Topic[] = [
         "Downstream and upstream speeds are 3x and x. The boat speed is 2x and the current is x, giving 2:1.",
         "Upstream and downstream times for equal distances are in the ratio 5:3. If the current is 2 km/h, find still-water speed.",
         "8 km/h. Downstream and upstream speeds are in ratio 5:3, so the boat-to-current ratio is (5 + 3):(5 − 3) = 4:1.",
+        "For equal legs with upstream:downstream times m:n, boat:current = (m + n):(m − n). Here 4:2 = 2:1.",
       ],
       [
         "Drifting objects",
@@ -292,6 +324,7 @@ export const quantApplied: Topic[] = [
         "The raft leads by 6 km. The boat gains (12 + 2) − 2 = 12 km/h, so catches it 30 minutes after departure.",
         "A drifting log covers 9 km in 3 hours. A boat capable of 15 km/h in still water sets off from the same point just then. How far downstream does it catch the log?",
         "10.8 km. It closes 9 km in 9/15 hour and travels at 15 + 3 = 18 km/h.",
+        "The current carries both, so cancel it in the chase. Raft lead ÷ still-water speed = 6/12 = ½ hour.",
       ],
     ],
   },
@@ -306,6 +339,7 @@ export const quantApplied: Topic[] = [
         "The first leg has 3 + 2 = 5 choices. Each permits 4 taxis, so 5 × 4 = 20 itineraries.",
         "A code has two uppercase English letters followed by one digit. Repetition is allowed. How many codes?",
         "6,760. Both letter slots have 26 choices and the digit slot has 10.",
+        "Add mutually exclusive routes, multiply independent stages. (3 + 2) × 4 = 20.",
       ],
       [
         "Ordered selections",
@@ -314,6 +348,7 @@ export const quantApplied: Topic[] = [
         "There are 8 choices for gold, 7 for silver and 6 for bronze. Total = 336.",
         "How many ways can a team of 10 choose a captain and a different deputy?",
         "90. The captain has 10 possibilities, leaving 9 choices for deputy.",
+        "For distinct ranked positions write only the falling factors you need. 8 × 7 × 6 = 336.",
       ],
       [
         "Unordered selection and group quotas",
@@ -322,6 +357,7 @@ export const quantApplied: Topic[] = [
         "Choose juniors in 5 × 4/2 = 10 ways. Choose the senior in 4 ways, giving 40.",
         "How many teams of 4 can be formed from 7 students if one named student must be included?",
         "20. Reserve the required seat, then choose 3 of the other 6, giving 6 × 5 × 4/6.",
+        "Use n(n − 1)/2 for an unordered pair. 5 × 4 / 2 junior pairs times 4 seniors gives 40.",
       ],
       [
         "Repeated letters",
@@ -330,6 +366,7 @@ export const quantApplied: Topic[] = [
         "Of 6 letters, A occurs 3 times and N twice. The count is 6!/(3! × 2!) = 60.",
         "How many distinct arrangements of LEVEL are possible?",
         "30. Both L and E appear twice, so divide 5! by 2! × 2!.",
+        "Pick the three A positions then the B position. The rest are N. C(6,3) × 3 = 60.",
       ],
       [
         "People or letters kept together",
@@ -338,6 +375,7 @@ export const quantApplied: Topic[] = [
         "Treat AB as one object, giving 4! outer arrangements. AB or BA doubles this to 48.",
         "In how many arrangements of PLANET are all three letters P, L and A consecutive, in any order?",
         "144. Arrange the bundle and N, E, T in 4! ways, then its contents in 3! ways.",
+        "For a specified pair in a random row of n distinct people the adjacent fraction is 2/n. 5! × 2/5 = 48.",
       ],
       [
         "No adjacent members",
@@ -346,6 +384,7 @@ export const quantApplied: Topic[] = [
         "Arrange adults in 4! ways. Choose 2 of 5 gaps and arrange the children. Total = 24 × 10 × 2 = 480.",
         "In how many arrangements of TRAIN are the vowels separated?",
         "72. Arrange T, R, N in 6 ways. Choose 2 of 4 gaps in 6 ways and order A, I in 2 ways.",
+        "Subtract the adjacent fraction 2/6 for the specified pair. 6! × (1 − 2/6) = 480.",
       ],
       [
         "Numbers with digit restrictions",
@@ -354,6 +393,7 @@ export const quantApplied: Topic[] = [
         "Ending in 0 gives 3 × 2 = 6. Ending in 2 gives 2 valid first digits and 2 middle digits, adding 4. Total = 10.",
         "How many three-digit multiples of 5 use distinct digits from 0, 1, 2, 3, 5?",
         "21. Ending in 0 gives 4 × 3 = 12. Ending in 5 gives 3 × 3 = 9.",
+        "Split by last digit. Ending 0 gives 3 × 2, ending 2 gives 2 × 2 after excluding a leading zero. Total 10.",
       ],
       [
         "Circular seating",
@@ -362,6 +402,7 @@ export const quantApplied: Topic[] = [
         "Fix one friend and arrange the other five clockwise. Total = 5! = 120.",
         "Seven friends sit at a round table. How many seatings keep two named friends adjacent, counting rotations once?",
         "240. Treat them as a pair, so there are 6 objects around the circle. Count 5! × 2 internal orders.",
+        "When rotations alone are equivalent, anchor one friend and permute the rest. 5! = 120.",
       ],
       [
         "Distributing identical objects",
@@ -370,6 +411,7 @@ export const quantApplied: Topic[] = [
         "Give one each. Five pens and two dividers remain. Choose 2 divider positions among 7, giving 21.",
         "How many ways can 6 identical tickets go to 3 people if zero is allowed?",
         "28. Choose 2 divider positions among 6 + 2 = 8 slots.",
+        "Positive shares of identical objects use internal gaps. Choose 2 of 7 cuts, giving 7 × 6 / 2 = 21.",
       ],
     ],
   },
@@ -384,6 +426,7 @@ export const quantApplied: Topic[] = [
         "There are 36 pairs. First die values 2 through 6 each have one valid partner, giving 5/36.",
         "Two fair independent dice are rolled. What is the probability of a sum greater than 9?",
         "1/6. Sums 10, 11 and 12 have 3, 2 and 1 outcomes respectively, so 6/36.",
+        "For two fair independent six-sided dice and sum s from 2 to 12, favourable pairs = 6 − |7 − s|. At 8 that gives 5/36.",
       ],
       [
         "At least one success",
@@ -392,6 +435,7 @@ export const quantApplied: Topic[] = [
         "All tails occurs with probability (1/2)³ = 1/8. The answer is 1 − 1/8 = 7/8.",
         "A fair die is rolled twice independently. What is the chance of at least one six?",
         "11/36. Neither roll shows six with probability (5/6)² = 25/36.",
+        "Subtract the single all-tails string from eight equally likely strings. 1 − 1/8 = 7/8.",
       ],
       [
         "Either event with overlap",
@@ -400,6 +444,7 @@ export const quantApplied: Topic[] = [
         "Four kings and 13 hearts share the king of hearts. Probability = (4 + 13 − 1)/52 = 4/13.",
         "Pick an integer uniformly from 1 to 30. What is the chance it is divisible by 3 or 5?",
         "7/15. Count 10 multiples of 3 and 6 of 5, subtract the 2 multiples of 15, then divide 14 by 30.",
+        "Count all 13 hearts then only the 3 outside kings. 16/52 = 4/13.",
       ],
       [
         "Draws without replacement",
@@ -408,6 +453,7 @@ export const quantApplied: Topic[] = [
         "The first chance is 5/8. After a red draw it becomes 4/7. Product = 5/14.",
         "A bag holds 4 red and 6 blue balls. Draw two randomly without replacement. Find the chance of one of each.",
         "8/15. Red then blue or blue then red gives (4 × 6 + 6 × 4)/(10 × 9).",
+        "Cancel across draws before multiplying. (5/8)(4/7) = 5/14 since 4 cancels half of 8.",
       ],
       [
         "Conditional probability",
@@ -416,6 +462,7 @@ export const quantApplied: Topic[] = [
         "Only 15 Java users qualify for the denominator. The answer is 9/15 = 3/5.",
         "Two fair independent dice are rolled. Given that the sum is 8, what is the probability that one die shows 3?",
         "2/5. Of the 5 pairs summing to 8, only (3,5) and (5,3) contain 3.",
+        "Use the group after “among” as denominator. Skip 40 entirely and reduce 9/15 to 3/5.",
       ],
       [
         "Exactly k successes",
@@ -424,6 +471,7 @@ export const quantApplied: Topic[] = [
         "Choose 2 head positions in 6 ways. Every sequence has probability 1/16. Total = 6/16 = 3/8.",
         "A player scores with probability 0.8 on each of 3 independent shots. What is the chance of exactly 2 scores?",
         "0.384. Choose the missed shot in 3 ways and multiply 3 × 0.8² × 0.2.",
+        "For n fair independent tosses use C(n,k)/2ⁿ. Two heads in four gives 6/16 = 3/8.",
       ],
       [
         "Source of an observed outcome",
@@ -432,6 +480,7 @@ export const quantApplied: Topic[] = [
         "A contributes 0.6 × 0.02 = 0.012 and B contributes 0.4 × 0.03 = 0.012. B’s share is 0.012/0.024 = 50%.",
         "Choose a box uniformly from two boxes. Red balls form 1/4 of box A and 3/4 of box B. A random draw is red. What is the chance the box was B?",
         "3/4. Red draws from B have weight 3/8 out of the total 1/8 + 3/8.",
+        "Compare source share × defect rate directly. 60 × 2 equals 40 × 3, so B accounts for half the defects.",
       ],
       [
         "Expected value and marking schemes",
@@ -440,6 +489,7 @@ export const quantApplied: Topic[] = [
         "4 × 1/4 − 1 × 3/4 = 1/4 mark per guess.",
         "A question gives +3 or −1. After eliminating options your chance of being correct is 1/2. What is your expected total for 8 such questions?",
         "8 marks. Each contributes 3/2 − 1/2 = 1 mark on average.",
+        "Average the four equally likely payouts in one line. (4 − 3)/4 = ¼ point per guess.",
       ],
     ],
   },
@@ -454,6 +504,7 @@ export const quantApplied: Topic[] = [
         "If all tickets cost ₹60 the total would be ₹600. Each adult adds ₹30, so (720 − 600)/30 = 4 adults.",
         "A test has 20 attempted questions with +4 for correct and −1 for wrong. The score is 55. How many were correct?",
         "15. If x are correct, 4x − (20 − x) = 55, giving 5x = 75.",
+        "Pretend all tickets are cheap. Each adult adds ₹30, so (720 − 600)/30 = 4 adults.",
       ],
       [
         "Quadratic roots and valid answers",
@@ -462,6 +513,7 @@ export const quantApplied: Topic[] = [
         "w² + 3w − 40 = (w + 8)(w − 5) = 0. The positive width is 5 m.",
         "The product of two consecutive positive integers is 132. Find the smaller integer.",
         "11. Factor x² + x − 132 as (x + 12)(x − 11). Only 11 is positive.",
+        "Look for two positive factors of 40 differing by 3. The pair 5 and 8 gives width 5 m.",
       ],
       [
         "Squares and reciprocal identities",
@@ -470,6 +522,7 @@ export const quantApplied: Topic[] = [
         "Square 11, then subtract twice the product. The answer is 121 − 48 = 73.",
         "If x + 1/x = 5, what is x² + 1/x²?",
         "23. The omitted cross term is 2 × x × 1/x = 2, leaving 25 − 2.",
+        "Use (a + b)² − 2ab directly. 121 − 48 = 73.",
       ],
       [
         "Exponents and logarithms",
@@ -478,6 +531,7 @@ export const quantApplied: Topic[] = [
         "Write 4 as 2² and 32 as 2⁵. Equating exponents gives 2x = 5, hence x = 2.5.",
         "If log base 3 of (x + 1) = 4, find x.",
         "80. Convert to x + 1 = 3⁴ = 81, then subtract 1.",
+        "Match powers of 2. Since 4 = 2² and 32 = 2⁵, x = 5/2.",
       ],
       [
         "Inequalities and integer bounds",
@@ -486,6 +540,7 @@ export const quantApplied: Topic[] = [
         "Subtract 17 to get −3x > −15. Divide by −3 to get x < 5, so the greatest integer is 4.",
         "What is the smallest integer n such that 20 − 4n ≤ 6?",
         "4. Dividing −4n ≤ −14 by −4 gives n ≥ 3.5.",
+        "Solve the equality first. The boundary is 5 and the expression decreases, so the largest allowed integer is 4.",
       ],
     ],
   },
@@ -500,6 +555,7 @@ export const quantApplied: Topic[] = [
         "The first triangle’s third angle is 70°, so the triangles are similar. The second has 2² = 4 times the area.",
         "Two similar triangles have areas 36 cm² and 81 cm². The smaller has a side of 8 cm. Find the corresponding larger side.",
         "12 cm. The length factor is √(81/36) = 3/2. Multiply 8 by 3/2.",
+        "Match the missing angle by 180° − 110° = 70°. Similar triangles square the scale factor, so first:second = 1:4.",
       ],
       [
         "Right triangles and diagonals",
@@ -508,6 +564,7 @@ export const quantApplied: Topic[] = [
         "The horizontal distance is √(13² − 12²) = √25 = 5 m.",
         "A rectangular field is 24 m by 32 m. How far is it diagonally across?",
         "40 m. The sides are 8 times the 3, 4, 5 triple.",
+        "Recognise the 5–12–13 right triangle. The missing leg is 5 m.",
       ],
       [
         "Borders, paths and fencing",
@@ -516,6 +573,7 @@ export const quantApplied: Topic[] = [
         "The inner rectangle is 16 m by 10 m. Path area = 280 − 160 = 120 m².",
         "A 1 m border runs outside a 10 m by 8 m lawn. Find the border area and the fence length along its outer edge.",
         "40 m² and 44 m. The outer rectangle is 12 by 10, giving 120 − 80 and 2 × (12 + 10).",
+        "Inside border of width w has area 2w(L + W − 2w). Here 4 × (20 + 14 − 4) = 120 m².",
       ],
       [
         "Circles, sectors and wheels",
@@ -524,6 +582,7 @@ export const quantApplied: Topic[] = [
         "The sector is one-quarter of the circle. Area = (1/4) × (22/7) × 196 = 154 cm².",
         "A wheel of radius 35 cm rolls without slipping for 200 turns. Using π = 22/7, find the distance in metres.",
         "440 m. Each turn covers 220 cm. Multiply by 200 and divide by 100.",
+        "A right-angle sector is a quarter circle. Halve the radius before squaring to get π × 7² = 154 cm².",
       ],
       [
         "Volume, capacity and recasting",
@@ -532,6 +591,7 @@ export const quantApplied: Topic[] = [
         "The volume is 160,000 cm³. Divide by 1,000 to get 160 litres.",
         "A solid cylinder of radius 6 cm and height 8 cm is recast into cones of radius 3 cm and height 8 cm. How many complete cones?",
         "12 cones. Divide the cylinder volume 288π by each cone’s 24π cm³.",
+        "Convert to decimetres first. One cubic decimetre is one litre, so 8 × 5 × 4 = 160 L.",
       ],
       [
         "Painted and exposed surfaces",
@@ -540,6 +600,7 @@ export const quantApplied: Topic[] = [
         "Base = 5 × 3 = 15. The walls add 2 × 2 × (5 + 3) = 32. Total = 47 m².",
         "Four walls of an 8 m by 5 m room are 3 m high. Exclude a door of area 2 m² and two windows of 1.5 m² each. How much area needs paint?",
         "73 m². The walls cover 2 × (8 + 5) × 3 = 78 m². Subtract 5 m² of openings.",
+        "Open box area = base + rim perimeter × height. 15 + 16 × 2 = 47 m².",
       ],
     ],
   },
@@ -554,6 +615,7 @@ export const quantApplied: Topic[] = [
         "In thousands, 95 − 18 − 22 − 31 = 24. Multiply by 1,000 to get 24,000 units.",
         "A table lists hires in tech, sales and support. Total hires were 480, tech was 40% and sales was 138. Find support hires.",
         "150. Tech accounts for 192. Support accounts for 480 − 192 − 138.",
+        "Pair 18 + 22 into 40. Then 95 − 40 − 31 = 24 thousands, or 24,000 units.",
       ],
       [
         "Bar charts and growth rates",
@@ -562,6 +624,7 @@ export const quantApplied: Topic[] = [
         "A grows 30/120 = 25%. B grows 24/80 = 30%, so B grows faster.",
         "Bars show applications at X rising from 400 to 460 and Y from 250 to 300. Which has greater percentage growth and by how many percentage points?",
         "Y by 5 percentage points. Y grows 50/250 = 20%, while X grows 60/400 = 15%.",
+        "Compare growth fractions by cancellation. 30/120 = ¼ versus 24/80 = 3/10. B wins at 30%.",
       ],
       [
         "Pie charts and sector angles",
@@ -570,6 +633,7 @@ export const quantApplied: Topic[] = [
         "72/360 = 1/5. Travel costs ₹45,000/5 = ₹9,000.",
         "A 108° slice represents 270 students. How many students are in a 60° slice of the same pie?",
         "150. The pie has 270 × 360/108 = 900 students, and 60° represents 1/6 of them.",
+        "Use angle/360 as a simple fraction. 72° is one fifth, so travel costs ₹9,000.",
       ],
       [
         "Line graphs and successive changes",
@@ -578,6 +642,7 @@ export const quantApplied: Topic[] = [
         "Overall growth is 35/100 = 35%. April grew 45/90 = 50%, exceeding February’s 20% rise.",
         "Annual output over four successive years is 240, 300, 285 and 330 tonnes. What is the mean annual change in tonnes?",
         "30 tonnes per year. Net change is 330 − 240 = 90 across three intervals.",
+        "For overall growth use endpoints only, 135/100 − 1 = 35%. Compare only rising legs. April’s 45/90 = 50% beats February’s 20%.",
       ],
       [
         "Combined pass or conversion rates",
@@ -586,6 +651,7 @@ export const quantApplied: Topic[] = [
         "Pass counts are 80 and 100. The combined rate is 180/300 = 60%.",
         "A recruits 20% of 300 candidates and B recruits 35% of 200. The groups are disjoint. What is the overall recruitment rate?",
         "26%. There are 60 + 70 = 130 hires among 500 candidates.",
+        "Start at the larger group’s rate and add the other group’s weight times the gap. 50% + (1/3) × 30 percentage points = 60%.",
       ],
       [
         "Two charts with different totals",
@@ -594,6 +660,7 @@ export const quantApplied: Topic[] = [
         "Engineering accounts for 480 applicants and 144 hires. The hiring rate is 144/480 = 30%.",
         "A branch has 25% of 800 registrations and 30% of 500 attendees. What fraction of its registrants attended?",
         "75%. This branch had 200 registrations and 150 attendees, giving 150/200.",
+        "Multiply the overall hire rate by the ratio of engineering shares. (240/1200) × (60/40) = 30%.",
       ],
       [
         "Cumulative frequency tables",
@@ -602,6 +669,7 @@ export const quantApplied: Topic[] = [
         "Remove those below 40 from those below 60. The result is 51 − 18 = 33.",
         "Of 200 students, 35 scored below 30 and 155 below 70. What percentage scored at least 30 but below 70?",
         "60%. The interval contains 155 − 35 = 120 of 200 students.",
+        "For [40,60) subtract the two below-threshold counts. 51 − 18 = 33. Ignore 76.",
       ],
       [
         "Caselets and overlapping groups",
@@ -610,6 +678,7 @@ export const quantApplied: Topic[] = [
         "At least one = 85. Adding both language totals counts the overlap twice, so both = 60 + 50 − 85 = 25.",
         "Of 150 candidates, 90 pass maths, 80 pass English and 20 pass neither. How many pass exactly one?",
         "90. At least one = 130 and both = 90 + 80 − 130 = 40. Subtract 40 from 130.",
+        "Double counting = sum of group sizes + neither − total. 60 + 50 + 15 − 100 = 25.",
       ],
     ],
   },

@@ -195,7 +195,7 @@ function Week({ now }: { now: Date }) {
             const logged = activity(data.log[dayKey(date)]);
             return <div key={i} className="flex flex-col items-center gap-2" title={`${longDate(date)} · ${logged} logged`}>
               <span className="text-[11px] text-muted-foreground">{"MTWTFSS"[i]}</span>
-              <span className={cn("grid size-7 place-items-center rounded-full text-xs font-medium", logged ? "bg-brand text-white" : "bg-muted text-muted-foreground", today && "ring-1 ring-primary ring-offset-2 ring-offset-card")}>
+              <span className={cn("grid size-7 place-items-center rounded-full text-xs font-medium", logged ? "bg-brand text-white dark:text-primary-foreground" : "bg-muted text-muted-foreground", today && "ring-1 ring-primary ring-offset-2 ring-offset-card")}>
                 {logged ? <Check className="size-3.5" /> : date.getDate()}
               </span>
             </div>;

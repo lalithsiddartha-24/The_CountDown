@@ -52,54 +52,53 @@
   --sky-fade: #e8f1ff;
 }
 
-/* Keep the blue brand distinct from the quieter slate reading surfaces.
-   Filled controls use cobalt. Links need a lighter blue against dark glass. */
+/* Warm graphite glass with separate colours for filled actions and text. */
 .dark {
   color-scheme: dark;
-  --background: #0c0f15;
-  --foreground: #f2f5fb;
-  --card: #191d26;
-  --popover: #202532;
-  --sidebar: #11141c;
-  --primary: #95b9ff;
-  --primary-foreground: #0d1a32;
-  --brand: #486bea;
-  --brand-text: #a2c2ff;
-  --secondary: #2b3240;
-  --secondary-foreground: #e4ebfb;
-  --muted: #252b36;
-  --muted-foreground: #acb5c7;
-  --accent: #203255;
+  --background: #0e0e0d;
+  --foreground: #f8f6f1;
+  --card: #1c1c1a;
+  --popover: #262622;
+  --sidebar: #141413;
+  --primary: #f4cd93;
+  --primary-foreground: #291d0e;
+  --brand: #e5b673;
+  --brand-text: #f4cf99;
+  --secondary: #34332f;
+  --secondary-foreground: #f6eedf;
+  --muted: #292926;
+  --muted-foreground: #bdb9b1;
+  --accent: #403323;
   --destructive: #ff998f;
-  --border: rgb(195 210 239 / 13%);
-  --input: #455063;
-  --ink: #7e8ba1;
-  --ring: #80adff;
+  --border: rgb(244 227 202 / 13%);
+  --input: #58554e;
+  --ink: #999387;
+  --ring: #f6c779;
   --success: #65dbaf;
   --warning: #ffc079;
-  --chart-1: #82adff;
+  --chart-1: #f6cb8b;
   --chart-2: #65d9b4;
-  --chart-3: #b9a0ff;
+  --chart-3: #d9b3df;
   --chart-4: #ffb675;
   --chart-5: #f39eca;
-  --sky: #111d3c;
-  --mist: #697dbf;
+  --sky: #1a1718;
+  --mist: #986858;
   --sun: #fff5da;
-  --sky-fade: #16233f;
-  --shadow-btn: inset 0 1px #ffffff38, 0 3px 14px -4px #275fff80;
-  --shadow-card: 0 0 0 1px var(--border), inset 0 1px 0 #ffffff0a, 0 12px 36px -14px #03050970;
+  --sky-fade: #261f1c;
+  --shadow-btn: inset 0 1px #ffffff38, 0 3px 14px -4px #ecb26932;
+  --shadow-card: 0 0 0 1px var(--border), inset 0 1px 0 #ffffff0a, 0 12px 36px -14px #05040270;
 }
 
 /* Light grazes the edges of the glass. The solid palette above is the fallback. */
 .dark body {
-  background-image: radial-gradient(ellipse 70% 34rem at 70% -10rem, #203257, transparent);
+  background-image: radial-gradient(ellipse 70% 34rem at 70% -10rem, #3b2f23, transparent);
 }
 .dark [data-slot="card"], .dark aside nav a[aria-current], .dark .course-tile {
-  background-image: linear-gradient(125deg, #d4e1ff0b, transparent 44%, #ffffff02);
+  background-image: linear-gradient(125deg, #fff0d80b, transparent 44%, #ffffff02);
 }
 .dark aside nav a[aria-current] {
-  background-image: linear-gradient(105deg, #487eff24, transparent);
-  box-shadow: inset 0 0 0 1px #7cafff2e;
+  background-image: linear-gradient(105deg, #ffbf6824, transparent);
+  box-shadow: inset 0 0 0 1px #ffd4932e;
 }
 .dark .countdown { box-shadow: var(--shadow-card); }
 .dark .countdown::after {
@@ -133,8 +132,8 @@
 /* A round moon sits behind the responsive, horizontally stretched ridgelines. */
 .dark .summit {
   background:
-    radial-gradient(ellipse 35% 86% at 89% 76%, #faad9fbd, transparent 72%),
-    linear-gradient(var(--sky), #344f92 33%, var(--mist) 64%, #b6a6dd 84%);
+    radial-gradient(ellipse 35% 86% at 89% 76%, #f8b96abd, transparent 72%),
+    linear-gradient(var(--sky), #593d38 33%, var(--mist) 64%, #d6a375 84%);
 }
 .dark .summit::before {
   content: "";
@@ -295,7 +294,7 @@
   mask-image: linear-gradient(transparent, black 23%);
 }
 .dark .welcome {
-  background: radial-gradient(ellipse 65% 75% at 50% 100%, #334e93a1, transparent),
+  background: radial-gradient(ellipse 65% 75% at 50% 100%, #81471c61, transparent),
               linear-gradient(var(--background), var(--sky) 92%);
 }
 .dark .welcome .summit {

@@ -165,3 +165,16 @@ test("Core CS history follows lesson dates while activity keeps earlier manual w
   assert.deepEqual(items(data.log[second]), [["cs", 1]]);
   assert.deepEqual(items({ ...manual, theory: 1 }), [["cs", 3]]);
 });
+
+test("each lesson, review and mock has a distinct exam shortcut", () => {
+  for (const item of exercises) {
+    assert.ok(item.shortcut.trim().length >= 12, item.key);
+    for (const field of [item.answer, item.lesson?.solution, item.lesson?.method]) {
+      assert.notEqual(item.shortcut.trim(), field?.trim(), item.key);
+    }
+    if (item.key.startsWith("review:")) {
+      const original = patterns.find((pattern) => pattern.key === item.key.slice(7));
+      assert.equal(item.shortcut, original?.shortcut, item.key);
+    }
+  }
+});
