@@ -215,7 +215,7 @@ export function ProjectsCard({ now }: { now: Date }) {
                       <li key={t}>
                         <button
                           type="button"
-                          aria-pressed={on}
+                          aria-pressed={on} data-milestone
                           onClick={() => {
                             toggle(name, i);
                             if (!on) toast.success("Milestone completed", { description: `${name}, step ${i + 1}: ${t}` });

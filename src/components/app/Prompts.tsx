@@ -159,9 +159,9 @@ export function Prompts({ now }: { now: Date }) {
                 {copied === "ok" ? "Copied" : copied === "select" ? "Press Ctrl+C" : "Copy"}
               </Button>
             </div>
-            <pre
+            <pre key={tab}
               ref={pre}
-              className="max-h-[460px] overflow-auto bg-surface p-4 font-sans text-sm leading-6 break-words whitespace-pre-wrap"
+              className="enter-content max-h-[460px] overflow-auto bg-surface p-4 font-sans text-sm leading-6 break-words whitespace-pre-wrap"
             >
               {text}
             </pre>

@@ -1,5 +1,6 @@
 "use client";
 
+import { RouteIndicator, SpatialFeedback } from "./Interaction";
 import { PanelLeftClose, PanelLeftOpen, ChartNoAxesColumn, Calculator, CodeXml, FolderKanban, GraduationCap, Sparkles, CalendarDays, Layers, Ellipsis } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -62,6 +63,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </main>
         </div>
         <MobileTabs />
+        <SpatialFeedback />
       </div>
     </NowContext.Provider>
   );
@@ -83,7 +85,8 @@ function Sidebar({ now, compact, toggle }: { now: Date; compact: boolean; toggle
           {compact ? <PanelLeftOpen /> : <PanelLeftClose />}
         </Button>
       </div>
-      <nav className="mt-8 mb-8 space-y-8" aria-label="Pages">
+      <nav className="relative mt-8 mb-8 flex flex-col gap-8" aria-label="Pages">
+        <RouteIndicator />
         {[
           { name: "Workspace", links: [NAV[0], NAV[6], NAV[7]] },
           { name: "Study plans", links: NAV.slice(1, 6) },
@@ -141,6 +144,7 @@ function MobileTabs() {
   const tab = "flex min-w-0 flex-col items-center gap-1 py-3 text-[11px] font-medium text-muted-foreground";
   return (
     <nav aria-label="Pages" className="mobile-glass fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <RouteIndicator mobile />
       {NAV.slice(0, 4).map(({ href, label, Icon }) => (
         <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}
           className={cn(tab, isActive(href) && "font-semibold text-primary")}>

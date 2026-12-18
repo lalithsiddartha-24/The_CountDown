@@ -175,7 +175,9 @@
 }
 
 .side-link { position: relative; white-space: nowrap; }
-.side-link[aria-current]::before {
+.route-marker {
+  pointer-events: none;
+  z-index: 1;
   content: "";
   position: absolute;
   left: 0;
@@ -231,7 +233,7 @@
 .clock > div { position: relative; display: grid; justify-items: center; gap: 8px; min-width: 52px; }
 .clock > div:first-child { font-size: 48px; letter-spacing: -.06em; color: var(--heading); min-width: 3ch; }
 .clock > div > :last-child { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-.clock > div + div::before {
+.clock > div:not(:first-child)::before {
   content: ":";
   position: absolute;
   right: calc(100% + clamp(12px, 1.5vw, 24px));
@@ -239,9 +241,9 @@
   font-size: .8em;
   color: var(--ink);
 }
-@keyframes tick { from { opacity: .68; } }
+@keyframes tick { from { opacity: .55; transform: translateY(-3px); } }
 .clock .font-mono { animation: tick 160ms ease-out; }
-.timeline { width: 40%; }
+
 .welcome .countdown { border-radius: var(--radius-xl); justify-content: center; }
 .dashboard-grid {
   display: grid;
@@ -276,10 +278,10 @@
   .clock { justify-content: space-between; gap: 12px; font-size: 21px; }
   .clock > div { min-width: 0; flex: 1; }
   .clock > div:first-child { font-size: 32px; }
-  .clock > div + div::before { right: calc(100% + 6px); }
+  .clock > div:not(:first-child)::before { right: calc(100% + 6px); }
   .clock > div > :last-child { font-size: 11px; letter-spacing: .02em; }
   .timeline { width: 100%; }
-  .timeline > div:nth-child(2) { margin-block: 8px; }
+
 }
 @media (max-width: 360px) {
   .study-row { padding-inline: 12px; }
@@ -307,4 +309,105 @@
     transition: height 180ms ease, content-visibility 180ms allow-discrete;
   }
   details[open]::details-content { height: auto; }
+}
+
+/* The instrument face and the shader use the same 380 × 240 coordinate space. */
+.countdown:has(.orbit) {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--surface);
+  padding: 0 clamp(24px, 3vw, 48px);
+  min-height: 224px;
+  gap: 12px;
+}
+.countdown:has(.orbit)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg,#ffffff09 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 46% 85% at 78% 50%, black, transparent);
+}
+.countdown:has(.orbit) .time-panel { width: min(52%, 460px); }
+.time-panel .timeline { margin-top: 24px; width: 100%; }
+.orbit {
+  position: relative;
+  flex: none;
+  width: min(45%, 380px);
+  aspect-ratio: 380 / 240;
+  background: radial-gradient(ellipse closest-side, #ffffff14, transparent);
+}
+.orbit svg, .orbit canvas { position: absolute; inset: 0; margin: auto; width: 100%; }
+.orbit canvas { width: 41.05263%; visibility: hidden; }
+.orbit.rendered canvas { visibility: visible; }
+.rendered .static-globe { visibility: hidden; }
+.orbit-front { z-index: 1; }
+.track-a { transform: rotate(calc(-19deg + var(--turn, 0deg))); }
+.track-b { transform: rotate(calc(25deg + var(--bank, 0deg))); }
+@media (min-width:721px) {
+  .countdown:has(.orbit) .clock { justify-content: space-between; gap: 0; font-size: clamp(28px, 2.6vw, 38px); }
+  .countdown:has(.orbit) .clock > div:first-child { font-size: clamp(50px, 4.3vw, 64px); }
+  .countdown:has(.orbit) .clock > div:not(:first-child)::before { display: none; }
+  .countdown:has(.orbit) .clock > i { align-self: end; margin-bottom: 28px; font: 24px/1 var(--font-geist-mono); color: var(--ink); }
+}
+.welcome .clock > i { display: none; }
+@media (max-width:720px) {
+  .countdown:has(.orbit) { display: block; min-height: 0; padding: 16px; }
+  .countdown:has(.orbit) .time-panel { width: 100%; }
+  .countdown:has(.orbit) p { flex-direction: column; align-items: start; justify-content: center; height: 64px; margin-bottom: 12px; }
+  .time-panel .timeline { margin-top: 16px; }
+  .orbit { position: absolute; width: min(38%, 144px); top: 10px; right: 8px; }
+  .clock > i { display: none; }
+}
+
+.mobile-marker { width: 24px; height: 2px; }
+.side-link[aria-current], .ring-summary button[data-highlight=true] {
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+  background-color: var(--accent);
+}
+.ring-summary { display: grid; align-items: center; gap: 16px; grid-template-columns: minmax(145px, 43%) minmax(0,1fr); }
+.ring-summary svg { margin: auto; width: min(100%, 224px); filter: drop-shadow(0 2px 1px #0008); }
+.ring-summary circle { transition: stroke 180ms, stroke-dashoffset 480ms; }
+@media (max-width: 560px) {
+  .ring-summary { grid-template-columns: 1fr; }
+  .ring-summary svg { width: 172px; }
+}
+.formula { border-left: 2px solid var(--ink); }
+[data-slot="button"]:active { transition-duration: 120ms; }
+.spatial, .course-tile { position: relative; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .side-link svg { transition: transform 180ms; }
+  .side-link:hover svg { transform: translateX(2px); }
+  .spatial, .course-tile {
+    transition: transform 270ms cubic-bezier(.2,.85,.35,1.12), box-shadow 200ms, border-color 180ms, background-color 180ms;
+  }
+  .tracking {
+    transform: perspective(1400px) translateY(-2px) rotateX(var(--pitch)) rotateY(var(--yaw));
+    box-shadow: var(--shadow-card), 0 8px 20px #0005;
+  }
+  .tracking::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0 10px auto;
+    height: 1px;
+    background: radial-gradient(ellipse 38% 2px at var(--highlight) 0, #ffffff50, transparent);
+  }
+}
+@keyframes draw-check { from { stroke-dashoffset: 25; } to { stroke-dashoffset: 0; } }
+@keyframes ripple { from { box-shadow: 0 0 0 1px #34d39999; } to { box-shadow: 0 0 0 10px transparent; } }
+@keyframes bookmark { 50% { transform: translateY(-2px) scale(1.09); } }
+.stat-change { display: inline-block; }
+@media (prefers-reduced-motion:no-preference) {
+  .stat-change { animation: tick 220ms ease-out; }
+  .lucide-check path { stroke-dasharray: 25; animation: draw-check 240ms ease-out; }
+  [aria-current=date] .active-day .lucide-check,
+  [data-milestone][aria-pressed=true]:focus > :first-child {
+    animation: ripple 660ms ease-out;
+  }
+  [aria-pressed=true]:focus .lucide-bookmark { animation: bookmark 210ms ease-out; }
+  [aria-expanded=true] + .enter-content, [aria-expanded=true] + :is(ul,div):not([hidden]) {
+    animation: enter-content 220ms ease-out;
+  }
 }

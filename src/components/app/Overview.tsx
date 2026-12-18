@@ -74,7 +74,7 @@ function Kpi({
   children?: ReactNode;
 }) {
   return (
-    <Card size="sm" className="gap-2">
+    <Card size="sm" className="spatial gap-2">
       <CardHeader>
         <CardDescription className="eyebrow flex items-center gap-2 [&_svg]:size-3.5">
           {icon}

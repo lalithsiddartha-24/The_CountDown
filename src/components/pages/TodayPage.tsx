@@ -133,7 +133,7 @@ export function TodayPage() {
           <CalendarDays className="hidden size-4 sm:block" />{longDate(now)}
         </time>
       </header>
-      <Card className="gap-0 py-0">
+      <Card className="spatial gap-0 py-0">
         <Countdown timeline={{ start: data.start, now }} />
         <dl className="grid grid-cols-4 divide-x border-t py-4" aria-label="Daily overview">
           {metrics.map(({ label, value, icon: Icon, tone }) => (
@@ -141,7 +141,7 @@ export function TodayPage() {
               <dt className="flex items-center gap-1.5 text-[11px] text-muted-foreground min-[375px]:text-xs md:text-sm">
                 <Icon className={cn("size-4 max-sm:hidden", tone)} />{label}
               </dt>
-              <dd className="font-mono text-lg font-medium">{value}</dd>
+              <dd className="font-mono text-lg font-medium"><span className="stat-change" key={value}>{value}</span></dd>
             </div>
           ))}
         </dl>
@@ -179,7 +179,7 @@ export function TodayPage() {
                         <span className={complete ? "text-success" : "text-muted-foreground"}>
                           {complete ? "Done" : left ? `${left} left` : started ? "No tasks" : "Not started"}
                         </span>
-                        <span className="font-mono">{percent}%</span>
+                        <span className="stat-change font-mono" key={percent}>{percent}%</span>
                       </div>
                       <PaceBar value={progress} color={complete ? "var(--success)" : "var(--primary)"} className="h-1" />
                     </div>
@@ -221,7 +221,7 @@ function Week({ now }: { now: Date }) {
   const done = overall(data, now).done;
   const monday = addDays(now, -((now.getDay() + 6) % 7));
   return (
-    <Card className="gap-4 [--card-spacing:--spacing(5)]">
+    <Card className="spatial gap-4 [--card-spacing:--spacing(5)]">
       <CardContent>
         <h2 className="text-base font-semibold">Weekly activity</h2>
         <div className="my-5 flex justify-between gap-1">
@@ -231,7 +231,7 @@ function Week({ now }: { now: Date }) {
             const logged = activity(data.log[dayKey(date)]);
             return <div key={i} className="flex flex-col items-center gap-2" aria-current={today ? "date" : undefined} title={`${longDate(date)} · ${logged} logged`}>
               <span className="text-[11px] text-muted-foreground">{"MTWTFSS"[i]}</span>
-              <span className={cn("grid size-7 place-items-center rounded-full text-xs font-medium", logged ? "bg-success/15 text-success" : date > now ? "border border-dashed text-muted-foreground" : "bg-muted text-muted-foreground", today && "ring-1 ring-primary ring-offset-2 ring-offset-card")}>
+              <span className={cn("grid size-7 place-items-center rounded-full text-xs font-medium", logged ? "active-day bg-success/15 text-success" : date > now ? "border border-dashed text-muted-foreground" : "bg-muted text-muted-foreground", today && "ring-1 ring-primary ring-offset-2 ring-offset-card")}>
                 {logged ? <Check aria-label="Activity logged" className="check-in size-3.5" /> : date.getDate()}
               </span>
             </div>;

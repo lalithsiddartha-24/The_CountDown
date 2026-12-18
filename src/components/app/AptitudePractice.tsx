@@ -138,7 +138,7 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
             />
           </label>
           {revealed && (
-            <div role="status" className="space-y-2 rounded-xl bg-muted p-4">
+            <div role="status" className="enter-content space-y-2 rounded-xl bg-muted p-4">
               <div className="eyebrow text-muted-foreground">Solution · {item.title}</div>
               <p>{item.answer}</p>
               {blind && (lesson ? <WorkedExample item={item} /> : <Shortcut text={item.shortcut} />)}
@@ -170,7 +170,7 @@ function ExerciseRow({ item, index, open, onOpen, blind, showTopic, headingRef, 
 
 function Shortcut({ text }: { text: string }) {
   return (
-    <div className="space-y-2 rounded-xl border bg-surface px-4 py-3">
+    <div className="formula space-y-2 rounded-xl border bg-surface px-4 py-3">
       <h4 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <Zap className="size-4" /> Exam shortcut
       </h4>
