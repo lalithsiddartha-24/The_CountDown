@@ -10,17 +10,19 @@ const latitudes = Array.from({ length: 31 }, (_, i) => {
   return `M${-x} ${y} Q0 ${y + x * .46} ${x} ${y}`;
 }).join(" ");
 
-export function Orbit({ elapsed }: { elapsed: number }) {
+export function Orbit({ elapsed }: { elapsed?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
-  const angle = elapsed * 2 * Math.PI;
+  const angle = (elapsed ?? 0) * 2 * Math.PI;
   useEffect(() => {
     const host = ref.current!;
-    const media = matchMedia("(min-width: 721px) and (prefers-reduced-motion: no-preference)");
+    const story = host.closest<HTMLElement>(".welcome");
+    const media = matchMedia((story ? "" : "(min-width: 721px) and ") + "(prefers-reduced-motion: no-preference)");
     let cleanup: (() => void) | undefined;
     let generation = 0;
     function setup() {
-      cleanup?.(); cleanup = undefined;
+      cleanup?.();
+      cleanup = undefined;
       const version = ++generation;
       if (!media.matches) return;
       void import("./orbit-renderer").then(({ mountGlobe }) => {
@@ -31,7 +33,15 @@ export function Orbit({ elapsed }: { elapsed: number }) {
         if (!globe) { canvas.remove(); return; }
 
         let x = 0, y = 0, tx = 0, ty = 0, time = 0, last = 0, frame = 0;
-        let visible = false;
+        let visible = false, lost = false, scroll = 0;
+        const readScroll = () => {
+          const span = story ? story.offsetHeight - innerHeight : 480;
+          scroll = Math.min(1, Math.max(0, scrollY / Math.max(1, span)));
+        };
+        readScroll();
+        let position = scroll;
+        window.addEventListener("scroll", readScroll, { passive: true });
+        window.addEventListener("resize", readScroll);
         const draw = (now: number) => {
           const dt = Math.min((now - last) / 1000, .05);
           last = now;
@@ -39,9 +49,8 @@ export function Orbit({ elapsed }: { elapsed: number }) {
           const ease = 1 - Math.exp(-6 * dt);
           x += (tx - x) * ease;
           y += (ty - y) * ease;
-          globe.draw(x, y, time);
-          host.style.setProperty("--turn", (Math.sin(time * .23) * 5 + x * 6) + "deg");
-          host.style.setProperty("--bank", (Math.sin(time * .15) * 9 + y * 7) + "deg");
+          position += (scroll - position) * (1 - Math.exp(-12 * dt));
+          globe.draw(x, y, time, position, elapsed ?? -1);
           frame = requestAnimationFrame(draw);
         };
         const sync = () => {
@@ -50,7 +59,7 @@ export function Orbit({ elapsed }: { elapsed: number }) {
           host.classList.toggle("rendered", running);
           if (running) frame = requestAnimationFrame(draw);
         };
-        let lost = false;
+
         const onLoss = () => { lost = true; sync(); };
         const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
         const move = (e: PointerEvent) => {
@@ -66,6 +75,8 @@ export function Orbit({ elapsed }: { elapsed: number }) {
         document.addEventListener("visibilitychange", sync);
         observer.observe(host);
         cleanup = () => {
+          window.removeEventListener("scroll", readScroll);
+          window.removeEventListener("resize", readScroll);
           observer.disconnect();
           cancelAnimationFrame(frame);
           host.removeEventListener("pointermove", move);
@@ -81,7 +92,7 @@ export function Orbit({ elapsed }: { elapsed: number }) {
     setup();
     media.addEventListener("change", setup);
     return () => { generation++; media.removeEventListener("change", setup); cleanup?.(); };
-  }, []);
+  }, [elapsed]);
 
   return (
     <div className="orbit" ref={ref} aria-hidden="true">
@@ -93,8 +104,10 @@ export function Orbit({ elapsed }: { elapsed: number }) {
         </defs>
         <circle r="106" stroke="#808080" strokeDasharray="1 4.55" strokeWidth="4" opacity=".58" />
         <circle r="98" stroke="#434343" />
-        <circle r="98" pathLength="1" stroke="var(--primary)" strokeWidth="2" strokeDasharray={`${elapsed} 1`} transform="rotate(-90)" />
-        <circle cx={98*Math.sin(angle)} cy={-98*Math.cos(angle)} r="4" fill="var(--primary)" stroke="#111" />
+        {elapsed !== undefined && <>
+          <circle r="98" pathLength="1" stroke="var(--primary)" strokeWidth="2" strokeDasharray={`${elapsed} 1`} transform="rotate(-90)" />
+          <circle cx={98*Math.sin(angle)} cy={-98*Math.cos(angle)} r="4" fill="var(--primary)" stroke="#111" />
+        </>}
         <ellipse className="track-a" rx="168" ry="43" stroke="#828487" />
         <ellipse className="track-b" rx="142" ry="62" stroke="#55585a" />
         <g className="static-globe">

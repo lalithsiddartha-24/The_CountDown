@@ -1,3 +1,5 @@
+import { SmoothScroll } from "@/components/shell/SmoothScroll";
+import "lenis/dist/lenis.css";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -15,6 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html data-scroll-behavior="smooth" lang="en" className={cn("dark antialiased", GeistSans.variable, GeistMono.variable)}>
       <body className="min-h-screen font-sans">
+        <SmoothScroll />
         <TooltipProvider>{children}</TooltipProvider>
         <Toaster position="bottom-right" />
       </body>
