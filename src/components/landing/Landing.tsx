@@ -1,5 +1,6 @@
 "use client";
 
+import { DepthField } from "../shell/DepthField";
 import { ArrowDown, ArrowRight, Calculator, CodeXml, FolderKanban, GraduationCap, Layers } from "lucide-react";
 import Link from "next/link";
 import { Brand } from "@/components/app/Brand";
@@ -25,6 +26,7 @@ export function Landing() {
 
   return (
     <div className="welcome">
+      <DepthField />
       <header className="intro-nav">
         <Brand href="/welcome" />
         <div className="flex items-center gap-3">

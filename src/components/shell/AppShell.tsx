@@ -1,5 +1,6 @@
 "use client";
 
+import { DepthField } from "./DepthField";
 import { RouteIndicator, SpatialFeedback } from "./Interaction";
 import { PanelLeftClose, PanelLeftOpen, ChartNoAxesColumn, Calculator, CodeXml, FolderKanban, GraduationCap, Sparkles, CalendarDays, Layers, Ellipsis } from "lucide-react";
 import Link from "next/link";
@@ -53,7 +54,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <NowContext.Provider value={now}>
-      <div className={cn("min-h-screen lg:grid transition-[grid-template-columns] duration-200", compact ? "lg:grid-cols-[72px_minmax(0,1fr)]" : "lg:grid-cols-[232px_minmax(0,1fr)]")}>
+      <div className={cn("isolate min-h-screen lg:grid transition-[grid-template-columns] duration-200", compact ? "lg:grid-cols-[72px_minmax(0,1fr)]" : "lg:grid-cols-[232px_minmax(0,1fr)]")}>
+        {(path === "/" || path === "/progress") && <DepthField />}
         <Sidebar now={now} compact={compact} toggle={() => setCompact(!compact)} />
         <div className="min-w-0">
           <MobileTop />
