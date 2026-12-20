@@ -133,7 +133,7 @@ export function TodayPage() {
           <CalendarDays className="hidden size-4 sm:block" />{longDate(now)}
         </time>
       </header>
-      <Card className="spatial gap-0 py-0">
+      <Card className="gap-0 py-0">
         <Countdown timeline={{ start: data.start, now }} />
         <dl className="grid grid-cols-4 divide-x border-t py-4" aria-label="Daily overview">
           {metrics.map(({ label, value, icon: Icon, tone }) => (
@@ -221,7 +221,7 @@ function Week({ now }: { now: Date }) {
   const done = overall(data, now).done;
   const monday = addDays(now, -((now.getDay() + 6) % 7));
   return (
-    <Card className="spatial gap-4 [--card-spacing:--spacing(5)]">
+    <Card className="gap-4 [--card-spacing:--spacing(5)]">
       <CardContent>
         <h2 className="text-base font-semibold">Weekly activity</h2>
         <div className="my-5 flex justify-between gap-1">

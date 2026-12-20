@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 import type Lenis from "lenis";
 
 export function SmoothScroll() {
-  const path = usePathname();
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion:no-preference) and (pointer:fine)");
     let instance: Lenis | undefined;
@@ -33,6 +31,6 @@ export function SmoothScroll() {
       motion.removeEventListener("change", setup);
       instance?.destroy();
     };
-  }, [path]);
+  }, []);
   return null;
 }

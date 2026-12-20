@@ -17,10 +17,12 @@ export function Orbit({ elapsed }: { elapsed?: number }) {
   useEffect(() => {
     const host = ref.current!;
     const story = host.closest<HTMLElement>(".welcome");
-    const media = matchMedia((story ? "" : "(min-width: 721px) and ") + "(prefers-reduced-motion: no-preference)");
+    // The workspace uses the SVG timeline without starting a WebGL render loop.
+    if (!story) return;
+    const media = matchMedia("(prefers-reduced-motion: no-preference)");
     let cleanup: (() => void) | undefined;
     let generation = 0;
-    function setup() {
+    const setup = () => {
       cleanup?.();
       cleanup = undefined;
       const version = ++generation;
@@ -35,7 +37,7 @@ export function Orbit({ elapsed }: { elapsed?: number }) {
         let x = 0, y = 0, tx = 0, ty = 0, time = 0, last = 0, frame = 0;
         let visible = false, lost = false, scroll = 0;
         const readScroll = () => {
-          const span = story ? story.offsetHeight - innerHeight : 480;
+          const span = story.offsetHeight - innerHeight;
           scroll = Math.min(1, Math.max(0, scrollY / Math.max(1, span)));
         };
         readScroll();
@@ -88,7 +90,8 @@ export function Orbit({ elapsed }: { elapsed?: number }) {
           canvas.remove();
         };
       }).catch(() => { /* The SVG remains usable if the optional chunk fails. */ });
-    }
+    };
+
     setup();
     media.addEventListener("change", setup);
     return () => { generation++; media.removeEventListener("change", setup); cleanup?.(); };

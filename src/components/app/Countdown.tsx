@@ -1,6 +1,5 @@
 "use client";
 
-import { DepthField } from "../shell/DepthField";
 import { Fragment, useSyncExternalStore } from "react";
 import { Orbit } from "./Orbit";
 import { DEADLINE } from "@/lib/config";
@@ -25,7 +24,6 @@ export function Countdown({ timeline }: { timeline?: { start: string; now: Date 
     daysBetween(start, timeline.now) / Math.max(1, daysBetween(start, deadline())))) : 0;
   return (
     <section className="countdown" aria-label="Placement countdown">
-      {start && <DepthField compact />}
       <div className="time-panel">
         <p className="mb-3 flex flex-wrap items-center justify-between gap-1 text-sm font-medium">Campus placements <span className="text-xs text-muted-foreground">{target}</span></p>
         <Clock />

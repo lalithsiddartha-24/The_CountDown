@@ -1,5 +1,6 @@
 "use client";
 
+import { SmoothScroll } from "../shell/SmoothScroll";
 import { DepthField } from "../shell/DepthField";
 import { ArrowDown, ArrowRight, Calculator, CodeXml, FolderKanban, GraduationCap, Layers } from "lucide-react";
 import Link from "next/link";
@@ -26,6 +27,7 @@ export function Landing() {
 
   return (
     <div className="welcome">
+      <SmoothScroll />
       <DepthField />
       <header className="intro-nav">
         <Brand href="/welcome" />

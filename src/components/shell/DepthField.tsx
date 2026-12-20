@@ -2,9 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-// The same folded surface is projected into the page and the compact clock.
 // Keeping this independent of the gyroscope avoids a second WebGL context.
-export function DepthField({ compact = false }: { compact?: boolean }) {
+export function DepthField() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -22,7 +21,7 @@ export function DepthField({ compact = false }: { compact?: boolean }) {
       const phase = time * .19 + travel * 1.6;
       const bend = Math.sin(phase * .72) * .48;
       const amplitude = Math.min(height * .24, width * .22);
-      const horizon = compact ? .57 : .69;
+      const horizon = .69;
       const line = context.createLinearGradient(0, 0, width, 0);
       line.addColorStop(0, "#819aba");
       line.addColorStop(.28, "#547197");
@@ -30,7 +29,7 @@ export function DepthField({ compact = false }: { compact?: boolean }) {
       line.addColorStop(.81, "#599bc8");
       line.addColorStop(1, "#bfd3e6");
       context.strokeStyle = line;
-      context.lineWidth = compact ? .7 : .85;
+      context.lineWidth = .85;
 
       // Each row follows a helix around a flowing spine. Perspective widens
       // the pleats on the near side and compresses them as they turn away.
@@ -119,7 +118,7 @@ export function DepthField({ compact = false }: { compact?: boolean }) {
       document.removeEventListener("pointermove", point);
       document.removeEventListener("pointerleave", reset);
     };
-  }, [compact]);
+  }, []);
 
-  return <canvas ref={ref} aria-hidden="true" className={compact ? "depth-field local-field" : "depth-field"} />;
+  return <canvas ref={ref} aria-hidden="true" className="depth-field" />;
 }

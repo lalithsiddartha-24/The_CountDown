@@ -316,6 +316,8 @@
   position: relative;
   isolation: isolate;
   background-color: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   padding: 0 clamp(24px, 3vw, 48px);
   min-height: 224px;
   gap: 12px;
@@ -546,12 +548,6 @@ html.lenis { scroll-behavior: auto; }
   opacity: .9;
   mask-image: radial-gradient(ellipse 52% 43% at 21% 50%, #0001, #000 95%);
 }
-.local-field {
-  position: absolute;
-  opacity: .85;
-  mask-image: linear-gradient(90deg, #0001 15%, #0003 38%, #000 68%);
-}
 @media (max-width: 800px) {
   .welcome > .depth-field { opacity: .47; }
-  .local-field { opacity: .55; }
 }
