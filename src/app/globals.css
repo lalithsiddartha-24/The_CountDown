@@ -555,3 +555,36 @@ html.lenis { scroll-behavior: auto; }
   .welcome > .depth-field { opacity: .47; }
   .local-field { opacity: .55; }
 }
+
+/* Reserve the free space between navigation and account controls. */
+.neural-network { pointer-events: none; display: block; }
+.sidebar-network {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  container-type: size;
+}
+.sidebar-network .neural-brain {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: min(100%, 188px);
+  background: radial-gradient(ellipse closest-side, #1d9bf015, transparent);
+}
+@container (height < 74px) {
+  .sidebar-network .neural-brain { display: none; }
+}
+.mobile-glass .neural-brain { width: 64px; height: 44px; margin-block: -8px; }
+.network-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.network-heading .neural-layers { width: clamp(138px, 23vw, 288px); height: 72px; flex: none; }
+.dashboard-grid .network-heading .neural-layers {
+  width: min(42%, 242px);
+  height: 58px;
+  margin-block: -13px;
+}
+@media (max-width: 560px) {
+  .network-heading { gap: 4px; }
+  .network-heading .neural-layers { width: 28vw; height: 48px; }
+  .dashboard-grid .network-heading .neural-layers { width: 30%; height: 42px; }
+}
