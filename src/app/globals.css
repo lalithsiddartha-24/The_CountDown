@@ -343,10 +343,34 @@
 .orbit svg, .orbit canvas { position: absolute; inset: 0; margin: auto; width: 100%; }
 .orbit canvas { width: 41.05263%; visibility: hidden; }
 .orbit.rendered canvas { visibility: visible; }
-.rendered .static-globe { visibility: hidden; }
-.orbit-front { z-index: 1; }
-.track-a { transform: rotate(calc(-19deg + var(--turn, 0deg))); }
-.track-b { transform: rotate(calc(25deg + var(--bank, 0deg))); }
+/* The two halves share a transform so the rings stay connected. */
+.orbit-model {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 110%;
+  aspect-ratio: 1;
+  inset-block: -5%;
+  pointer-events: none;
+}
+.orbit-model span {
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat;
+}
+.orbit-model .back-ring { background-image: url("/orbit/back.webp"); }
+.orbit-model .static-globe { background-image: url("/orbit/globe.webp"); }
+.orbit-model .front-ring { background-image: url("/orbit/front.webp"); }
+.orbit.rendered .orbit-model { display: none; }
+.instrument .orbit-model { height: 100%; inset: 0; }
+.countdown .orbit {
+  background: radial-gradient(ellipse closest-side, #1730467a, transparent);
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .countdown .orbit-model span { transition: transform .65s cubic-bezier(.22,.7,.2,1); }
+  .countdown .orbit:hover .gimbal { transform: perspective(650px) rotateY(-12deg) rotateX(8deg) rotate(-9deg); }
+  .countdown .orbit:hover .static-globe { transform: rotate(12deg) scale(1.04); }
+}
 @media (min-width:721px) {
   .countdown:has(.orbit) .clock { justify-content: space-between; gap: 0; font-size: clamp(28px, 2.6vw, 38px); }
   .countdown:has(.orbit) .clock > div:first-child { font-size: clamp(50px, 4.3vw, 64px); }
@@ -550,4 +574,24 @@ html.lenis { scroll-behavior: auto; }
 }
 @media (max-width: 800px) {
   .welcome > .depth-field { opacity: .47; }
+}
+
+.learn-network {
+  display: flex;
+  align-items: center;
+  width: min(44%, 368px);
+  background: radial-gradient(ellipse closest-side, #1d9bf016, transparent);
+}
+.learn-network svg { min-width: 0; flex: 1; overflow: visible; }
+.learn-network .activation { opacity: .2; }
+@keyframes transmit { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -109; } }
+@keyframes activate { 0%, 24%, 100% { opacity: .12; } 9% { opacity: .82; } }
+@media (prefers-reduced-motion:no-preference) {
+  .learn-network .signal { animation: transmit 4.5s linear infinite; }
+  .learn-network .activation { animation: activate 4.5s ease-in-out infinite; }
+  .learn-network[data-running=false] :is(.signal, .activation) { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .learn-network button { display: none; }
+  .learn-network .signal { stroke-dasharray: none; opacity: .6; }
 }
