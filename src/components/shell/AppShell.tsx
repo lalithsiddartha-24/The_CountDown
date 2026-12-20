@@ -1,6 +1,5 @@
 "use client";
 
-import { NeuralNetwork } from "./NeuralNetwork";
 import { DepthField } from "./DepthField";
 import { RouteIndicator, SpatialFeedback } from "./Interaction";
 import { PanelLeftClose, PanelLeftOpen, ChartNoAxesColumn, Calculator, CodeXml, FolderKanban, GraduationCap, Sparkles, CalendarDays, Layers, Ellipsis } from "lucide-react";
@@ -115,7 +114,6 @@ function Sidebar({ now, compact, toggle }: { now: Date; compact: boolean; toggle
           </div>
         ))}
       </nav>
-      {!compact && <div className="sidebar-network"><NeuralNetwork variant="brain" /></div>}
       <div className="mt-auto flex flex-col gap-3">
         <div className={compact ? "flex flex-col items-center" : "flex items-center justify-between px-1"}>
           {!compact && <Mascot now={now} />}
@@ -134,7 +132,6 @@ function MobileTop() {
     <header className="mobile-glass sticky top-0 z-20 flex items-center justify-between border-b bg-background/80 px-4 py-2.5 lg:hidden">
       <Brand />
       <div className="flex items-center gap-1">
-        <NeuralNetwork variant="brain" />
         <AccountMenu compact />
       </div>
     </header>

@@ -23,7 +23,6 @@ import { ProblemRow } from "../app/DsaSprint";
 import { TaskRow, useLearnToday } from "../app/LearnPlan";
 import { PaceBar } from "../app/PaceBar";
 import { Countdown } from "../app/Countdown";
-import { NeuralNetwork } from "../shell/NeuralNetwork";
 import { useNow } from "../shell/AppShell";
 
 export function TodayPage() {
@@ -149,9 +148,8 @@ export function TodayPage() {
       </Card>
       <div className="dashboard-grid">
         <Card className="min-w-0 gap-0 py-0">
-          <div className="network-heading flex items-center justify-between border-b px-4 py-4 sm:px-6">
+          <div className="flex items-center justify-between border-b px-4 py-4 sm:px-6">
             <h2 className="text-base font-semibold">Study plan</h2>
-            <NeuralNetwork variant="layers" />
             <Button variant="ghost" size="sm" disabled={!canUndo} onClick={undo} className="text-muted-foreground">
               <Undo2 /> Undo
             </Button>
