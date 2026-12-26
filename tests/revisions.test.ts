@@ -18,7 +18,7 @@ test("DSA reviews follow calendar days and never change the solve date", () => {
   recordReview(d, key, first);
   assert.deepEqual(nextReview(d, key), { due: "2027-01-11", round: 2 });
   recordReview(d, key, second);
-  assert.equal(nextReview(d, key), null);
+  assert.deepEqual(nextReview(d, key), { due: "2027-01-14", round: 3 });
   assert.equal(d.done[key], "2026-12-29");
   recordReview(d, key, second, true);
   assert.equal(reviewQueue(d, second).due[0].round, 2);
@@ -42,4 +42,26 @@ test("Learn shows overdue tasks across tracks and schedules ten days from a late
   assert.equal(nextReview(d, key)?.due, "2028-02-29");
   recordReview(d, "missing", now);
   assert.equal(nextReview(d, "missing"), null);
+});
+
+test("existing two-review saves continue indefinitely and undo restores the previous interval", () => {
+  const key = "l1-0";
+  const d: LearnState = {
+    start: null,
+    done: { [key]: "2027-01-01" },
+    reviews: { [key]: { first: "2027-01-04", second: "2027-01-14" } },
+  };
+  const dates = ["2027-01-17", "2027-01-27", "2027-01-30", "2027-02-09", "2027-02-12"];
+  dates.forEach((due, i) => {
+    const now = parseKey(due);
+    assert.deepEqual(nextReview(d, key), { due, round: i + 3 });
+    recordReview(d, key, now);
+    assert.deepEqual(reviewQueue(d, now).reviewed, [key]);
+    assert.equal(reviewQueue(d, now).due.length, 0);
+    recordReview(d, key, now, true);
+    assert.deepEqual(nextReview(d, key), { due, round: i + 3 });
+    recordReview(d, key, now);
+  });
+  recordReview(d, key, parseKey("2027-02-25"));
+  assert.deepEqual(nextReview(d, key), { due: "2027-02-28", round: 9 });
 });

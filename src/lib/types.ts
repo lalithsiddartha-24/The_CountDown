@@ -13,6 +13,9 @@ export type PromptInputs = {
   stuck: string;
 };
 
+// Date lists are written on the next review. Older local and cloud saves use two named dates.
+export type ReviewHistory = string[] | { first: string; second?: string };
+
 export type DsaPace = { daily: number; change?: { from: string; daily: number } };
 
 /** A2Z progress and legacy sprint completions. */
@@ -24,7 +27,7 @@ export type DsaState = {
   start: string | null;
   /** Problem key (e.g. "lc-1") → day it was solved. */
   done: Record<string, string>;
-  reviews?: Record<string, { first: string; second?: string }>;
+  reviews?: Record<string, ReviewHistory>;
 };
 
 /** Progress through the learning plans (see lib/learn.ts). */
@@ -37,7 +40,7 @@ export type LearnState = {
   start: string | null;
   /** Task key ("l3-1" in the 45-day plan, "r1.3-0" in the roadmap) → day it was done. */
   done: Record<string, string>;
-  reviews?: Record<string, { first: string; second?: string }>;
+  reviews?: Record<string, ReviewHistory>;
 };
 
 export type AptitudeState = {

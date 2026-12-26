@@ -7,7 +7,7 @@ import { dayKey, parseKey, shortDate } from "@/lib/dates";
 import { problems } from "@/lib/dsa";
 import { dayItems, TRACKS } from "@/lib/learn";
 import { previousDsa } from "@/lib/previousDsa";
-import { reviewQueue, type ReviewSection } from "@/lib/revisions";
+import { nextReview, reviewQueue, type ReviewSection } from "@/lib/revisions";
 import { usePrep } from "@/store/usePrep";
 
 type Resource = { title: string; context: string; url?: string };
@@ -100,15 +100,15 @@ export function RevisionCard({ section, now }: { section: ReviewSection; now: Da
           </span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          {section === "dsa" ? "Re-solve each problem" : "Revisit each task"} after 3 days, then 10 days after
-          your first review.
+          {section === "dsa" ? "Re-solve each problem" : "Revisit each task"} after 3 days.
+          After that, alternate 10-day and 3-day gaps.
         </p>
         {due.length > 0 && (
           <ul className="mt-2 max-h-80 divide-y overflow-y-auto border-t">
             {due.map(({ key, due, round }) =>
               row(
                 key,
-                `Review ${round} of 2 · ${due === today ? "Due today" : "Overdue since " + date(due)}`,
+                `Review ${round} · ${due === today ? "Due today" : "Overdue since " + date(due)}`,
                 "review",
               ),
             )}
@@ -121,7 +121,7 @@ export function RevisionCard({ section, now }: { section: ReviewSection; now: Da
               {reviewed.map((key) =>
                 row(
                   key,
-                  progress.reviews?.[key].second ? "Both reviews complete" : "First review complete",
+                  `Next review · ${date(nextReview(progress, key)!.due)}`,
                   "undo",
                 ),
               )}
@@ -134,7 +134,7 @@ export function RevisionCard({ section, now }: { section: ReviewSection; now: Da
               Upcoming · {upcoming.length} · Next {date(upcoming[0].due)}
             </summary>
             <ul className="max-h-64 divide-y overflow-y-auto">
-              {upcoming.map(({ key, due, round }) => row(key, `Review ${round} of 2 · Due ${date(due)}`))}
+              {upcoming.map(({ key, due, round }) => row(key, `Review ${round} · Due ${date(due)}`))}
             </ul>
           </details>
         )}
