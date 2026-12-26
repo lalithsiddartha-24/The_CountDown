@@ -10,9 +10,9 @@ import {
   TOTALS,
 } from "@/lib/config";
 import { addDays, dayKey } from "@/lib/dates";
-import { sprintById, sprintProblems } from "@/lib/dsa";
+import { problems } from "@/lib/dsa";
 import { type TrackId, trackOf } from "@/lib/learn";
-import type { AptitudeState, DayLog, DsaState, LearnState, PrepData, PromptInputs } from "@/lib/types";
+import type { AptitudeState, DayLog, DsaPace, DsaState, LearnState, PrepData, PromptInputs } from "@/lib/types";
 
 const emptyDay = (): DayLog => ({ c: 0, a: 0, s: 0, p: 0, note: "" });
 const emptyProjects = () =>
@@ -71,7 +71,7 @@ export function sampleData(now = new Date()): PrepData {
   projects[PROJECT_NAMES[0]][0] = true;
   // Sprint started 4 days ago, 7 of the first 8 problems solved.
   const dsaDone: Record<string, string> = {};
-  sprintProblems(sprintById(1))
+  problems
     .slice(0, 7)
     .forEach((pr, i) => (dsaDone[pr.key] = dayKey(addDays(now, -4 + Math.floor(i / 2)))));
   return {
@@ -122,10 +122,9 @@ type State = {
   /** Correct a total without logging it. */
   setCount: (id: CounterId, value: number) => void;
   toggleMilestone: (project: ProjectName, index: number) => void;
-  /** Tick a sprint problem on/off; ticking logs it for today. */
+  /** Tick an A2Z problem on/off; ticking logs it for today. */
   toggleProblem: (key: string, label: string) => void;
-  /** Start the current sprint on a given day ("yyyy-mm-dd"), or move its start. */
-  startSprint: (day: string) => void;
+  setDsaPace: (pace: DsaPace) => void;
   /** Tick a learning task on/off; ticking logs it for today. */
   toggleLearnTask: (key: string) => void;
   startAptitude: (day: string) => void;
@@ -194,13 +193,14 @@ export const usePrep = create<State>()(
               delete d.dsa.done[key];
               if (was === t) e.c = Math.max(0, e.c - 1); // only undo today's log
             } else {
+              d.dsa.start ??= t;
               d.dsa.done[key] = t;
               e.c += 1;
               d.leftOff.problem = label;
             }
             d.counts.coding = Object.keys(d.dsa.done).length;
           }),
-        startSprint: (day) => change((d) => void (d.dsa.start = day)),
+        setDsaPace: (pace) => change((d) => void (d.dsa.pace = pace)),
         startAptitude: (day) => change((d) => void (d.aptitude.start = day)),
         toggleExercise: (key) =>
           change((d) => {

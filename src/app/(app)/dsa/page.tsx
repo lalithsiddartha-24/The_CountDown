@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DsaPage } from "@/components/pages/DsaPage";
 
-export const metadata: Metadata = { title: "DSA sprint · Placement Prep" };
+export const metadata: Metadata = { title: "Striver’s A2Z · Placement Prep" };
 
 export default function Page() {
   return <DsaPage />;

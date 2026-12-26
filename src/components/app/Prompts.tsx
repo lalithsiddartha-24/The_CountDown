@@ -12,7 +12,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PROJECT_NAMES, type ProjectName } from "@/lib/config";
 import { coreStatus } from "@/lib/core";
 import { aptitudeStatus } from "@/lib/aptitude/plan";
-import { sprintToday } from "@/lib/dsa";
+import { dsaPlan } from "@/lib/dsa";
 import { buildPrompt, PROMPT_TABS, type PromptId } from "@/lib/prompts";
 import type { PromptInputs } from "@/lib/types";
 import { usePrep } from "@/store/usePrep";
@@ -176,12 +176,12 @@ export function Prompts({ now }: { now: Date }) {
 function FromSprint({ now }: { now: Date }) {
   const dsa = usePrep((s) => s.data.dsa);
   const setInput = usePrep((s) => s.setInput);
-  const { next } = sprintToday(dsa, now);
+  const { next } = dsaPlan(dsa, now);
   if (!next) return null;
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-dashed border-input bg-muted/40 p-3 text-sm">
       <span>
-        Next in your sprint: <span className="font-medium">LC {next.no} {next.title}</span>
+        Next in A2Z · <span className="font-medium">{next.title}</span>
       </span>
       <Button
         variant="outline"
@@ -189,7 +189,7 @@ function FromSprint({ now }: { now: Date }) {
         className="w-fit"
         onClick={() => {
           setInput("dsaTopic", `${next.concept}: ${next.pattern}`);
-          setInput("dsaProblem", `LC ${next.no} ${next.title}`);
+          setInput("dsaProblem", next.title);
         }}
       >
         Use this problem

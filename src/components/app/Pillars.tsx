@@ -18,7 +18,7 @@ import { PaceBar } from "./PaceBar";
 const LOG_KEY = { coding: "c", apt: "a", cs: "s", learn: "l" } as const;
 /** Pillars ticked off on their own page rather than with + / −. */
 const PLAN_LINK = {
-  coding: { href: "/dsa", label: "Checklist", note: "Sprint checklist" },
+  coding: { href: "/dsa", label: "Checklist", note: "A2Z checklist" },
   cs: { href: "/core", label: "Study", note: "Lessons" },
   apt: { href: "/aptitude", label: "Roadmap", note: "Exercises" },
   learn: { href: "/learn", label: "Plan", note: "Day-by-day plan" },

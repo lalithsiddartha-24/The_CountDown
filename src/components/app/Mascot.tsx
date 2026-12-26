@@ -3,7 +3,7 @@
 import { Lightbulb, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { daysBetween, dayKey, deadline } from "@/lib/dates";
-import { sprintToday } from "@/lib/dsa";
+import { dsaPlan } from "@/lib/dsa";
 import { dayLabel, learnStatus } from "@/lib/learn";
 import { activity, nextMilestone, pillars, round1, streak } from "@/lib/pace";
 import { usePrep } from "@/store/usePrep";
@@ -36,13 +36,10 @@ function buildTips(data: ReturnType<typeof usePrep.getState>["data"], now: Date)
   const today = activity(data.log[dayKey(now)]);
   const next = nextMilestone(data);
   const wd = now.getDay();
-  const sp = sprintToday(data.dsa, now);
+  const sp = dsaPlan(data.dsa, now);
 
   const tips: string[] = [];
-  if (!sp.st.started) tips.push("Your 30-day DSA sprint hasn't started. Press Start on the Today page.");
-  else if (sp.overdue.length > 0)
-    tips.push(`${sp.overdue.length} sprint ${sp.overdue.length === 1 ? "problem is" : "problems are"} overdue. Start with LC ${sp.overdue[0].no} ${sp.overdue[0].title}.`);
-  else if (sp.next) tips.push(`Next DSA problem: LC ${sp.next.no} ${sp.next.title}. Hint: ${sp.next.pattern}.`);
+  if (sp.next) tips.push(`Next in A2Z · ${sp.next.title} (${sp.next.concept})`);
   const ls = learnStatus(data.learn, now);
   if (!ls.started) tips.push(`Your ${ls.track.name} for AI has no start date yet. Pick one on Learn.`);
   else if (ls.day < 1) tips.push(`Learning starts in ${1 - ls.day} ${1 - ls.day === 1 ? "day" : "days"}. First up: ${ls.track.days[0].topic}.`);

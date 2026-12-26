@@ -13,7 +13,7 @@ import { aptitudeStatus, sessions } from "@/lib/aptitude/plan";
 import { PROJECT_TOTAL, type PillarId } from "@/lib/config";
 import { coreStatus } from "@/lib/core";
 import { addDays, dayKey, longDate } from "@/lib/dates";
-import { sprintToday } from "@/lib/dsa";
+import { dsaPlan } from "@/lib/dsa";
 import { activity, milestonesDone, nextMilestone, streak } from "@/lib/pace";
 import { overall } from "@/lib/stats";
 import { cn } from "@/lib/utils";
@@ -31,8 +31,9 @@ export function TodayPage() {
   const canUndo = usePrep((s) => s.history.length > 0);
   const { startFresh, undo } = usePrep.getState();
   const data = usePrep((s) => s.data);
-  const { bump, toggleMilestone, startSprint } = usePrep.getState();
-  const { st, today, overdue } = sprintToday(data.dsa, now);
+  const { bump, toggleMilestone } = usePrep.getState();
+  const st = dsaPlan(data.dsa, now);
+  const { today } = st;
   const apt = aptitudeStatus(data.aptitude, now);
   const session = sessions[apt.focus - 1];
   const core = coreStatus(data.core);
@@ -55,17 +56,11 @@ export function TodayPage() {
     left: number; started: boolean; complete: boolean; content?: ReactNode;
   }[] = [
     {
-      key: "coding", href: "/dsa", icon: CodeXml, title: "DSA sprint",
-      detail: !st.started ? "Start with recursion · 30 days" : today.length ? `Day ${st.day} · ${today[0].concept}` : "Revision day",
-      left: pending.length, started: st.started,
-      complete: st.finished || (today.length > 0 && !pending.length),
-      content: !st.started ? <Button size="sm" onClick={() => startSprint(dayKey(now))}>Start the sprint</Button> : (
-        <>
-          {today.length ? <ul className="space-y-3">{today.map((item) => <ProblemRow key={item.key} item={item} />)}</ul> :
-            <p>Revisit a problem you found challenging.</p>}
-          {overdue.length > 0 && <Link href="/dsa" className="text-primary">{overdue.length} earlier problems to revisit</Link>}
-        </>
-      ),
+      key: "coding", href: "/dsa", icon: CodeXml, title: "DSA · A2Z",
+      detail: st.finished ? "Sheet complete" : `${pending[0]?.concept ?? "Daily goal met"} · ${st.pace.daily}/day`,
+      left: pending.length, started: st.done > 0,
+      complete: !pending.length,
+      content: <ul className="space-y-3">{today.map((item) => <ProblemRow key={item.key} item={item} />)}</ul>,
     },
     {
       key: "apt", href: "/aptitude", icon: Calculator, title: "Aptitude",

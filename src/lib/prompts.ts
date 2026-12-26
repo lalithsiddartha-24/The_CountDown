@@ -2,7 +2,7 @@ import { daysBetween, deadline, longDate } from "./dates";
 import { PROJECT_INFO, PROJECTS, type ProjectName } from "./config";
 import { coreStatus } from "./core";
 import { aptitudeStatus } from "./aptitude/plan";
-import { sprintToday } from "./dsa";
+import { dsaPlan } from "./dsa";
 import { dayLabel, learnStatus } from "./learn";
 import { nextMilestone, pillars, projectStep } from "./pace";
 import type { PrepData } from "./types";
@@ -29,15 +29,9 @@ export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
   const daysLeft = daysBetween(now, deadline());
   const I = d.inputs;
   const core = coreStatus(d.core);
-  const sp = sprintToday(d.dsa, now);
-  const lc = (x: { no: number; title: string; pattern: string }) => `LC ${x.no} ${x.title} (${x.pattern})`;
-  const sprintLine = sp.st.started
-    ? `day ${Math.min(sp.st.day, sp.st.sprint.days)}/${sp.st.sprint.days} of my DSA sprint`
-    : "DSA sprint not started yet";
-  const todayDsa = [
-    ...sp.today.filter((x) => !d.dsa.done[x.key]).map(lc),
-    ...sp.overdue.slice(0, 2).map((x) => `${lc(x)} [catch-up]`),
-  ];
+  const sp = dsaPlan(d.dsa, now);
+  const a2zLine = `Striver’s A2Z, ${sp.pace.daily} per day, projected finish ${sp.endDate.toLocaleDateString("en-IN")}`;
+  const todayDsa = sp.today.filter(x => !d.dsa.done[x.key]).map(x => `${x.title} (${x.concept} · ${x.pattern})`);
 
   const session = aptitudeStatus(d.aptitude, now).today;
   const aptitudeLine = d.aptitude.start && session
@@ -60,7 +54,7 @@ export function buildPrompt(id: PromptId, d: PrepData, now: Date): string {
 Today is ${longDate(now)}. Days left: ${daysLeft}.
 
 <my_progress>
-Coding: ${coding.done}/${coding.total} problems, ${sprintLine} (plan says ~${Math.round(coding.expected)} by now)
+Coding: ${coding.done}/${coding.total} problems, ${a2zLine} (placement pace ~${Math.round(coding.expected)} by now)
 Today's DSA from my plan: ${todayDsa.length ? todayDsa.join("; ") : "nothing pending"}
 Aptitude: ${apt.done}/${apt.total} ${apt.unit} (pace says ~${Math.round(apt.expected)}) ${aptitudeLine}
 CS fundamentals: ${cs.done}/${cs.total} ${cs.unit} (pace says ~${Math.round(cs.expected)}), next lesson: ${core.next?.question ?? "review completed subjects"}
@@ -152,7 +146,7 @@ Rules:
       return `Run a 30-minute mock placement round: 2 DSA questions (medium), 5 aptitude questions (timed),
 3 CS fundamentals questions, and 1 question about my project ${I.project} (${projectStep(d, I.project)}).
 Score each part and tell me which pillar to focus on this week.
-For context: coding ${coding.done}/${coding.total} in my DSA sprint, aptitude ${apt.done}/${apt.total}, CS ${cs.done}/${cs.total} (on ${core.subject}), learning ${learn.done}/${learn.total}, projects ${proj.done}/${proj.total}, ${daysLeft} days left. Behind on: ${behind.length ? behind.join(", ") : "nothing"}.`;
+For context: coding ${coding.done}/${coding.total} in Striver’s A2Z, aptitude ${apt.done}/${apt.total}, CS ${cs.done}/${cs.total} (on ${core.subject}), learning ${learn.done}/${learn.total}, projects ${proj.done}/${proj.total}, ${daysLeft} days left. Behind on: ${behind.length ? behind.join(", ") : "nothing"}.`;
   }
 }
 

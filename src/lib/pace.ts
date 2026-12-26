@@ -9,7 +9,7 @@ import {
 import { aptitudeStatus, sessions } from "./aptitude/plan";
 import { coreStatus } from "./core";
 import { daysBetween, deadline, parseKey } from "./dates";
-import { sprintStatus } from "./dsa";
+import { dsaPlan } from "./dsa";
 import { learnStatus } from "./learn";
 import type { DayLog, PrepData } from "./types";
 
@@ -76,20 +76,8 @@ export function pillars(d: PrepData, now: Date): Pillar[] {
     };
   };
 
-  // Coding follows the DSA sprint plan rather than a steady season-long pace.
-  const st = sprintStatus(d.dsa, now);
-  const sprintDaysLeft = st.started ? Math.max(1, st.sprint.days - st.day + 1) : st.sprint.days;
-  const coding: Pillar = {
-    id: "coding",
-    name: "Coding",
-    unit: "problems",
-    done: st.done,
-    total: st.total,
-    expected: st.expected,
-    gap: st.done - st.expected,
-    perWeek: Math.max(0, st.total - st.done) / (sprintDaysLeft / 7),
-    behind: st.done - st.expected < -1,
-  };
+  const st = dsaPlan(d.dsa, now);
+  const coding = make("coding", "Coding", "problems", st.done, st.total);
 
   // Keep old manual totals until the learner chooses the roadmap.
   const apt = aptitudeStatus(d.aptitude, now);

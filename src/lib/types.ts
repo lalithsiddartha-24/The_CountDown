@@ -13,11 +13,14 @@ export type PromptInputs = {
   stuck: string;
 };
 
-/** Progress through the DSA sprints (see lib/dsa.ts). */
+export type DsaPace = { daily: number; change?: { from: string; daily: number } };
+
+/** A2Z progress and legacy sprint completions. */
 export type DsaState = {
-  /** Current sprint id. */
+  /** Legacy sprint id, retained for saved data. */
   sprint: number;
-  /** Day the sprint started ("yyyy-mm-dd"), or null until you press Start. */
+  pace?: DsaPace;
+  /** First solve date or previous sprint start. */
   start: string | null;
   /** Problem key (e.g. "lc-1") → day it was solved. */
   done: Record<string, string>;
