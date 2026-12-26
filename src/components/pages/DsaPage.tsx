@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown, ExternalLink, X } from "lucide-react";
+import { DsaBrowser } from "../app/DsaBrowser";
+import { ExternalLink, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { addDays, dayKey, daysBetween, deadline, parseKey, shortDate } from "@/lib/dates";
+import { addDays, dayKey, daysBetween, deadline, parseKey } from "@/lib/dates";
 import { dsaPlan, modules, sheetUrl } from "@/lib/dsa";
 import { usePrep } from "@/store/usePrep";
 import { PaceBar } from "../app/PaceBar";
@@ -47,20 +47,8 @@ export function DsaPage() {
     now,
   );
   const { daily, change } = pace;
-  const [open, setOpen] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
-  const filter = query.toLowerCase().trim();
-  const active = open ?? pending[0]?.concept;
   const delta = daysBetween(endDate, deadline());
   const dates = new Map(pending.map((item, index) => [item.key, scheduledDay(index)]));
-  const groups = modules
-    .map((group) => ({
-      ...group,
-      visible: group.items.filter((x) =>
-        [x.title, x.pattern, x.concept].some((text) => text.toLowerCase().includes(filter)),
-      ),
-    }))
-    .filter((g) => g.visible.length);
   const old = Object.keys(dsa.done).length - done;
 
   return (
@@ -75,10 +63,11 @@ export function DsaPage() {
             target="_blank"
             rel="noreferrer"
           >
-            Open takeUforward <ExternalLink className="size-4" />
+            Open LeetCode <ExternalLink className="size-4" />
           </a>
         }
       />
+      <DsaBrowser now={now} dates={dates} next={pending[0]} old={old} />
       <Card>
         <CardContent className="space-y-5">
           <div className="flex flex-wrap justify-between gap-4">
@@ -184,86 +173,6 @@ export function DsaPage() {
               <ProblemRow key={item.key} item={item} />
             ))}
           </ul>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardContent>
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="display text-lg">Roadmap</h2>
-            <Input
-              type="search"
-              className="sm:w-64"
-              aria-label="Search roadmap"
-              placeholder="Find a topic or problem"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </div>
-          <p className="mb-3 text-xs text-muted-foreground">
-            Lessons and contests are optional. Mark problems here to track your progress.
-          </p>
-          {old > 0 && (
-            <p className="mb-3 text-xs text-muted-foreground">
-              {old} previous solves outside this sheet remain in your history.
-            </p>
-          )}
-          {!groups.length && <p>No matches. Try a different title.</p>}
-          {groups.map(({ name, items, visible }) => {
-            const expanded = !!filter || name === active;
-            const tasks = items.filter((i) => i.kind === "Problem");
-            const count = tasks.filter((i) => dsa.done[i.key]).length;
-            return (
-              <div key={name} className="border-t">
-                <button
-                  type="button"
-                  className="flex w-full items-center gap-3 py-4 text-left hover:text-primary"
-                  disabled={!!filter}
-                  aria-expanded={expanded}
-                  onClick={() => setOpen(expanded ? "" : name)}
-                >
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {String(modules.findIndex((m) => m.name === name) + 1).padStart(2, "0")}
-                  </span>
-                  <span className="flex-1 font-medium">{name}</span>
-                  <div className="hidden w-24 sm:block">
-                    <PaceBar value={count / tasks.length} color="var(--primary)" />
-                  </div>
-                  <span className="text-xs tabular-nums text-muted-foreground">
-                    {count} / {tasks.length}
-                  </span>
-                  {!filter && (
-                    <ChevronDown className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
-                  )}
-                </button>
-                {expanded && (
-                  <ul className="pb-4 sm:pl-7">
-                    {visible.map((item, i) => {
-                      const offset = dates.get(item.key);
-                      return (
-                        <li key={item.url}>
-                          {item.pattern && item.pattern !== visible[i - 1]?.pattern && (
-                            <h3 className="mt-4 mb-1 text-xs font-medium text-primary">{item.pattern}</h3>
-                          )}
-                          <ul>
-                            <ProblemRow
-                              item={item}
-                              date={
-                                offset === undefined
-                                  ? undefined
-                                  : offset === 0
-                                    ? "Today"
-                                    : shortDate(addDays(now, offset))
-                              }
-                            />
-                          </ul>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </div>
-            );
-          })}
         </CardContent>
       </Card>
     </>

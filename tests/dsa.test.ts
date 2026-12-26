@@ -13,8 +13,8 @@ test("the sheet schedules unique practice questions only", () => {
   assert.equal(problems.length, 403);
   assert.equal(TOTALS.coding, problems.length);
   assert.equal(new Set(problems.map((x) => x.key)).size, problems.length);
-  assert.equal(new Set(roadmap.map((x) => x.url)).size, 458);
-  assert.ok(roadmap.every((item) => new URL(item.url).origin === "https://takeuforward.org"));
+  assert.equal(roadmap.length, 458);
+  assert.ok(roadmap.every((item) => new URL(item.url).origin === "https://leetcode.com"));
   assert.equal(problems.find((x) => x.key === "lc-35")?.title, "Search insert position");
   assert.equal(problems[0].title, "Pattern 1");
 });
@@ -58,4 +58,24 @@ test("only matching legacy solves count and a completed sheet keeps its final da
   assert.equal(dayKey(plan.endDate), "2026-12-24");
   assert.equal(plan.days, 0);
   assert.equal(plan.today.length, 0);
+});
+
+test("LeetCode links preserve distinct A2Z progress and identify practice alternatives", () => {
+  const twoSum = problems.find((x) => x.key === "lc-1")!;
+  assert.equal(twoSum.url, "https://leetcode.com/problems/two-sum/");
+  assert.equal(twoSum.linkLabel, "LC 1");
+  assert.equal(problems.find((x) => x.title === "Morris Preorder Traversal")?.leetcodeId, 144);
+  assert.ok(problems.some((x) => x.linkLabel.startsWith("Related")));
+  assert.equal(problems.filter((x) => x.directMatch).length, 231);
+  assert.equal(problems.filter((x) => x.leetcodeId).length, 378);
+  for (const item of problems) {
+    const url = new URL(item.url);
+    if (item.leetcodeId) {
+      assert.match(url.pathname, /^\/problems\/[a-z0-9-]+\/$/);
+      if (item.key.startsWith("lc-")) assert.equal(item.key, "lc-" + item.leetcodeId);
+    } else {
+      assert.equal(item.linkLabel, "Search LeetCode");
+      assert.equal(url.searchParams.get("search"), item.title);
+    }
+  }
 });

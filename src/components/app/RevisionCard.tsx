@@ -13,7 +13,9 @@ import { usePrep } from "@/store/usePrep";
 type Resource = { title: string; context: string; url?: string };
 const resources: Record<ReviewSection, Map<string, Resource>> = {
   dsa: new Map<string, Resource>([
-    ...problems.map((p) => [p.key, { title: p.title, context: p.concept, url: p.url }] as const),
+    ...problems.map(
+      (p) => [p.key, { title: p.title, context: `${p.concept} · ${p.linkLabel}`, url: p.url }] as const,
+    ),
     ...previousDsa.map(
       ([id, title, slug]) =>
         [
@@ -100,8 +102,8 @@ export function RevisionCard({ section, now }: { section: ReviewSection; now: Da
           </span>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
-          {section === "dsa" ? "Re-solve each problem" : "Revisit each task"} after 3 days.
-          After that, alternate 10-day and 3-day gaps.
+          {section === "dsa" ? "Re-solve each problem" : "Revisit each task"} after 3 days. After that,
+          alternate 10-day and 3-day gaps.
         </p>
         {due.length > 0 && (
           <ul className="mt-2 max-h-80 divide-y overflow-y-auto border-t">
@@ -119,11 +121,7 @@ export function RevisionCard({ section, now }: { section: ReviewSection; now: Da
             <summary className="cursor-pointer text-success">Reviewed today · {reviewed.length}</summary>
             <ul className="max-h-64 divide-y overflow-y-auto">
               {reviewed.map((key) =>
-                row(
-                  key,
-                  `Next review · ${date(nextReview(progress, key)!.due)}`,
-                  "undo",
-                ),
+                row(key, `Next review · ${date(nextReview(progress, key)!.due)}`, "undo"),
               )}
             </ul>
           </details>

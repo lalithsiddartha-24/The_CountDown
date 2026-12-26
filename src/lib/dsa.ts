@@ -1,17 +1,43 @@
+import { leetcode } from "./leetcode";
 import { links } from "./a2z";
 import { addDays, dayKey, daysBetween, parseKey } from "./dates";
 import type { DsaPace, DsaState } from "./types";
 
-export const sheetUrl = "https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet?open=1999%2C2036";
-export const roadmap = links.map(([concept, pattern, title, path, legacy]) => ({
-  concept,
-  pattern,
-  title,
-  url: "https://takeuforward.org" + path + "&source=strivers-a2z-dsa-sheet",
-  // Equivalent problems reuse saved completions without copying or rewriting any logs.
-  key: legacy ? "lc-" + legacy : "a2z-" + path.split("?")[0].split("/").pop(),
-  kind: path.startsWith("/learning/") ? "Lesson" : path.includes("/contest/") ? "Contest" : "Problem",
-}));
+export const sheetUrl = "https://leetcode.com/problemset/";
+export const roadmap = links.map(([concept, pattern, title, path, legacy]) => {
+  const slug = path.split("?")[0].split("/").pop()!;
+  const kind = path.startsWith("/learning/") ? "Lesson" : path.includes("/contest/") ? "Contest" : "Problem";
+  const reference = kind === "Problem" ? leetcode[slug] : undefined;
+  const related = reference?.includes("related");
+  const premium = reference?.includes("premium");
+  const url = reference
+    ? `https://leetcode.com/problems/${reference[1]}/`
+    : kind === "Contest"
+      ? "https://leetcode.com/contest/"
+      : kind === "Lesson"
+        ? "https://leetcode.com/explore/"
+        : sheetUrl + "?search=" + encodeURIComponent(title);
+  const linkLabel = reference
+    ? `${related ? "Related · " : ""}LC ${reference[0]}${premium ? " · Premium" : ""}`
+    : kind === "Contest"
+      ? "LeetCode contests"
+      : kind === "Lesson"
+        ? "LeetCode Explore"
+        : "Search LeetCode";
+  return {
+    concept,
+    pattern,
+    title,
+    url,
+    kind,
+    linkLabel,
+    directMatch: Boolean(reference && !related),
+    leetcodeId: reference?.[0],
+    leetcodeSlug: reference?.[1],
+    // Never use a related exercise's LeetCode ID as a progress key.
+    key: legacy ? "lc-" + legacy : "a2z-" + slug,
+  };
+});
 export type PlanItem = (typeof roadmap)[number];
 export const problems = roadmap.filter((x) => x.kind === "Problem");
 export const modules = [...new Set(roadmap.map((x) => x.concept))].map((name) => ({
