@@ -1,7 +1,7 @@
 "use client";
 
 import { DsaBrowser } from "../app/DsaBrowser";
-import { ExternalLink, X } from "lucide-react";
+import { Check, ChevronDown, ExternalLink, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -47,6 +47,9 @@ export function DsaPage() {
     now,
   );
   const { daily, change } = pace;
+  const waiting = today.filter((x) => !dsa.done[x.key]);
+  const completed = today.filter((x) => dsa.done[x.key]);
+  const met = solvedToday >= daily || !remaining;
   const delta = daysBetween(endDate, deadline());
   const dates = new Map(pending.map((item, index) => [item.key, scheduledDay(index)]));
   const old = Object.keys(dsa.done).length - done;
@@ -134,7 +137,10 @@ export function DsaPage() {
               <Button
                 variant="outline"
                 onClick={() =>
-                  setPace({ daily, change: { from: dayKey(addDays(now, 10)), daily: Math.min(20, daily + 1) } })
+                  setPace({
+                    daily,
+                    change: { from: dayKey(addDays(now, 10)), daily: Math.min(20, daily + 1) },
+                  })
                 }
               >
                 Schedule pace change
@@ -150,31 +156,75 @@ export function DsaPage() {
           )}
         </CardContent>
       </Card>
-      <RevisionCard section="dsa" now={now} />
       <Card>
         <CardContent>
-          <div className="flex flex-wrap justify-between gap-2">
-            <h2 className="display text-lg">Today</h2>
-            <span className="text-sm text-muted-foreground">
-              {solvedToday} solved · Goal {daily}
-            </span>
+          <div className="flex items-center gap-4">
+            <div className="relative grid size-12 shrink-0 place-items-center">
+              <svg
+                viewBox="0 0 40 40"
+                aria-hidden="true"
+                className="size-12 shrink-0 -rotate-90 fill-none stroke-[3]"
+              >
+                <circle cx="20" cy="20" r="17" className="stroke-muted" />
+                <circle
+                  cx="20"
+                  cy="20"
+                  r="17"
+                  pathLength="100"
+                  strokeDasharray="100"
+                  strokeLinecap="round"
+                  strokeDashoffset={met ? 0 : 100 * (1 - solvedToday / daily)}
+                  className={met ? "stroke-success" : "stroke-primary"}
+                />
+              </svg>
+              {met ? (
+                <Check className="absolute size-5 text-success" />
+              ) : (
+                <span aria-hidden="true" className="absolute font-mono text-xs">
+                  {solvedToday}/{daily}
+                </span>
+              )}
+            </div>
+            <div>
+              <h2 className="display text-lg">Today</h2>
+              <p className="text-sm text-muted-foreground">
+                {solvedToday} solved · Goal {daily}
+                <span className={met ? "text-success" : "text-primary"}>
+                  {" "}
+                  · {!remaining ? "Sheet complete" : met ? "Goal met" : waiting.length + " left"}
+                </span>
+              </p>
+            </div>
           </div>
-          <p className="mb-2 text-sm text-muted-foreground">
-            {remaining === 0
-              ? "All practice problems complete"
-              : solvedToday >= daily
-                ? "Daily goal met. You can work ahead in the roadmap."
-                : [...new Set(today.filter((x) => !dsa.done[x.key]).map((x) => x.pattern || x.concept))].join(
-                    " · ",
-                  )}
-          </p>
-          <ul className="divide-y">
-            {today.map((item) => (
-              <ProblemRow key={item.key} item={item} />
-            ))}
-          </ul>
+          {!!waiting.length && (
+            <ul className="mt-4 divide-y border-t">
+              {waiting.map((item, i) => (
+                <ProblemRow
+                  key={item.key}
+                  item={item}
+                  context={
+                    item.pattern !== waiting[i - 1]?.pattern ? item.pattern || item.concept : undefined
+                  }
+                />
+              ))}
+            </ul>
+          )}
+          {!!completed.length && (
+            <details className="group/solved mt-3 border-t">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between pt-2 text-sm text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+                Solved today ({completed.length}){" "}
+                <ChevronDown className="size-4 transition-transform group-open/solved:rotate-180" />
+              </summary>
+              <ul className="divide-y">
+                {completed.map((item) => (
+                  <ProblemRow key={item.key} item={item} />
+                ))}
+              </ul>
+            </details>
+          )}
         </CardContent>
       </Card>
+      <RevisionCard section="dsa" now={now} />
     </>
   );
 }

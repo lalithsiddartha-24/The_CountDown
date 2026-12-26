@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { addDays, shortDate } from "@/lib/dates";
 import { modules, roadmap, type PlanItem } from "@/lib/dsa";
 import { usePrep } from "@/store/usePrep";
+import { TopicPicker } from "./TopicPicker";
 import { ProblemRow } from "./DsaSprint";
 
 const pageSize = 8;
@@ -168,27 +169,22 @@ export function DsaBrowser({
                 </kbd>
               )}
             </div>
-            <select
-              aria-label="Browse topics"
-              className={selectStyle + " flex-[1_1_11rem] sm:max-w-64"}
+            <TopicPicker
               value={open ? topic : ""}
-              onChange={(e) => change({ topic: e.target.value, pattern: "", query: "" })}
-            >
-              <option value="">{open ? "All topics" : "Browse topics"}</option>
-              {modules.map((m, i) => {
-                const tasks = m.items.filter((x) => x.kind === "Problem");
-                return (
-                  <option key={m.name} value={m.name}>
-                    {i + 1}. {m.name} ({tasks.filter((x) => done[x.key]).length}/{tasks.length})
-                  </option>
-                );
-              })}
-            </select>
+              onChange={(topic) => change({ topic, pattern: "", query: "" })}
+            />
             {next && (
               <Button
                 variant="secondary"
                 className="h-10 grow sm:grow-0"
-                onClick={() => change({ query: "", topic: state.direct ? "" : next.concept, pattern: "", status: "pending" })}
+                onClick={() =>
+                  change({
+                    query: "",
+                    topic: state.direct ? "" : next.concept,
+                    pattern: "",
+                    status: "pending",
+                  })
+                }
               >
                 Next unsolved <ArrowRight />
               </Button>
@@ -226,8 +222,12 @@ export function DsaBrowser({
                     ))}
                   </div>
                   <label className="flex min-h-9 cursor-pointer items-center gap-2 px-1 text-xs">
-                    <input type="checkbox" checked={state.direct} className="size-4 accent-primary"
-                      onChange={e => change({direct:e.target.checked})} />
+                    <input
+                      type="checkbox"
+                      checked={state.direct}
+                      className="size-4 accent-primary"
+                      onChange={(e) => change({ direct: e.target.checked })}
+                    />
                     Direct matches only
                   </label>
                   {patterns.length > 1 && (

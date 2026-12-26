@@ -28,7 +28,7 @@ export function ProblemRow({ item, date, context }: { item: PlanItem; date?: str
             <span
               className={cn(
                 "grid size-5 place-items-center rounded-md border border-muted-foreground transition-colors group-hover:border-primary",
-                done && "border-primary bg-primary text-primary-foreground",
+                done && "border-success/40 bg-success/10 text-success",
               )}
             >
               {done && <Check className="check-in size-4" />}
@@ -43,11 +43,11 @@ export function ProblemRow({ item, date, context }: { item: PlanItem; date?: str
           rel="noreferrer"
           className={cn(
             "min-w-0 flex-1 break-words font-medium hover:text-primary",
-            done && "line-through text-muted-foreground",
+            done && "text-muted-foreground",
           )}
         >
-          {item.title}{" "}
-          <span className="inline-block text-xs font-normal text-muted-foreground">
+          {item.title}
+          <span className="flex items-center gap-1 text-xs font-normal text-muted-foreground">
             {item.linkLabel} <ExternalLink className="inline size-3 opacity-60" />
           </span>
         </a>
