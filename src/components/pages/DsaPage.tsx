@@ -10,6 +10,7 @@ import { dsaPlan, modules, sheetUrl } from "@/lib/dsa";
 import { usePrep } from "@/store/usePrep";
 import { PaceBar } from "../app/PaceBar";
 import { ProblemRow } from "../app/DsaSprint";
+import { RevisionCard } from "../app/RevisionCard";
 import { PageTitle, useNow } from "../shell/AppShell";
 
 function PaceSelect({
@@ -160,6 +161,7 @@ export function DsaPage() {
           )}
         </CardContent>
       </Card>
+      <RevisionCard section="dsa" now={now} />
       <Card>
         <CardContent>
           <div className="flex flex-wrap justify-between gap-2">

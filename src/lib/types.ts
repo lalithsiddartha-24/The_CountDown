@@ -24,6 +24,7 @@ export type DsaState = {
   start: string | null;
   /** Problem key (e.g. "lc-1") → day it was solved. */
   done: Record<string, string>;
+  reviews?: Record<string, { first: string; second?: string }>;
 };
 
 /** Progress through the learning plans (see lib/learn.ts). */
@@ -36,6 +37,7 @@ export type LearnState = {
   start: string | null;
   /** Task key ("l3-1" in the 45-day plan, "r1.3-0" in the roadmap) → day it was done. */
   done: Record<string, string>;
+  reviews?: Record<string, { first: string; second?: string }>;
 };
 
 export type AptitudeState = {

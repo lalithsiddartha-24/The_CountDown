@@ -10,6 +10,7 @@ import {
   TOTALS,
 } from "@/lib/config";
 import { addDays, dayKey } from "@/lib/dates";
+import { recordReview, type ReviewSection } from "@/lib/revisions";
 import { problems } from "@/lib/dsa";
 import { type TrackId, trackOf } from "@/lib/learn";
 import type { AptitudeState, DayLog, DsaPace, DsaState, LearnState, PrepData, PromptInputs } from "@/lib/types";
@@ -124,6 +125,7 @@ type State = {
   toggleMilestone: (project: ProjectName, index: number) => void;
   /** Tick an A2Z problem on/off; ticking logs it for today. */
   toggleProblem: (key: string, label: string) => void;
+  review: (section: ReviewSection, key: string, undo?: boolean) => void;
   setDsaPace: (pace: DsaPace) => void;
   /** Tick a learning task on/off; ticking logs it for today. */
   toggleLearnTask: (key: string) => void;
@@ -184,6 +186,8 @@ export const usePrep = create<State>()(
             const e = today(d);
             e.p = Math.max(0, e.p + (on ? 1 : -1));
           }),
+        review: (section, key, undo) =>
+          change((d) => recordReview(d[section], key, new Date(), undo)),
         toggleProblem: (key, label) =>
           change((d) => {
             const t = dayKey(new Date());
@@ -191,6 +195,7 @@ export const usePrep = create<State>()(
             const e = today(d);
             if (was) {
               delete d.dsa.done[key];
+              delete d.dsa.reviews?.[key];
               if (was === t) e.c = Math.max(0, e.c - 1); // only undo today's log
             } else {
               d.dsa.start ??= t;
@@ -231,6 +236,7 @@ export const usePrep = create<State>()(
             const e = today(d);
             if (was) {
               delete d.learn.done[key];
+              delete d.learn.reviews?.[key];
               if (was === t) e.l = Math.max(0, (e.l ?? 0) - 1);
             } else {
               d.learn.done[key] = t;

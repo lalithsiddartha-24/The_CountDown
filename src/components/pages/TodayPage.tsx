@@ -13,6 +13,7 @@ import { aptitudeStatus, sessions } from "@/lib/aptitude/plan";
 import { PROJECT_TOTAL, type PillarId } from "@/lib/config";
 import { coreStatus } from "@/lib/core";
 import { addDays, dayKey, longDate } from "@/lib/dates";
+import { reviewQueue } from "@/lib/revisions";
 import { dsaPlan } from "@/lib/dsa";
 import { activity, milestonesDone, nextMilestone, streak } from "@/lib/pace";
 import { overall } from "@/lib/stats";
@@ -40,6 +41,8 @@ export function TodayPage() {
   const learn = useLearnToday(now);
   const log = data.log[dayKey(now)];
   const next = nextMilestone(data);
+  const dsaDue = reviewQueue(data.dsa, now).due.length;
+  const learnDue = reviewQueue(data.learn, now).due.length;
   const pending = today.filter((x) => !data.dsa.done[x.key]);
   const waiting = session.items.filter((x) => !data.aptitude.done[x.key]);
   const [open, setOpen] = useState("");
@@ -149,6 +152,13 @@ export function TodayPage() {
               <Undo2 /> Undo
             </Button>
           </div>
+          {(dsaDue > 0 || learnDue > 0) && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b px-4 py-3 text-sm sm:px-6">
+              <span className="text-muted-foreground">Revision due</span>
+              {dsaDue > 0 && <Link className="text-primary hover:underline" href="/dsa#revisions">DSA · {dsaDue}</Link>}
+              {learnDue > 0 && <Link className="text-primary hover:underline" href="/learn#revisions">Learn · {learnDue}</Link>}
+            </div>
+          )}
           <ul className="divide-y">
             {rows.map((row) => {
               const { key, icon: Icon, title, detail, complete, content, href, left, started } = row;

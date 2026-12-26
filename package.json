@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test:aptitude": "tsc --strict --target es2022 --module commonjs --skipLibCheck --outDir build tests/aptitude.test.ts && node --test build/tests/aptitude.test.js",
-    "test:dsa": "tsc --strict --target es2022 --module commonjs --skipLibCheck --outDir build tests/dsa.test.ts && node --test build/tests/dsa.test.js"
+    "test:dsa": "tsc --strict --target es2022 --module commonjs --skipLibCheck --outDir build tests/dsa.test.ts && node --test build/tests/dsa.test.js",
+    "test:revisions": "tsc --strict --target es2022 --module commonjs --skipLibCheck --outDir build tests/revisions.test.ts && node --test build/tests/revisions.test.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
